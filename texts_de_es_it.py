@@ -1,0 +1,405 @@
+"""
+Textes du site en allemand, espagnol et italien (tutoiement, comme dans l'app).
+Utilisé par build.py. À faire relire par des natifs, surtout les pages légales.
+"""
+
+
+def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
+    return {
+        # ------------------------------------------------------------ DEUTSCH
+        "de": {
+            "lang_name": "Deutsch",
+            "tagline": "Jedes Geschenk zählt",
+            "updated": "30. November 2026",
+            "updated_label": "Zuletzt aktualisiert:",
+            "nav": {"privacy": "Datenschutz", "terms": "Nutzungsbedingungen", "support": "Support"},
+            "home": {
+                "title": "MemoGift — Jedes Geschenk zählt",
+                "description": "MemoGift bewahrt deine Geschenkkarten und Gutscheine auf, erinnert dich rechtzeitig vor dem Ablauf und hält deine Wunschliste und Geschenkideen an einem Ort.",
+                "intro": "Lass nie wieder einen Gutschein verfallen. MemoGift bewahrt deine Geschenkkarten und Gutscheine auf, erinnert dich vor dem Ablaufdatum und hält deine Wunschliste und Geschenkideen an einem Ort.",
+                "soon": "Bald im App Store und bei Google Play",
+            },
+            "privacy": {
+                "title": "Datenschutzerklärung",
+                "body": f"""
+<p class="lead">MemoGift wurde entwickelt, um deine Geschenke – und deine Daten – sicher aufzubewahren. Auf dieser Seite erklären wir einfach, welche Daten die App nutzt, warum, und welche Rechte du hast.</p>
+
+<h2>Wer ist für deine Daten verantwortlich?</h2>
+<p>Die App MemoGift wird von {PUBLISHER} als Privatperson herausgegeben. Bei Fragen zu deinen Daten: {MAIL}.</p>
+
+<h2>Welche Daten wir nutzen</h2>
+<h3>Dein Konto</h3>
+<ul>
+  <li>Deine E-Mail-Adresse und dein Passwort (das Passwort ist verschlüsselt: niemand kann es lesen, auch wir nicht).</li>
+  <li>Dein Vorname und, falls du ihn angibst, dein Nachname.</li>
+  <li>Deine Einstellungen: Sprache der App, Erinnerungen an oder aus.</li>
+</ul>
+<h3>Was du in der App speicherst</h3>
+<ul>
+  <li>Deine Geschenke: Name, Code oder Referenz, Betrag und Währung, Gültigkeitsdatum, „Geschenkt von“, Anlass, Website, Notizen.</li>
+  <li>Deine Wunschliste und Geschenkideen, einschließlich der Vornamen der Personen, die du beschenken möchtest.</li>
+  <li>Die Fotos und PDFs, die du anhängst (höchstens 5 pro Eintrag).</li>
+</ul>
+<h3>Was wir nicht nutzen</h3>
+<ul>
+  <li>Keine Werbung, kein Werbe-Tracking, kein Verkauf von Daten.</li>
+  <li>Kein Standort, kein Zugriff auf deine Kontakte.</li>
+  <li>Die Kamera wird nur genutzt, um einen Gutschein zu fotografieren oder seinen Code zu scannen, wenn du das möchtest. Das Scannen erfolgt auf deinem Handy.</li>
+</ul>
+
+<h2>Warum wir diese Daten nutzen</h2>
+<ul>
+  <li>Damit die App funktioniert: dein Konto anlegen, deine Geschenke, Wünsche und Ideen speichern und auf deinen Geräten anzeigen.</li>
+  <li>Um dich an die Gültigkeitsdaten deiner Geschenke zu erinnern, wenn du das erlaubst.</li>
+  <li>Um deine Support-Anfragen zu beantworten.</li>
+</ul>
+<p>Diese Verarbeitung ist erforderlich, um den Dienst zu erbringen, den du mit der Erstellung deines Kontos angefordert hast (Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+<h2>Wo werden deine Daten gespeichert?</h2>
+<p>Deine Daten und Dateien werden bei <strong>Supabase</strong> gehostet, unserem Anbieter für Datenbank und Hosting. Jede Person kann nur auf ihre eigenen Daten zugreifen: Das stellt die Datenbank selbst sicher. Fotos und PDFs liegen in einem privaten Speicher, der nur über zeitlich begrenzte Links erreichbar ist. Die Verbindung zwischen App und Servern ist verschlüsselt (HTTPS).</p>
+<p>Sollten Daten außerhalb der Europäischen Union verarbeitet werden, geschieht dies nur mit den von der DSGVO vorgesehenen Garantien (zum Beispiel den Standardvertragsklauseln der Europäischen Kommission).</p>
+<p>Erinnerungen werden auf deinem Handy geplant: Es wird kein Werbe- oder Tracking-Server genutzt.</p>
+
+<h2>Wie lange wir sie aufbewahren</h2>
+<p>Deine Daten werden aufbewahrt, solange dein Konto besteht. Wenn du ein Geschenk, einen Wunsch, eine Idee oder eine Datei löschst, wird sie gelöscht. Wenn du dein Konto löschst (Profil → Mein Konto löschen), werden alle deine Daten und Dateien endgültig gelöscht.</p>
+
+<h2>Deine Rechte</h2>
+<p>Du kannst jederzeit Auskunft über deine Daten verlangen, sie berichtigen oder löschen, sie in einem lesbaren Format erhalten (Datenübertragbarkeit) oder der Verarbeitung widersprechen. Das meiste davon geht direkt in der App. Für alles andere schreib an {MAIL}: Wir antworten innerhalb eines Monats.</p>
+<p>Wenn du meinst, dass deine Rechte nicht eingehalten werden, kannst du dich bei der Datenschutzbehörde deines Landes beschweren – in Deutschland bei der Datenschutzaufsichtsbehörde deines Bundeslandes, in Frankreich bei der CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>Änderungen</h2>
+<p>Wenn sich diese Erklärung ändert, wird das Datum oben auf der Seite aktualisiert. Bei wichtigen Änderungen informieren wir dich in der App.</p>
+""",
+            },
+            "terms": {
+                "title": "Nutzungsbedingungen",
+                "body": f"""
+<p class="lead">Mit der Nutzung von MemoGift akzeptierst du diese Bedingungen. Wir haben sie kurz und klar gehalten.</p>
+
+<h2>1. Der Dienst</h2>
+<p>MemoGift ist eine App, die dir hilft, den Überblick über deine Geschenkkarten und Gutscheine, ihre Gültigkeitsdaten, deine Wunschliste und deine Geschenkideen zu behalten. Die App wird von {PUBLISHER} herausgegeben und kostenlos angeboten.</p>
+
+<h2>2. Dein Konto</h2>
+<ul>
+  <li>Du erstellst ein Konto mit einer gültigen E-Mail-Adresse und einem Passwort, das du geheim hältst.</li>
+  <li>Du bist für alles verantwortlich, was über dein Konto geschieht.</li>
+  <li>Du kannst dein Konto jederzeit in der App löschen (Profil → Mein Konto löschen).</li>
+</ul>
+
+<h2>3. Deine Inhalte</h2>
+<p>Die Informationen, Fotos und Dokumente, die du speicherst, gehören dir. Du erlaubst uns nur, sie für dich zu speichern und anzuzeigen, damit die App funktioniert. Speichere nur Inhalte, die du nutzen darfst, und nichts Illegales.</p>
+
+<h2>4. Erinnerungen</h2>
+<p>MemoGift hilft dir, nichts zu vergessen, kann aber nicht garantieren, dass jede Erinnerung ankommt (Benachrichtigungen deaktiviert, Handy ausgeschaltet, Systemeinstellungen …). Prüfe immer das vom Aussteller angegebene Gültigkeitsdatum: Du bleibst dafür verantwortlich, deine Geschenke rechtzeitig einzulösen.</p>
+
+<h2>5. Geschenkkarten und Gutscheine</h2>
+<p>MemoGift gibt keine Geschenkkarten aus, verkauft oder tauscht keine und ist mit keinem Händler verbunden. Beträge, Codes und Daten sind die, die du eingibst. Bei Fragen zu einem Gutschein (Guthaben, Gültigkeit, Einlösung) wende dich bitte an den Händler, der ihn ausgestellt hat.</p>
+
+<h2>6. Verfügbarkeit</h2>
+<p>Wir tun unser Bestes, damit die App reibungslos funktioniert und deine Daten geschützt sind, können das aber nicht zu 100 % garantieren. Die App kann sich weiterentwickeln: Neue Funktionen können hinzukommen, andere sich ändern.</p>
+
+<h2>7. Haftung</h2>
+<p>Soweit gesetzlich zulässig, haftet der Herausgeber weder für den Wertverlust einer Geschenkkarte (zum Beispiel einen abgelaufenen Gutschein) noch für indirekte Schäden im Zusammenhang mit der Nutzung der App. Nichts in diesen Bedingungen schränkt die Rechte ein, die dir als Verbraucher gesetzlich zustehen.</p>
+
+<h2>8. Eigentum</h2>
+<p>Der Name MemoGift, das Logo und die App selbst gehören dem Herausgeber. Bitte kopiere oder verwende sie nicht ohne Erlaubnis.</p>
+
+<h2>9. Änderungen</h2>
+<p>Diese Bedingungen können sich ändern. Das Datum oben auf der Seite zeigt die letzte Aktualisierung; bei wichtigen Änderungen informieren wir dich in der App.</p>
+
+<h2>10. Anwendbares Recht und Kontakt</h2>
+<p>Diese Bedingungen unterliegen französischem Recht, ohne dir den Schutz zu nehmen, den dir die zwingenden Vorschriften deines Wohnsitzlandes gewähren. Eine Frage? Schreib uns: {MAIL}.</p>
+""",
+            },
+            "support": {
+                "title": "Support",
+                "body": f"""
+<p class="lead">Eine Frage, ein Problem, eine Idee, um MemoGift zu verbessern? Schreib uns – wir helfen gern.</p>
+<p><a class="button" href="mailto:{EMAIL}?subject=MemoGift%20-%20Support">An {EMAIL} schreiben</a></p>
+<p>Damit wir schneller antworten können, nenn uns bitte dein Handymodell und füge, wenn möglich, einen Screenshot hinzu.</p>
+
+<h2>Häufige Fragen</h2>
+<details><summary>Wie füge ich ein Geschenk hinzu?</summary>
+<p>Tippe unter „Meine Geschenke“ unten rechts auf den Button +. Nur der Name ist Pflicht; gib das Gültigkeitsdatum an, um Erinnerungen zu erhalten. Du kannst bis zu 5 Fotos oder PDFs anhängen und den Code des Gutscheins mit der Kamera scannen.</p></details>
+<details><summary>Wann bekomme ich Erinnerungen?</summary>
+<p>1 Monat, 1 Woche und 1 Tag vor dem Gültigkeitsdatum jedes Geschenks. Prüfe, ob Benachrichtigungen in der App (Profil → Benachrichtigungen) und in den Einstellungen deines Handys erlaubt sind.</p></details>
+<details><summary>Ich habe mein Passwort vergessen</summary>
+<p>Tippe auf dem Anmeldebildschirm auf „Passwort vergessen?“ und gib deine E-Mail-Adresse ein: Du erhältst einen Link, um ein neues zu wählen.</p></details>
+<details><summary>Ich habe die Bestätigungs-E-Mail nicht erhalten</summary>
+<p>Schau in deinem Spam-Ordner nach. Wenn du sie nicht findest, schreib uns von der Adresse aus, die du für dein Konto verwendet hast.</p></details>
+<details><summary>Wie lösche ich mein Konto und meine Daten?</summary>
+<p>In der App: Profil → Mein Konto löschen. Nach zwei Bestätigungen werden dein Konto, deine Geschenke, Wünsche, Ideen, Fotos und PDFs endgültig gelöscht. Du kannst uns auch per E-Mail darum bitten.</p></details>
+<details><summary>Sind meine Daten sicher?</summary>
+<p>Ja: Jede Person sieht nur ihre eigenen Daten, Dateien liegen in einem privaten Speicher und alles wird bei der Übertragung verschlüsselt. Keine Werbung, kein Verkauf von Daten. Details in unserer <a href="../privacy/">Datenschutzerklärung</a>.</p></details>
+""",
+            },
+            "confirmed": {
+                "title": "E-Mail-Adresse bestätigt!",
+                "text": "Danke! Dein MemoGift-Konto ist jetzt aktiv. Geh zurück in die App und melde dich mit deiner E-Mail-Adresse und deinem Passwort an.",
+            },
+        },
+        # ------------------------------------------------------------ ESPAÑOL
+        "es": {
+            "lang_name": "Español",
+            "tagline": "Cada regalo cuenta",
+            "updated": "30 de noviembre de 2026",
+            "updated_label": "Última actualización:",
+            "nav": {"privacy": "Privacidad", "terms": "Términos de uso", "support": "Soporte"},
+            "home": {
+                "title": "MemoGift — Cada regalo cuenta",
+                "description": "MemoGift guarda tus tarjetas y vales regalo, te avisa antes de que caduquen y reúne tu lista de deseos y tus ideas de regalo en un solo lugar.",
+                "intro": "No dejes que vuelva a caducar un vale regalo. MemoGift guarda tus tarjetas y vales regalo, te avisa antes de su fecha de validez y reúne tu lista de deseos y tus ideas de regalo en un solo lugar.",
+                "soon": "Muy pronto en el App Store y Google Play",
+            },
+            "privacy": {
+                "title": "Política de privacidad",
+                "body": f"""
+<p class="lead">MemoGift se creó para mantener a salvo tus regalos… y tus datos. Esta página explica de forma sencilla qué datos utiliza la app, para qué y cuáles son tus derechos.</p>
+
+<h2>¿Quién es responsable de tus datos?</h2>
+<p>La app MemoGift la publica {PUBLISHER}, a título personal. Para cualquier pregunta sobre tus datos: {MAIL}.</p>
+
+<h2>Los datos que utilizamos</h2>
+<h3>Tu cuenta</h3>
+<ul>
+  <li>Tu correo electrónico y tu contraseña (la contraseña está cifrada: nadie puede leerla, ni siquiera nosotros).</li>
+  <li>Tu nombre y, si lo añades, tus apellidos.</li>
+  <li>Tus preferencias: idioma de la app, recordatorios activados o no.</li>
+</ul>
+<h3>Lo que guardas en la app</h3>
+<ul>
+  <li>Tus regalos: nombre, código o referencia, importe y moneda, fecha de validez, «regalado por», ocasión, sitio web, notas.</li>
+  <li>Tu lista de deseos y tus ideas de regalo, incluidos los nombres de las personas a las que quieres regalar algo.</li>
+  <li>Las fotos y los PDF que adjuntas (5 como máximo por elemento).</li>
+</ul>
+<h3>Lo que no utilizamos</h3>
+<ul>
+  <li>Sin publicidad, sin rastreo publicitario, sin venta de datos.</li>
+  <li>Sin ubicación, sin acceso a tus contactos.</li>
+  <li>La cámara solo se usa para fotografiar un vale o escanear su código, cuando tú lo decides. El escaneo se hace en tu teléfono.</li>
+</ul>
+
+<h2>Para qué utilizamos estos datos</h2>
+<ul>
+  <li>Para que la app funcione: crear tu cuenta, guardar y mostrar tus regalos, deseos e ideas en tus dispositivos.</li>
+  <li>Para recordarte las fechas de validez de tus regalos, si lo permites.</li>
+  <li>Para responder a tus solicitudes de soporte.</li>
+</ul>
+<p>Este tratamiento es necesario para prestarte el servicio que solicitaste al crear tu cuenta (ejecución de un contrato, artículo 6.1.b del RGPD).</p>
+
+<h2>¿Dónde se guardan tus datos?</h2>
+<p>Tus datos y archivos están alojados en <strong>Supabase</strong>, nuestro proveedor de base de datos y alojamiento. Cada usuario solo puede acceder a sus propios datos: lo garantiza la propia base de datos. Las fotos y los PDF se guardan en un espacio privado, accesible solo mediante enlaces temporales. La comunicación entre la app y los servidores está cifrada (HTTPS).</p>
+<p>Si algún dato se tratara fuera de la Unión Europea, solo sería con las garantías previstas por el RGPD (por ejemplo, las cláusulas contractuales tipo de la Comisión Europea).</p>
+<p>Los recordatorios se programan en tu teléfono: no se utiliza ningún servidor de publicidad ni de seguimiento.</p>
+
+<h2>Cuánto tiempo los conservamos</h2>
+<p>Tus datos se conservan mientras exista tu cuenta. Cuando eliminas un regalo, un deseo, una idea o un archivo, se borra. Cuando eliminas tu cuenta (Perfil → Eliminar mi cuenta), todos tus datos y archivos se borran definitivamente.</p>
+
+<h2>Tus derechos</h2>
+<p>Puedes en cualquier momento acceder a tus datos, corregirlos, eliminarlos, pedir recibirlos en un formato legible (portabilidad) u oponerte a su tratamiento. La mayoría de estas acciones se hacen directamente en la app. Para lo demás, escribe a {MAIL}: respondemos en el plazo de un mes.</p>
+<p>Si consideras que no se respetan tus derechos, puedes presentar una reclamación ante la autoridad de protección de datos de tu país: en España, la AEPD (<a href="https://www.aepd.es">aepd.es</a>).</p>
+
+<h2>Cambios</h2>
+<p>Si esta política cambia, se actualizará la fecha que aparece arriba. Si el cambio es importante, te avisaremos en la app.</p>
+""",
+            },
+            "terms": {
+                "title": "Términos de uso",
+                "body": f"""
+<p class="lead">Al usar MemoGift, aceptas estos términos. Los hemos querido breves y claros.</p>
+
+<h2>1. El servicio</h2>
+<p>MemoGift es una app que te ayuda a llevar el control de tus tarjetas y vales regalo, de su fecha de validez, de tu lista de deseos y de tus ideas de regalo. La publica {PUBLISHER} y es gratuita.</p>
+
+<h2>2. Tu cuenta</h2>
+<ul>
+  <li>Creas una cuenta con un correo electrónico válido y una contraseña que mantienes en secreto.</li>
+  <li>Eres responsable de lo que se haga desde tu cuenta.</li>
+  <li>Puedes eliminar tu cuenta en cualquier momento desde la app (Perfil → Eliminar mi cuenta).</li>
+</ul>
+
+<h2>3. Tus contenidos</h2>
+<p>La información, las fotos y los documentos que guardas te pertenecen. Solo nos autorizas a guardarlos y mostrártelos para que la app funcione. Guarda únicamente contenidos que tengas derecho a usar, y nada ilegal.</p>
+
+<h2>4. Los recordatorios</h2>
+<p>MemoGift te ayuda a no olvidar nada, pero no puede garantizar que llegue cada recordatorio (notificaciones desactivadas, teléfono apagado, ajustes del sistema…). Comprueba siempre la fecha de validez indicada por quien emitió el vale: sigues siendo responsable de usar tus regalos a tiempo.</p>
+
+<h2>5. Las tarjetas y vales regalo</h2>
+<p>MemoGift no emite, vende ni intercambia tarjetas regalo, y no está vinculada a ninguna marca o tienda. Los importes, códigos y fechas son los que tú introduces. Para cualquier pregunta sobre un vale (saldo, validez, uso), dirígete a la tienda que lo emitió.</p>
+
+<h2>6. Disponibilidad</h2>
+<p>Hacemos todo lo posible para que la app funcione sin interrupciones y tus datos estén protegidos, sin poder garantizarlo al 100 %. La app puede evolucionar: pueden añadirse nuevas funciones y modificarse otras.</p>
+
+<h2>7. Responsabilidad</h2>
+<p>En la medida en que lo permita la ley, el editor no se hace responsable de la pérdida de valor de una tarjeta regalo (por ejemplo, un vale caducado), ni de los daños indirectos relacionados con el uso de la app. Nada de lo dispuesto en estos términos limita los derechos que te reconoce la ley como consumidor.</p>
+
+<h2>8. Propiedad</h2>
+<p>El nombre MemoGift, el logotipo y la propia app pertenecen al editor. Por favor, no los copies ni los reutilices sin autorización.</p>
+
+<h2>9. Cambios</h2>
+<p>Estos términos pueden cambiar. La fecha que aparece arriba indica la última actualización; si el cambio es importante, te avisaremos en la app.</p>
+
+<h2>10. Ley aplicable y contacto</h2>
+<p>Estos términos se rigen por la ley francesa, sin privarte de la protección que te otorgan las normas imperativas del país en el que resides. ¿Alguna pregunta? Escríbenos: {MAIL}.</p>
+""",
+            },
+            "support": {
+                "title": "Soporte",
+                "body": f"""
+<p class="lead">¿Una pregunta, un problema, una idea para mejorar MemoGift? Escríbenos, te ayudamos con gusto.</p>
+<p><a class="button" href="mailto:{EMAIL}?subject=MemoGift%20-%20Soporte">Escribir a {EMAIL}</a></p>
+<p>Para responderte más rápido, indícanos el modelo de tu teléfono y, si puedes, añade una captura de pantalla.</p>
+
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo añado un regalo?</summary>
+<p>En «Mis regalos», toca el botón + abajo a la derecha. Solo el nombre es obligatorio; añade la fecha de validez para recibir recordatorios. Puedes adjuntar hasta 5 fotos o PDF y escanear el código del vale con la cámara.</p></details>
+<details><summary>¿Cuándo recibiré los recordatorios?</summary>
+<p>1 mes, 1 semana y 1 día antes de la fecha de validez de cada regalo. Comprueba que las notificaciones están permitidas en la app (Perfil → Notificaciones) y en los ajustes de tu teléfono.</p></details>
+<details><summary>He olvidado mi contraseña</summary>
+<p>En la pantalla de inicio de sesión, toca «¿Olvidaste tu contraseña?» e introduce tu correo electrónico: recibirás un enlace para elegir una nueva.</p></details>
+<details><summary>No he recibido el correo de confirmación</summary>
+<p>Revisa tu carpeta de correo no deseado. Si no lo encuentras, escríbenos desde la dirección que usaste para tu cuenta.</p></details>
+<details><summary>¿Cómo elimino mi cuenta y mis datos?</summary>
+<p>En la app: Perfil → Eliminar mi cuenta. Tras dos confirmaciones, tu cuenta, tus regalos, deseos, ideas, fotos y PDF se borran definitivamente. También puedes pedírnoslo por correo.</p></details>
+<details><summary>¿Están seguros mis datos?</summary>
+<p>Sí: cada usuario solo ve sus propios datos, los archivos están en un espacio privado y todo se cifra durante la transferencia. Sin publicidad ni venta de datos. Más detalles en nuestra <a href="../privacy/">política de privacidad</a>.</p></details>
+""",
+            },
+            "confirmed": {
+                "title": "¡Correo electrónico confirmado!",
+                "text": "¡Gracias! Tu cuenta de MemoGift ya está activa. Vuelve a la app e inicia sesión con tu correo electrónico y tu contraseña.",
+            },
+        },
+        # ------------------------------------------------------------ ITALIANO
+        "it": {
+            "lang_name": "Italiano",
+            "tagline": "Ogni regalo conta",
+            "updated": "30 novembre 2026",
+            "updated_label": "Ultimo aggiornamento:",
+            "nav": {"privacy": "Privacy", "terms": "Termini di utilizzo", "support": "Supporto"},
+            "home": {
+                "title": "MemoGift — Ogni regalo conta",
+                "description": "MemoGift custodisce le tue carte e i tuoi buoni regalo, ti avvisa prima della scadenza e tiene la tua lista dei desideri e le idee regalo in un unico posto.",
+                "intro": "Non lasciare più scadere un buono regalo. MemoGift custodisce le tue carte e i tuoi buoni regalo, ti avvisa prima della data di validità e tiene la tua lista dei desideri e le tue idee regalo in un unico posto.",
+                "soon": "Presto su App Store e Google Play",
+            },
+            "privacy": {
+                "title": "Informativa sulla privacy",
+                "body": f"""
+<p class="lead">MemoGift è stata pensata per custodire i tuoi regali… e i tuoi dati. Questa pagina spiega in modo semplice quali dati usa l'app, perché e quali sono i tuoi diritti.</p>
+
+<h2>Chi è responsabile dei tuoi dati?</h2>
+<p>L'app MemoGift è pubblicata da {PUBLISHER}, a titolo personale. Per qualsiasi domanda sui tuoi dati: {MAIL}.</p>
+
+<h2>I dati che usiamo</h2>
+<h3>Il tuo account</h3>
+<ul>
+  <li>Il tuo indirizzo e-mail e la tua password (la password è cifrata: nessuno può leggerla, nemmeno noi).</li>
+  <li>Il tuo nome e, se lo aggiungi, il tuo cognome.</li>
+  <li>Le tue preferenze: lingua dell'app, promemoria attivi o no.</li>
+</ul>
+<h3>Quello che salvi nell'app</h3>
+<ul>
+  <li>I tuoi regali: nome, codice o riferimento, importo e valuta, data di validità, «regalato da», occasione, sito web, note.</li>
+  <li>La tua lista dei desideri e le tue idee regalo, compresi i nomi delle persone a cui vuoi fare un regalo.</li>
+  <li>Le foto e i PDF che alleghi (massimo 5 per elemento).</li>
+</ul>
+<h3>Quello che non usiamo</h3>
+<ul>
+  <li>Nessuna pubblicità, nessun tracciamento pubblicitario, nessuna vendita di dati.</li>
+  <li>Nessuna geolocalizzazione, nessun accesso ai tuoi contatti.</li>
+  <li>La fotocamera serve solo a fotografare un buono o a scansionarne il codice, quando lo decidi tu. La scansione avviene sul tuo telefono.</li>
+</ul>
+
+<h2>Perché usiamo questi dati</h2>
+<ul>
+  <li>Per far funzionare l'app: creare il tuo account, salvare e mostrare i tuoi regali, desideri e idee sui tuoi dispositivi.</li>
+  <li>Per ricordarti le date di validità dei tuoi regali, se lo consenti.</li>
+  <li>Per rispondere alle tue richieste di supporto.</li>
+</ul>
+<p>Questo trattamento è necessario per fornirti il servizio che hai richiesto creando il tuo account (esecuzione di un contratto, art. 6, par. 1, lett. b del GDPR).</p>
+
+<h2>Dove sono conservati i tuoi dati?</h2>
+<p>I tuoi dati e i tuoi file sono ospitati da <strong>Supabase</strong>, il nostro fornitore di database e hosting. Ogni utente può accedere solo ai propri dati: lo garantisce il database stesso. Foto e PDF sono conservati in uno spazio privato, raggiungibile solo tramite link temporanei. Le comunicazioni tra l'app e i server sono cifrate (HTTPS).</p>
+<p>Se alcuni dati dovessero essere trattati al di fuori dell'Unione europea, ciò avverrebbe solo con le garanzie previste dal GDPR (ad esempio le clausole contrattuali tipo della Commissione europea).</p>
+<p>I promemoria sono programmati sul tuo telefono: non viene usato alcun server pubblicitario o di tracciamento.</p>
+
+<h2>Per quanto tempo li conserviamo</h2>
+<p>I tuoi dati sono conservati finché il tuo account esiste. Quando elimini un regalo, un desiderio, un'idea o un file, viene cancellato. Quando elimini il tuo account (Profilo → Elimina il mio account), tutti i tuoi dati e i tuoi file vengono cancellati definitivamente.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi in qualsiasi momento accedere ai tuoi dati, correggerli, cancellarli, chiedere di riceverli in un formato leggibile (portabilità) o opporti al trattamento. La maggior parte di queste azioni si fa direttamente nell'app. Per il resto, scrivi a {MAIL}: rispondiamo entro un mese.</p>
+<p>Se ritieni che i tuoi diritti non siano rispettati, puoi presentare un reclamo all'autorità per la protezione dei dati del tuo paese: in Italia, il Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
+
+<h2>Modifiche</h2>
+<p>Se questa informativa cambia, la data in alto nella pagina verrà aggiornata. In caso di modifiche importanti, ti avviseremo nell'app.</p>
+""",
+            },
+            "terms": {
+                "title": "Termini di utilizzo",
+                "body": f"""
+<p class="lead">Usando MemoGift accetti questi termini. Li abbiamo voluti brevi e chiari.</p>
+
+<h2>1. Il servizio</h2>
+<p>MemoGift è un'app che ti aiuta a tenere traccia delle tue carte e dei tuoi buoni regalo, della loro data di validità, della tua lista dei desideri e delle tue idee regalo. L'app è pubblicata da {PUBLISHER} ed è gratuita.</p>
+
+<h2>2. Il tuo account</h2>
+<ul>
+  <li>Crei un account con un indirizzo e-mail valido e una password che tieni segreta.</li>
+  <li>Sei responsabile di ciò che viene fatto dal tuo account.</li>
+  <li>Puoi eliminare il tuo account in qualsiasi momento dall'app (Profilo → Elimina il mio account).</li>
+</ul>
+
+<h2>3. I tuoi contenuti</h2>
+<p>Le informazioni, le foto e i documenti che salvi ti appartengono. Ci autorizzi solo a conservarli e mostrarteli, per far funzionare l'app. Salva solo contenuti che hai il diritto di usare, e niente di illegale.</p>
+
+<h2>4. I promemoria</h2>
+<p>MemoGift ti aiuta a non dimenticare nulla, ma non può garantire che ogni promemoria arrivi (notifiche disattivate, telefono spento, impostazioni di sistema…). Controlla sempre la data di validità indicata da chi ha emesso il buono: resti responsabile di usare i tuoi regali in tempo.</p>
+
+<h2>5. Carte e buoni regalo</h2>
+<p>MemoGift non emette, non vende e non scambia carte regalo, e non è legata ad alcun marchio o negozio. Importi, codici e date sono quelli che inserisci tu. Per qualsiasi domanda su un buono (saldo, validità, utilizzo), rivolgiti al negozio che lo ha emesso.</p>
+
+<h2>6. Disponibilità</h2>
+<p>Facciamo del nostro meglio perché l'app funzioni senza interruzioni e i tuoi dati siano protetti, senza poterlo garantire al 100 %. L'app può evolvere: possono essere aggiunte nuove funzioni e modificate altre.</p>
+
+<h2>7. Responsabilità</h2>
+<p>Nei limiti consentiti dalla legge, l'editore non può essere ritenuto responsabile della perdita di valore di una carta regalo (ad esempio un buono scaduto), né dei danni indiretti legati all'uso dell'app. Nulla in questi termini limita i diritti che la legge ti riconosce come consumatore.</p>
+
+<h2>8. Proprietà</h2>
+<p>Il nome MemoGift, il logo e l'app stessa appartengono all'editore. Ti chiediamo di non copiarli né riutilizzarli senza autorizzazione.</p>
+
+<h2>9. Modifiche</h2>
+<p>Questi termini possono cambiare. La data in alto nella pagina indica l'ultimo aggiornamento; in caso di modifiche importanti, ti avviseremo nell'app.</p>
+
+<h2>10. Legge applicabile e contatti</h2>
+<p>Questi termini sono regolati dalla legge francese, senza privarti della tutela che ti garantiscono le norme imperative del paese in cui risiedi. Una domanda? Scrivici: {MAIL}.</p>
+""",
+            },
+            "support": {
+                "title": "Supporto",
+                "body": f"""
+<p class="lead">Una domanda, un problema, un'idea per migliorare MemoGift? Scrivici, ti aiutiamo volentieri.</p>
+<p><a class="button" href="mailto:{EMAIL}?subject=MemoGift%20-%20Supporto">Scrivi a {EMAIL}</a></p>
+<p>Per risponderti più in fretta, indicaci il modello del tuo telefono e, se possibile, aggiungi uno screenshot.</p>
+
+<h2>Domande frequenti</h2>
+<details><summary>Come aggiungo un regalo?</summary>
+<p>In «I miei regali», tocca il pulsante + in basso a destra. Solo il nome è obbligatorio; aggiungi la data di validità per ricevere i promemoria. Puoi allegare fino a 5 foto o PDF e scansionare il codice del buono con la fotocamera.</p></details>
+<details><summary>Quando riceverò i promemoria?</summary>
+<p>1 mese, 1 settimana e 1 giorno prima della data di validità di ogni regalo. Controlla che le notifiche siano consentite nell'app (Profilo → Notifiche) e nelle impostazioni del telefono.</p></details>
+<details><summary>Ho dimenticato la password</summary>
+<p>Nella schermata di accesso, tocca «Password dimenticata?» e inserisci il tuo indirizzo e-mail: riceverai un link per sceglierne una nuova.</p></details>
+<details><summary>Non ho ricevuto l'e-mail di conferma</summary>
+<p>Controlla la cartella dello spam. Se non la trovi, scrivici dall'indirizzo che hai usato per il tuo account.</p></details>
+<details><summary>Come elimino il mio account e i miei dati?</summary>
+<p>Nell'app: Profilo → Elimina il mio account. Dopo due conferme, il tuo account, i tuoi regali, desideri, idee, foto e PDF vengono cancellati definitivamente. Puoi anche chiedercelo via e-mail.</p></details>
+<details><summary>I miei dati sono al sicuro?</summary>
+<p>Sì: ogni utente vede solo i propri dati, i file sono in uno spazio privato e tutto è cifrato durante il trasferimento. Niente pubblicità, nessuna vendita di dati. Dettagli nella nostra <a href="../privacy/">informativa sulla privacy</a>.</p></details>
+""",
+            },
+            "confirmed": {
+                "title": "Indirizzo e-mail confermato!",
+                "text": "Grazie! Il tuo account MemoGift è ora attivo. Torna nell'app e accedi con il tuo indirizzo e-mail e la tua password.",
+            },
+        },
+    }

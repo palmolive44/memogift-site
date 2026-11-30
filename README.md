@@ -2,13 +2,13 @@
 
 Site public de l'app MemoGift : accueil, politique de confidentialité, conditions d'utilisation, support et page « E-mail confirmé ».
 
-| Page | Français | English |
-| --- | --- | --- |
-| Accueil | /fr/ | /en/ (et /) |
-| Confidentialité | /fr/privacy/ | /en/privacy/ |
-| Conditions | /fr/terms/ | /en/terms/ |
-| Support | /fr/support/ | /en/support/ |
-| E-mail confirmé | /email-confirmed/ (langue du navigateur) | |
+| Page | Adresse (xx = en, fr, de, es, it) |
+| --- | --- |
+| Accueil | /xx/ (et / : langue du navigateur) |
+| Confidentialité | /xx/privacy/ |
+| Conditions | /xx/terms/ |
+| Support | /xx/support/ |
+| E-mail confirmé | /email-confirmed/ (langue du navigateur) |
 
 ## Modifier un texte
 
@@ -18,9 +18,11 @@ Site public de l'app MemoGift : accueil, politique de confidentialité, conditio
 
 Ne pas modifier les fichiers `.html` à la main : ils sont écrasés à chaque génération.
 
-## Ajouter une langue (allemand, espagnol, italien)
+## Langues
 
-Ajouter une entrée `"de"` (etc.) dans `TEXTS` et `UPDATED`, puis l'ajouter à `LANGS`.
+- Anglais et français : dans `build.py`.
+- Allemand, espagnol, italien : dans `texts_de_es_it.py` (tutoiement, comme dans l'app). Relecture par des natifs conseillée.
+- Ajouter une langue : nouvelle entrée dans le dictionnaire, puis l'ajouter à `LANGS` dans `build.py`.
 
 ## Publication
 

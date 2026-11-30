@@ -80,3 +80,11 @@ details p { margin: 8px 0 0; }
 
 footer { max-width: 860px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
 footer a { color: var(--muted); }
+
+/* Petits écrans : les 5 pastilles de langue tiennent sur une ligne */
+@media (max-width: 520px) {
+  .top { padding: 16px 18px; }
+  .brand span { display: none; }
+  .langs { flex-wrap: nowrap; gap: 5px; }
+  .langs a { padding: 5px 9px; font-size: 12px; }
+}

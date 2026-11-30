@@ -4,7 +4,7 @@ Génère le site memogift.com (pages HTML statiques) à partir des textes ci-des
 
     python3 build.py
 
-Langues : fr, en (de, es, it à ajouter en complétant TEXTS).
+Langues : en, fr (ici) ; de, es, it (fichier texts_de_es_it.py).
 Pages par langue : accueil, confidentialité, conditions, support.
 Page commune : /email-confirmed/ (choisit la langue du navigateur).
 
@@ -18,7 +18,7 @@ ROOT = Path(__file__).parent
 UPDATED = {"fr": "30 novembre 2026", "en": "30 November 2026"}
 EMAIL = "hello@memogift.com"
 PUBLISHER = "Olivier Bertrand"
-LANGS = ["en", "fr"]  # ordre d'affichage des pastilles
+LANGS = ["en", "fr", "de", "es", "it"]  # ordre d'affichage des pastilles
 SLUGS = {"home": "", "privacy": "privacy/", "terms": "terms/", "support": "support/"}
 
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
@@ -287,6 +287,16 @@ TEXTS = {
 }
 
 
+from texts_de_es_it import texts as _more  # noqa: E402
+
+TEXTS.update(_more(PUBLISHER, MAIL, EMAIL))
+for _l, _t in TEXTS.items():
+    if "updated" in _t:
+        UPDATED[_l] = _t["updated"]
+UPDATED_LABEL = {"fr": "Dernière mise à jour :", "en": "Last updated:"}
+UPDATED_LABEL.update({_l: _t["updated_label"] for _l, _t in TEXTS.items() if "updated_label" in _t})
+
+
 def page(lang: str, key: str, depth: int, title: str, description: str, content: str) -> str:
     t = TEXTS[lang]
     up = "../" * depth
@@ -355,7 +365,7 @@ def build() -> None:
         write(f"{lang}/index.html", page(lang, "home", 1, h["title"], h["description"], home))
         for key in ("privacy", "terms", "support"):
             p = t[key]
-            label = {"fr": "Dernière mise à jour :", "en": "Last updated:"}[lang]
+            label = UPDATED_LABEL[lang]
             updated = "" if key == "support" else f'<p class="updated">{label} {UPDATED[lang]}</p>'
             body = f'<article class="page"><h1>{p["title"]}</h1>{updated}{p["body"]}</article>'
             write(f"{lang}/{SLUGS[key]}index.html", page(lang, key, 2, f"{p['title']} — MemoGift", h["description"], body))
