@@ -339,6 +339,12 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
 """
 
 
+def without_language_pills(html: str) -> str:
+    """Pages ouvertes depuis un e-mail : la langue suit le navigateur, pas de pastilles."""
+    import re
+    return re.sub(r'<nav class="langs".*?</nav>', "", html, flags=re.S)
+
+
 def write(path: str, html: str) -> None:
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -390,8 +396,128 @@ def build() -> None:
 </section>
 <script>(function(){{var l=(navigator.language||'en').slice(0,2);var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
     html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], confirmed)
-    write("email-confirmed/index.html", html.replace('<link rel="alternate"', '<link rel="x-alt"'))
+    write("email-confirmed/index.html", without_language_pills(html.replace('<link rel="alternate"', '<link rel="x-alt"')))
+
+
+SUPABASE_URL = "https://voeubdjbxgmiruywpmzl.supabase.co"
+# Clé PUBLIQUE (« publishable ») : prévue pour être visible dans une app ou une page web.
+# Les règles RLS de la base protègent les données. Ne jamais mettre ici la clé « secret » / service_role.
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yC3ymUuDT3WsFGkpCli47g_4_NT00q2"
+
+
+def build_reset() -> None:
+    """Page /reset-password/ : ouverte depuis l'e-mail « mot de passe oublié »."""
+    import json
+    from texts_reset import RESET
+
+    texts_json = json.dumps(RESET, ensure_ascii=False)
+    content = f"""<section class="hero" style="padding-top:8px">
+  <img src="../assets/logo-256.png" alt="MemoGift">
+</section>
+<article class="page">
+  <div class="form" id="app">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="alert" id="alert" hidden></div>
+    <form id="form" novalidate hidden>
+      <div class="field">
+        <label for="pw" id="l-pw"></label>
+        <div class="input-wrap"><input id="pw" type="password" autocomplete="new-password" required><button type="button" class="toggle" data-for="pw"></button></div>
+        <p class="hint" id="rules"></p>
+        <p class="error" id="e-pw" hidden></p>
+      </div>
+      <div class="field">
+        <label for="pw2" id="l-pw2"></label>
+        <div class="input-wrap"><input id="pw2" type="password" autocomplete="new-password" required><button type="button" class="toggle" data-for="pw2"></button></div>
+        <p class="error" id="e-pw2" hidden></p>
+      </div>
+      <button class="button" id="save" type="submit"></button>
+    </form>
+  </div>
+</article>
+<script>
+(function () {{
+  var SUPABASE_URL = {json.dumps(SUPABASE_URL)};
+  var KEY = {json.dumps(SUPABASE_PUBLISHABLE_KEY)};
+  var T = {texts_json};
+  var lang = (navigator.language || 'en').slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function (id) {{ return document.getElementById(id); }};
+
+  // Le lien de l'e-mail arrive avec « #access_token=…&type=recovery » (ou une erreur).
+  var params = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var query = new URLSearchParams(location.search);
+  var token = params.get('access_token');
+  var type = params.get('type');
+  var errorCode = params.get('error_code') || query.get('error_code') || params.get('error') || query.get('error');
+  // On retire le jeton de la barre d'adresse (il ne doit pas rester dans l'historique).
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+
+  $('title').textContent = t.title;
+  $('intro').textContent = t.intro;
+  $('l-pw').textContent = t.password;
+  $('l-pw2').textContent = t.confirm;
+  $('rules').textContent = t.rules;
+  $('save').textContent = t.save;
+  document.querySelectorAll('.toggle').forEach(function (b) {{
+    b.textContent = t.show;
+    b.addEventListener('click', function () {{
+      var input = $(b.dataset.for);
+      var hidden = input.type === 'password';
+      input.type = hidden ? 'text' : 'password';
+      b.textContent = hidden ? t.hide : t.show;
+    }});
+  }});
+
+  function alertMsg(msg) {{ $('alert').textContent = msg; $('alert').hidden = !msg; }}
+  function fieldErr(id, msg) {{ $(id).textContent = msg || ''; $(id).hidden = !msg; }}
+
+  if (errorCode) {{ alertMsg(t.expired); return; }}
+  if (!token || type !== 'recovery') {{ alertMsg(t.invalid); return; }}
+  $('form').hidden = false;
+
+  $('form').addEventListener('submit', function (ev) {{
+    ev.preventDefault();
+    alertMsg('');
+    var pw = $('pw').value, pw2 = $('pw2').value;
+    var weak = pw.length < 8 || !/[A-Z]/.test(pw) || !/[a-z]/.test(pw) || !/[0-9]/.test(pw);
+    fieldErr('e-pw', weak ? t.weak : '');
+    fieldErr('e-pw2', !weak && pw !== pw2 ? t.mismatch : '');
+    if (weak || pw !== pw2) return;
+
+    $('save').disabled = true;
+    fetch(SUPABASE_URL + '/auth/v1/user', {{
+      method: 'PUT',
+      headers: {{ 'apikey': KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }},
+      body: JSON.stringify({{ password: pw }})
+    }}).then(function (res) {{
+      return res.json().catch(function () {{ return {{}}; }}).then(function (body) {{
+        if (res.ok) {{
+          // Mot de passe changé : on ferme la session ouverte par le lien.
+          fetch(SUPABASE_URL + '/auth/v1/logout?scope=local', {{ method: 'POST', headers: {{ 'apikey': KEY, 'Authorization': 'Bearer ' + token }} }}).catch(function () {{}});
+          token = null;
+          $('form').hidden = true;
+          $('title').textContent = t.done_title;
+          $('intro').textContent = t.done_text;
+          return;
+        }}
+        var code = body.error_code || body.code || '';
+        if (code === 'same_password') alertMsg(t.same);
+        else if (code === 'weak_password') alertMsg(t.weak);
+        else if (res.status === 401 || res.status === 403 || code === 'session_expired' || code === 'bad_jwt') alertMsg(t.expired);
+        else alertMsg(t.network);
+        $('save').disabled = false;
+      }});
+    }}).catch(function () {{ alertMsg(t.network); $('save').disabled = false; }});
+  }});
+}})();
+</script>"""
+    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
+    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    write("reset-password/index.html", without_language_pills(html))
 
 
 if __name__ == "__main__":
     build()
+    build_reset()
