@@ -470,7 +470,8 @@ def build_reset() -> None:
     }});
   }});
 
-  function alertMsg(msg) {{ $('alert').textContent = msg; $('alert').hidden = !msg; }}
+  function alertMsg(msg) {{ $('alert').className = 'alert'; $('alert').textContent = msg; $('alert').hidden = !msg; }}
+  function infoMsg(msg) {{ alertMsg(msg); $('alert').className = 'note'; }}
   function fieldErr(id, msg) {{ $(id).textContent = msg || ''; $(id).hidden = !msg; }}
 
   if (errorCode) {{ alertMsg(t.expired); return; }}
@@ -503,7 +504,8 @@ def build_reset() -> None:
           return;
         }}
         var code = body.error_code || body.code || '';
-        if (code === 'same_password') alertMsg(t.same);
+        // Même mot de passe que l'actuel : pas une erreur, la personne peut déjà se connecter avec.
+        if (code === 'same_password') infoMsg(t.same);
         else if (code === 'weak_password') alertMsg(t.weak);
         else if (res.status === 401 || res.status === 403 || code === 'session_expired' || code === 'bad_jwt') alertMsg(t.expired);
         else alertMsg(t.network);
