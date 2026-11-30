@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""
+Génère le site memogift.com (pages HTML statiques) à partir des textes ci-dessous.
+
+    python3 build.py
+
+Langues : fr, en (de, es, it à ajouter en complétant TEXTS).
+Pages par langue : accueil, confidentialité, conditions, support.
+Page commune : /email-confirmed/ (choisit la langue du navigateur).
+
+Ne modifiez pas les fichiers .html à la main : modifiez ce script puis relancez-le.
+"""
+
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).parent
+UPDATED = {"fr": "30 novembre 2026", "en": "30 November 2026"}
+EMAIL = "hello@memogift.com"
+PUBLISHER = "Olivier Bertrand"
+LANGS = ["en", "fr"]  # ordre d'affichage des pastilles
+SLUGS = {"home": "", "privacy": "privacy/", "terms": "terms/", "support": "support/"}
+
+MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+
+TEXTS = {
+    # ------------------------------------------------------------------ FRANÇAIS
+    "fr": {
+        "lang_name": "Français",
+        "tagline": "Chaque cadeau compte",
+        "nav": {"privacy": "Confidentialité", "terms": "Conditions d'utilisation", "support": "Support"},
+        "home": {
+            "title": "MemoGift — Chaque cadeau compte",
+            "description": "MemoGift garde vos cartes et bons cadeaux, vous rappelle leur date de validité et range vos envies et idées cadeaux.",
+            "intro": "Ne laissez plus jamais un bon cadeau expirer. MemoGift range vos cartes et bons cadeaux, vous prévient avant leur date de validité, et garde votre wishlist et vos idées cadeaux au même endroit.",
+            "soon": "Bientôt sur l'App Store et Google Play",
+        },
+        "privacy": {
+            "title": "Politique de confidentialité",
+            "body": f"""
+<p class="lead">MemoGift a été conçue pour garder vos cadeaux… et vos données à l'abri. Cette page explique simplement quelles données l'app utilise, pourquoi, et quels sont vos droits.</p>
+
+<h2>Qui est responsable de vos données ?</h2>
+<p>L'app MemoGift est éditée par {PUBLISHER}, à titre personnel. Pour toute question sur vos données : {MAIL}.</p>
+
+<h2>Les données que nous utilisons</h2>
+<h3>Votre compte</h3>
+<ul>
+  <li>Votre adresse e-mail et votre mot de passe (le mot de passe est chiffré : personne ne peut le lire, pas même nous).</li>
+  <li>Votre prénom et, si vous l'ajoutez, votre nom.</li>
+  <li>Vos préférences : langue de l'app, rappels activés ou non.</li>
+</ul>
+<h3>Ce que vous enregistrez dans l'app</h3>
+<ul>
+  <li>Vos cadeaux : nom, code ou référence, montant et devise, date de validité, « offert par », occasion, site web, notes.</li>
+  <li>Votre wishlist et vos idées cadeaux, y compris le prénom des personnes à qui vous voulez offrir quelque chose.</li>
+  <li>Les photos et PDF que vous joignez (5 maximum par élément).</li>
+</ul>
+<h3>Ce que nous n'utilisons pas</h3>
+<ul>
+  <li>Aucune publicité, aucun traçage publicitaire, aucune revente de données.</li>
+  <li>Pas de géolocalisation, pas d'accès à vos contacts.</li>
+  <li>L'appareil photo sert uniquement à photographier un bon ou à scanner son code, quand vous le décidez. Le scan se fait sur votre téléphone.</li>
+</ul>
+
+<h2>Pourquoi nous utilisons ces données</h2>
+<ul>
+  <li>Pour faire fonctionner l'app : créer votre compte, enregistrer et afficher vos cadeaux, envies et idées sur vos appareils.</li>
+  <li>Pour vous rappeler les dates de validité de vos cadeaux, si vous l'acceptez.</li>
+  <li>Pour répondre à vos demandes de support.</li>
+</ul>
+<p>Ces traitements sont nécessaires pour vous fournir le service que vous avez demandé en créant votre compte (exécution du contrat, article 6.1.b du RGPD).</p>
+
+<h2>Où sont stockées vos données ?</h2>
+<p>Vos données et vos fichiers sont hébergés par <strong>Supabase</strong>, notre fournisseur de base de données et d'hébergement. Chaque utilisateur ne peut accéder qu'à ses propres données : c'est vérifié directement par la base de données. Les photos et PDF sont rangés dans un espace privé, accessible seulement avec des liens temporaires. Les échanges entre l'app et les serveurs sont chiffrés (HTTPS).</p>
+<p>Si des données devaient être traitées en dehors de l'Union européenne, ce serait uniquement avec les garanties prévues par le RGPD (par exemple les clauses contractuelles types de la Commission européenne).</p>
+<p>Les rappels sont programmés sur votre téléphone : aucun serveur publicitaire ou de suivi n'est utilisé.</p>
+
+<h2>Combien de temps nous les gardons</h2>
+<p>Vos données sont conservées tant que votre compte existe. Quand vous supprimez un cadeau, une envie, une idée ou un fichier, il est effacé. Quand vous supprimez votre compte (Profil → Supprimer mon compte), toutes vos données et tous vos fichiers sont définitivement effacés.</p>
+
+<h2>Vos droits</h2>
+<p>Vous pouvez à tout moment accéder à vos données, les corriger, les supprimer, demander à les recevoir dans un format lisible (portabilité) ou vous opposer à un traitement. La plupart de ces actions se font directement dans l'app. Pour le reste, écrivez à {MAIL} : nous répondons dans un délai d'un mois.</p>
+<p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>) ou de l'autorité de protection des données de votre pays.</p>
+
+<h2>Modifications</h2>
+<p>Si cette politique change, la date en haut de la page sera mise à jour. En cas de changement important, nous vous préviendrons dans l'app.</p>
+""",
+        },
+        "terms": {
+            "title": "Conditions d'utilisation",
+            "body": f"""
+<p class="lead">En utilisant MemoGift, vous acceptez ces conditions. Nous les avons voulues courtes et claires.</p>
+
+<h2>1. Le service</h2>
+<p>MemoGift est une application qui vous aide à garder une trace de vos cartes et bons cadeaux, de leur date de validité, de votre wishlist et de vos idées cadeaux. L'app est éditée par {PUBLISHER} et proposée gratuitement.</p>
+
+<h2>2. Votre compte</h2>
+<ul>
+  <li>Vous créez un compte avec une adresse e-mail valide et un mot de passe que vous gardez secret.</li>
+  <li>Vous êtes responsable de ce qui est fait depuis votre compte.</li>
+  <li>Vous pouvez supprimer votre compte à tout moment depuis l'app (Profil → Supprimer mon compte).</li>
+</ul>
+
+<h2>3. Vos contenus</h2>
+<p>Les informations, photos et documents que vous enregistrez vous appartiennent. Vous nous autorisez seulement à les stocker et à les afficher pour vous, afin de faire fonctionner l'app. N'enregistrez que des contenus que vous avez le droit d'utiliser, et rien d'illégal.</p>
+
+<h2>4. Les rappels</h2>
+<p>MemoGift vous aide à ne rien oublier, mais ne peut pas garantir que chaque rappel arrive (notifications désactivées, téléphone éteint, réglages du système…). Vérifiez toujours la date de validité indiquée par l'émetteur du bon : vous restez responsable de l'utilisation de vos cadeaux à temps.</p>
+
+<h2>5. Les cartes et bons cadeaux</h2>
+<p>MemoGift n'émet, ne vend et n'échange aucune carte cadeau, et n'est liée à aucune enseigne. Les montants, codes et dates sont ceux que vous saisissez. Pour toute question sur un bon (solde, validité, utilisation), adressez-vous à l'enseigne qui l'a émis.</p>
+
+<h2>6. Disponibilité</h2>
+<p>Nous faisons de notre mieux pour que l'app fonctionne sans interruption et que vos données soient protégées, sans pouvoir le garantir à 100 %. L'app peut évoluer : de nouvelles fonctions peuvent être ajoutées, d'autres modifiées.</p>
+
+<h2>7. Responsabilité</h2>
+<p>Dans les limites permises par la loi, l'éditeur ne peut être tenu responsable d'une perte de valeur d'un bon cadeau (par exemple un bon expiré), ni des dommages indirects liés à l'utilisation de l'app. Rien dans ces conditions ne limite les droits que vous accorde la loi en tant que consommateur.</p>
+
+<h2>8. Propriété</h2>
+<p>Le nom MemoGift, le logo et l'app elle-même appartiennent à l'éditeur. Merci de ne pas les copier ni les réutiliser sans autorisation.</p>
+
+<h2>9. Modifications</h2>
+<p>Ces conditions peuvent évoluer. La date en haut de la page indique la dernière mise à jour ; en cas de changement important, nous vous préviendrons dans l'app.</p>
+
+<h2>10. Droit applicable et contact</h2>
+<p>Ces conditions sont soumises au droit français, sans vous priver de la protection que vous accordent les règles impératives du pays où vous résidez. Une question ? Écrivez-nous : {MAIL}.</p>
+""",
+        },
+        "support": {
+            "title": "Support",
+            "body": f"""
+<p class="lead">Une question, un souci, une idée pour améliorer MemoGift ? Écrivez-nous, nous répondons avec plaisir.</p>
+<p><a class="button" href="mailto:{EMAIL}?subject=MemoGift%20-%20Support">Écrire à {EMAIL}</a></p>
+<p>Pour aller plus vite, indiquez le modèle de votre téléphone et, si possible, une capture d'écran.</p>
+
+<h2>Questions fréquentes</h2>
+<details><summary>Comment ajouter un cadeau ?</summary>
+<p>Dans « Mes cadeaux », touchez le bouton + en bas à droite. Seul le nom est obligatoire ; ajoutez la date de validité pour recevoir les rappels. Vous pouvez joindre jusqu'à 5 photos ou PDF et scanner le code du bon avec l'appareil photo.</p></details>
+<details><summary>Quand vais-je recevoir les rappels ?</summary>
+<p>1 mois, 1 semaine et 1 jour avant la date de validité de chaque cadeau. Vérifiez que les notifications sont autorisées dans l'app (Profil → Notifications) et dans les réglages de votre téléphone.</p></details>
+<details><summary>J'ai oublié mon mot de passe</summary>
+<p>Sur l'écran de connexion, touchez « Mot de passe oublié ? » et saisissez votre adresse e-mail : vous recevrez un lien pour en choisir un nouveau.</p></details>
+<details><summary>Je n'ai pas reçu l'e-mail de confirmation</summary>
+<p>Regardez dans vos courriers indésirables. Si vous ne le trouvez pas, écrivez-nous depuis l'adresse utilisée pour votre compte.</p></details>
+<details><summary>Comment supprimer mon compte et mes données ?</summary>
+<p>Dans l'app : Profil → Supprimer mon compte. Après deux confirmations, votre compte, vos cadeaux, envies, idées, photos et PDF sont définitivement effacés. Vous pouvez aussi nous le demander par e-mail.</p></details>
+<details><summary>Mes données sont-elles en sécurité ?</summary>
+<p>Oui : chaque utilisateur ne voit que ses propres données, les fichiers sont dans un espace privé et tout est chiffré pendant le transfert. Pas de publicité, pas de revente. Détails dans notre <a href="../privacy/">politique de confidentialité</a>.</p></details>
+""",
+        },
+        "confirmed": {
+            "title": "Adresse e-mail confirmée !",
+            "text": "Merci ! Votre compte MemoGift est activé. Revenez dans l'app et connectez-vous avec votre adresse e-mail et votre mot de passe.",
+        },
+    },
+    # ------------------------------------------------------------------ ENGLISH (UK)
+    "en": {
+        "lang_name": "English",
+        "tagline": "Every gift matters",
+        "nav": {"privacy": "Privacy", "terms": "Terms of use", "support": "Support"},
+        "home": {
+            "title": "MemoGift — Every gift matters",
+            "description": "MemoGift keeps your gift cards and vouchers safe, reminds you before they expire and keeps your wishlist and gift ideas in one place.",
+            "intro": "Never let a gift card expire again. MemoGift keeps your gift cards and vouchers, reminds you before they run out, and keeps your wishlist and gift ideas in one place.",
+            "soon": "Coming soon to the App Store and Google Play",
+        },
+        "privacy": {
+            "title": "Privacy policy",
+            "body": f"""
+<p class="lead">MemoGift was built to keep your gifts — and your data — safe. This page explains, in plain words, what data the app uses, why, and what your rights are.</p>
+
+<h2>Who is responsible for your data?</h2>
+<p>The MemoGift app is published by {PUBLISHER}, as a private individual. For any question about your data: {MAIL}.</p>
+
+<h2>The data we use</h2>
+<h3>Your account</h3>
+<ul>
+  <li>Your email address and password (the password is encrypted: nobody can read it, not even us).</li>
+  <li>Your first name and, if you add it, your last name.</li>
+  <li>Your preferences: app language, reminders on or off.</li>
+</ul>
+<h3>What you save in the app</h3>
+<ul>
+  <li>Your gifts: name, code or reference, amount and currency, expiry date, “given by”, occasion, website, notes.</li>
+  <li>Your wishlist and gift ideas, including the first names of the people you want to give something to.</li>
+  <li>The photos and PDFs you attach (up to 5 per item).</li>
+</ul>
+<h3>What we don't use</h3>
+<ul>
+  <li>No advertising, no ad tracking, no selling of data.</li>
+  <li>No location, no access to your contacts.</li>
+  <li>The camera is only used to photograph a voucher or scan its code, when you choose to. Scanning happens on your phone.</li>
+</ul>
+
+<h2>Why we use this data</h2>
+<ul>
+  <li>To run the app: create your account, save and show your gifts, wishes and ideas on your devices.</li>
+  <li>To remind you of your gifts' expiry dates, if you allow it.</li>
+  <li>To answer your support requests.</li>
+</ul>
+<p>This processing is necessary to provide the service you asked for by creating your account (performance of a contract, Article 6(1)(b) GDPR).</p>
+
+<h2>Where is your data stored?</h2>
+<p>Your data and files are hosted by <strong>Supabase</strong>, our database and hosting provider. Each user can only access their own data: this is enforced by the database itself. Photos and PDFs are kept in private storage, reachable only through temporary links. Traffic between the app and the servers is encrypted (HTTPS).</p>
+<p>Should any data be processed outside the European Union, this would only happen with the safeguards required by the GDPR (for example the European Commission's standard contractual clauses).</p>
+<p>Reminders are scheduled on your phone: no advertising or tracking server is involved.</p>
+
+<h2>How long we keep it</h2>
+<p>Your data is kept for as long as your account exists. When you delete a gift, wish, idea or file, it is erased. When you delete your account (Profile → Delete my account), all your data and files are permanently erased.</p>
+
+<h2>Your rights</h2>
+<p>You can access, correct or delete your data at any time, ask to receive it in a readable format (portability) or object to its processing. Most of this can be done directly in the app. For anything else, email {MAIL}: we reply within one month.</p>
+<p>If you believe your rights have not been respected, you can complain to your data protection authority — for example the ICO in the UK (<a href="https://ico.org.uk">ico.org.uk</a>) or the CNIL in France (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top of this page will be updated. For important changes, we will let you know in the app.</p>
+""",
+        },
+        "terms": {
+            "title": "Terms of use",
+            "body": f"""
+<p class="lead">By using MemoGift, you agree to these terms. We have kept them short and clear.</p>
+
+<h2>1. The service</h2>
+<p>MemoGift is an app that helps you keep track of your gift cards and vouchers, their expiry dates, your wishlist and your gift ideas. The app is published by {PUBLISHER} and offered free of charge.</p>
+
+<h2>2. Your account</h2>
+<ul>
+  <li>You create an account with a valid email address and a password you keep secret.</li>
+  <li>You are responsible for what is done from your account.</li>
+  <li>You can delete your account at any time from the app (Profile → Delete my account).</li>
+</ul>
+
+<h2>3. Your content</h2>
+<p>The information, photos and documents you save belong to you. You only allow us to store and display them for you, so the app can work. Only save content you have the right to use, and nothing illegal.</p>
+
+<h2>4. Reminders</h2>
+<p>MemoGift helps you remember, but cannot guarantee that every reminder will arrive (notifications turned off, phone switched off, system settings…). Always check the expiry date given by the issuer of the voucher: you remain responsible for using your gifts in time.</p>
+
+<h2>5. Gift cards and vouchers</h2>
+<p>MemoGift does not issue, sell or exchange gift cards, and is not affiliated with any retailer. Amounts, codes and dates are the ones you enter. For any question about a voucher (balance, validity, use), please contact the retailer that issued it.</p>
+
+<h2>6. Availability</h2>
+<p>We do our best to keep the app running smoothly and your data protected, but cannot guarantee it 100%. The app may evolve: new features may be added and others changed.</p>
+
+<h2>7. Liability</h2>
+<p>To the extent permitted by law, the publisher cannot be held liable for any loss of value of a gift card (for example an expired voucher), nor for indirect damage linked to the use of the app. Nothing in these terms limits the rights you have by law as a consumer.</p>
+
+<h2>8. Ownership</h2>
+<p>The MemoGift name, logo and the app itself belong to the publisher. Please do not copy or reuse them without permission.</p>
+
+<h2>9. Changes</h2>
+<p>These terms may change. The date at the top of this page shows the latest update; for important changes, we will let you know in the app.</p>
+
+<h2>10. Governing law and contact</h2>
+<p>These terms are governed by French law, without depriving you of the protection given by the mandatory rules of the country where you live. Any question? Email us: {MAIL}.</p>
+""",
+        },
+        "support": {
+            "title": "Support",
+            "body": f"""
+<p class="lead">A question, a problem, an idea to improve MemoGift? Write to us — we're happy to help.</p>
+<p><a class="button" href="mailto:{EMAIL}?subject=MemoGift%20-%20Support">Email {EMAIL}</a></p>
+<p>To help us answer faster, please tell us your phone model and, if possible, add a screenshot.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How do I add a gift?</summary>
+<p>In “My gifts”, tap the + button at the bottom right. Only the name is required; add the expiry date to get reminders. You can attach up to 5 photos or PDFs and scan the voucher's code with your camera.</p></details>
+<details><summary>When will I get reminders?</summary>
+<p>1 month, 1 week and 1 day before each gift's expiry date. Check that notifications are allowed in the app (Profile → Notifications) and in your phone's settings.</p></details>
+<details><summary>I forgot my password</summary>
+<p>On the sign-in screen, tap “Forgot password?” and enter your email address: you'll receive a link to choose a new one.</p></details>
+<details><summary>I didn't receive the confirmation email</summary>
+<p>Check your spam or junk folder. If you can't find it, write to us from the address you used for your account.</p></details>
+<details><summary>How do I delete my account and my data?</summary>
+<p>In the app: Profile → Delete my account. After two confirmations, your account, gifts, wishes, ideas, photos and PDFs are permanently erased. You can also ask us by email.</p></details>
+<details><summary>Is my data safe?</summary>
+<p>Yes: each user only sees their own data, files are kept in private storage and everything is encrypted in transit. No ads, no selling of data. Details in our <a href="../privacy/">privacy policy</a>.</p></details>
+""",
+        },
+        "confirmed": {
+            "title": "Email address confirmed!",
+            "text": "Thank you! Your MemoGift account is now active. Go back to the app and sign in with your email address and password.",
+        },
+    },
+}
+
+
+def page(lang: str, key: str, depth: int, title: str, description: str, content: str) -> str:
+    t = TEXTS[lang]
+    up = "../" * depth
+    nav = t["nav"]
+    pills = "".join(
+        f'<a href="{up}{l}/{SLUGS[key]}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
+        for l in LANGS
+    )
+    alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://memogift.com/{l}/{SLUGS[key]}">' for l in LANGS)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+<meta name="theme-color" content="#5E0137">
+{alternates}
+<link rel="icon" type="image/png" href="{up}assets/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{up}assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{up}{lang}/"><img src="{up}assets/logo-256.png" alt=""><span>MemoGift</span></a>
+  <nav class="langs" aria-label="Language">{pills}</nav>
+</header>
+<main>
+{content}
+</main>
+<footer>
+  <span>© 2026 MemoGift</span>
+  <a href="{up}{lang}/privacy/">{nav['privacy']}</a>
+  <a href="{up}{lang}/terms/">{nav['terms']}</a>
+  <a href="{up}{lang}/support/">{nav['support']}</a>
+  <a href="mailto:{EMAIL}">{EMAIL}</a>
+</footer>
+</body>
+</html>
+"""
+
+
+def write(path: str, html: str) -> None:
+    target = ROOT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html, encoding="utf-8")
+    print("écrit :", path)
+
+
+def build() -> None:
+    for lang in LANGS:
+        t = TEXTS[lang]
+        h = t["home"]
+        home = f"""<section class="hero">
+  <img src="../assets/logo-256.png" alt="MemoGift">
+  <p class="wordmark">MemoGift</p>
+  <p class="tagline">{t['tagline']}</p>
+  <p class="lead">{h['intro']}</p>
+  <p class="soon">{h['soon']}</p>
+  <div class="links">
+    <a href="privacy/">{t['nav']['privacy']}</a>
+    <a href="terms/">{t['nav']['terms']}</a>
+    <a href="support/">{t['nav']['support']}</a>
+  </div>
+</section>"""
+        write(f"{lang}/index.html", page(lang, "home", 1, h["title"], h["description"], home))
+        for key in ("privacy", "terms", "support"):
+            p = t[key]
+            label = {"fr": "Dernière mise à jour :", "en": "Last updated:"}[lang]
+            updated = "" if key == "support" else f'<p class="updated">{label} {UPDATED[lang]}</p>'
+            body = f'<article class="page"><h1>{p["title"]}</h1>{updated}{p["body"]}</article>'
+            write(f"{lang}/{SLUGS[key]}index.html", page(lang, key, 2, f"{p['title']} — MemoGift", h["description"], body))
+
+    # Accueil : anglais par défaut, français si le navigateur est en français.
+    en_home = (ROOT / "en/index.html").read_text(encoding="utf-8")
+    redirect = """<script>(function(){var l=(navigator.language||'').slice(0,2);var ok=%s;if(l!=='en'&&ok.indexOf(l)>=0){location.replace(l+'/');}})();</script>""" % (
+        "[" + ",".join(f"'{l}'" for l in LANGS) + "]"
+    )
+    root_home = en_home.replace('href="../', 'href="').replace('src="../', 'src="').replace("</head>", redirect + "\n</head>")
+    root_home = root_home.replace('href="privacy/"', 'href="en/privacy/"').replace('href="terms/"', 'href="en/terms/"').replace('href="support/"', 'href="en/support/"')
+    write("index.html", root_home)
+
+    # Page « E-mail confirmé » (lien de l'e-mail de confirmation Supabase) : langue du navigateur.
+    variants = "".join(
+        f'<div class="variant" lang="{l}" data-lang="{l}" hidden><h1>{TEXTS[l]["confirmed"]["title"]}</h1><p class="lead">{TEXTS[l]["confirmed"]["text"]}</p></div>'
+        for l in LANGS
+    )
+    confirmed = f"""<section class="hero">
+  <img src="../assets/logo-256.png" alt="MemoGift">
+  <div style="margin-top:22px">{variants}</div>
+</section>
+<script>(function(){{var l=(navigator.language||'en').slice(0,2);var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
+    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], confirmed)
+    write("email-confirmed/index.html", html.replace('<link rel="alternate"', '<link rel="x-alt"'))
+
+
+if __name__ == "__main__":
+    build()
