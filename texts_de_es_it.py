@@ -33,6 +33,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
   <li>Deine E-Mail-Adresse und dein Passwort (das Passwort ist verschlüsselt: niemand kann es lesen, auch wir nicht).</li>
   <li>Dein Vorname und, falls du ihn angibst, dein Nachname.</li>
   <li>Deine Einstellungen: Sprache der App, Erinnerungen an oder aus.</li>
+  <li>Wenn du dich mit Apple oder Google anmeldest: die E-Mail-Adresse, die sie uns übermitteln (bei Apple kann das eine Weiterleitungsadresse sein, wenn du deine E-Mail verbirgst), und deinen Namen, falls sie ihn teilen. Dein Apple- oder Google-Passwort erhalten wir nie.</li>
 </ul>
 <h3>Was du in der App speicherst</h3>
 <ul>
@@ -59,6 +60,12 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Deine Daten und Dateien werden bei <strong>Supabase</strong> gehostet, unserem Anbieter für Datenbank und Hosting. Jede Person kann nur auf ihre eigenen Daten zugreifen: Das stellt die Datenbank selbst sicher. Fotos und PDFs liegen in einem privaten Speicher, der nur über zeitlich begrenzte Links erreichbar ist. Die Verbindung zwischen App und Servern ist verschlüsselt (HTTPS).</p>
 <p>Sollten Daten außerhalb der Europäischen Union verarbeitet werden, geschieht dies nur mit den von der DSGVO vorgesehenen Garantien (zum Beispiel den Standardvertragsklauseln der Europäischen Kommission).</p>
 <p>Erinnerungen werden auf deinem Handy geplant: Es wird kein Werbe- oder Tracking-Server genutzt.</p>
+<h3>Unsere weiteren Dienstleister</h3>
+<ul>
+  <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich) versendet die E-Mails zu deinem Konto (Bestätigung der Registrierung, Passwort vergessen, Passwort geändert). Brevo erhält nur deine E-Mail-Adresse, deinen Vornamen und den Inhalt dieser Nachrichten.</li>
+  <li><strong>Apple</strong> und <strong>Google</strong>, wenn du dich mit ihnen anmeldest: Die Anmeldung erfolgt nach ihren eigenen Datenschutzregeln. Wir erhalten nur die oben beschriebenen Informationen.</li>
+  <li><strong>Expo</strong> (650 Industries, USA), das Werkzeug, mit dem die App gebaut wird, liefert App-Updates aus. Dafür erhält es technische Informationen (App-Version, Handy- und Systemtyp), ohne Bezug zum Inhalt deines Kontos.</li>
+</ul>
 
 <h2>Wie lange wir sie aufbewahren</h2>
 <p>Deine Daten werden aufbewahrt, solange dein Konto besteht. Wenn du ein Geschenk, einen Wunsch, eine Idee oder eine Datei löschst, wird sie gelöscht. Wenn du dein Konto löschst (Profil → Mein Konto löschen), werden alle deine Daten und Dateien endgültig gelöscht.</p>
@@ -166,6 +173,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
   <li>Tu correo electrónico y tu contraseña (la contraseña está cifrada: nadie puede leerla, ni siquiera nosotros).</li>
   <li>Tu nombre y, si lo añades, tus apellidos.</li>
   <li>Tus preferencias: idioma de la app, recordatorios activados o no.</li>
+  <li>Si inicias sesión con Apple o Google: la dirección de correo que nos transmiten (con Apple, puede ser una dirección de reenvío si decides ocultar tu correo) y tu nombre si lo comparten. Nunca recibimos tu contraseña de Apple o Google.</li>
 </ul>
 <h3>Lo que guardas en la app</h3>
 <ul>
@@ -192,6 +200,12 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Tus datos y archivos están alojados en <strong>Supabase</strong>, nuestro proveedor de base de datos y alojamiento. Cada usuario solo puede acceder a sus propios datos: lo garantiza la propia base de datos. Las fotos y los PDF se guardan en un espacio privado, accesible solo mediante enlaces temporales. La comunicación entre la app y los servidores está cifrada (HTTPS).</p>
 <p>Si algún dato se tratara fuera de la Unión Europea, solo sería con las garantías previstas por el RGPD (por ejemplo, las cláusulas contractuales tipo de la Comisión Europea).</p>
 <p>Los recordatorios se programan en tu teléfono: no se utiliza ningún servidor de publicidad ni de seguimiento.</p>
+<h3>Nuestros otros proveedores</h3>
+<ul>
+  <li><strong>Brevo</strong> (Sendinblue SAS, Francia) envía los correos relacionados con tu cuenta (confirmación del registro, contraseña olvidada, contraseña cambiada). Brevo solo recibe tu dirección de correo, tu nombre y el contenido de esos mensajes.</li>
+  <li><strong>Apple</strong> y <strong>Google</strong>, si decides iniciar sesión con ellos: el inicio de sesión se rige por sus propias normas de privacidad. Solo recibimos la información descrita más arriba.</li>
+  <li><strong>Expo</strong> (650 Industries, Estados Unidos), la herramienta con la que se construye la app, proporciona las actualizaciones de la app. Para ello recibe información técnica (versión de la app, tipo de teléfono y de sistema), sin relación con el contenido de tu cuenta.</li>
+</ul>
 
 <h2>Cuánto tiempo los conservamos</h2>
 <p>Tus datos se conservan mientras exista tu cuenta. Cuando eliminas un regalo, un deseo, una idea o un archivo, se borra. Cuando eliminas tu cuenta (Perfil → Eliminar mi cuenta), todos tus datos y archivos se borran definitivamente.</p>
@@ -299,6 +313,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
   <li>Il tuo indirizzo e-mail e la tua password (la password è cifrata: nessuno può leggerla, nemmeno noi).</li>
   <li>Il tuo nome e, se lo aggiungi, il tuo cognome.</li>
   <li>Le tue preferenze: lingua dell'app, promemoria attivi o no.</li>
+  <li>Se accedi con Apple o Google: l'indirizzo e-mail che ci trasmettono (con Apple può trattarsi di un indirizzo di inoltro se scegli di nascondere la tua e-mail) e il tuo nome se lo condividono. Non riceviamo mai la tua password Apple o Google.</li>
 </ul>
 <h3>Quello che salvi nell'app</h3>
 <ul>
@@ -325,6 +340,12 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>I tuoi dati e i tuoi file sono ospitati da <strong>Supabase</strong>, il nostro fornitore di database e hosting. Ogni utente può accedere solo ai propri dati: lo garantisce il database stesso. Foto e PDF sono conservati in uno spazio privato, raggiungibile solo tramite link temporanei. Le comunicazioni tra l'app e i server sono cifrate (HTTPS).</p>
 <p>Se alcuni dati dovessero essere trattati al di fuori dell'Unione europea, ciò avverrebbe solo con le garanzie previste dal GDPR (ad esempio le clausole contrattuali tipo della Commissione europea).</p>
 <p>I promemoria sono programmati sul tuo telefono: non viene usato alcun server pubblicitario o di tracciamento.</p>
+<h3>Gli altri nostri fornitori</h3>
+<ul>
+  <li><strong>Brevo</strong> (Sendinblue SAS, Francia) invia le e-mail relative al tuo account (conferma della registrazione, password dimenticata, password modificata). Brevo riceve solo il tuo indirizzo e-mail, il tuo nome e il contenuto di questi messaggi.</li>
+  <li><strong>Apple</strong> e <strong>Google</strong>, se scegli di accedere con loro: l'accesso segue le loro regole sulla privacy. Riceviamo solo le informazioni descritte sopra.</li>
+  <li><strong>Expo</strong> (650 Industries, Stati Uniti), lo strumento con cui è costruita l'app, fornisce gli aggiornamenti dell'app. Per farlo riceve informazioni tecniche (versione dell'app, tipo di telefono e di sistema), senza alcun legame con il contenuto del tuo account.</li>
+</ul>
 
 <h2>Per quanto tempo li conserviamo</h2>
 <p>I tuoi dati sono conservati finché il tuo account esiste. Quando elimini un regalo, un desiderio, un'idea o un file, viene cancellato. Quando elimini il tuo account (Profilo → Elimina il mio account), tutti i tuoi dati e i tuoi file vengono cancellati definitivamente.</p>
