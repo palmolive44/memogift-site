@@ -10,7 +10,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "de": {
             "lang_name": "Deutsch",
             "tagline": "Jedes Geschenk zählt",
-            "updated": "30. November 2026",
+            "updated": "1. Dezember 2026",
             "updated_label": "Zuletzt aktualisiert:",
             "nav": {"privacy": "Datenschutz", "terms": "Nutzungsbedingungen", "support": "Support"},
             "home": {
@@ -78,6 +78,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 
 <h2>1. Der Dienst</h2>
 <p>MemoGift ist eine App, die dir hilft, den Überblick über deine Geschenkkarten und Gutscheine, ihre Gültigkeitsdaten, deine Wunschliste und deine Geschenkideen zu behalten. Die App wird von {PUBLISHER} herausgegeben und kostenlos angeboten.</p>
+<p>In einer künftigen Version kann ein kostenpflichtiges Premium-Angebot mit erweiterten Funktionen (zum Beispiel individuelle Erinnerungen, eine unbegrenzte Anzahl von Geschenken und vieles mehr) angeboten werden. Die Grundfunktionen bleiben kostenlos, und die Daten, die du bereits gespeichert hast, bleiben immer zugänglich, auch ohne Abo. Preis und Bedingungen dieses Angebots werden vor jedem Kauf klar angezeigt.</p>
 
 <h2>2. Dein Konto</h2>
 <ul>
@@ -142,7 +143,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "es": {
             "lang_name": "Español",
             "tagline": "Cada regalo cuenta",
-            "updated": "30 de noviembre de 2026",
+            "updated": "1 de diciembre de 2026",
             "updated_label": "Última actualización:",
             "nav": {"privacy": "Privacidad", "terms": "Términos de uso", "support": "Soporte"},
             "home": {
@@ -210,6 +211,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 
 <h2>1. El servicio</h2>
 <p>MemoGift es una app que te ayuda a llevar el control de tus tarjetas y vales regalo, de su fecha de validez, de tu lista de deseos y de tus ideas de regalo. La publica {PUBLISHER} y es gratuita.</p>
+<p>En una versión futura podrá ofrecerse una opción Premium de pago con funciones avanzadas (por ejemplo, recordatorios personalizados, un número ilimitado de regalos y mucho más). Las funciones básicas seguirán siendo gratuitas, y los datos que ya hayas guardado seguirán siempre accesibles, incluso sin suscripción. El precio y las condiciones de esta opción se indicarán claramente antes de cualquier compra.</p>
 
 <h2>2. Tu cuenta</h2>
 <ul>
@@ -274,7 +276,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "it": {
             "lang_name": "Italiano",
             "tagline": "Ogni regalo conta",
-            "updated": "30 novembre 2026",
+            "updated": "1º dicembre 2026",
             "updated_label": "Ultimo aggiornamento:",
             "nav": {"privacy": "Privacy", "terms": "Termini di utilizzo", "support": "Supporto"},
             "home": {
@@ -342,6 +344,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 
 <h2>1. Il servizio</h2>
 <p>MemoGift è un'app che ti aiuta a tenere traccia delle tue carte e dei tuoi buoni regalo, della loro data di validità, della tua lista dei desideri e delle tue idee regalo. L'app è pubblicata da {PUBLISHER} ed è gratuita.</p>
+<p>In una versione futura potrà essere proposta un'offerta Premium a pagamento con funzioni avanzate (ad esempio promemoria personalizzati, un numero illimitato di regali e molto altro). Le funzioni di base resteranno gratuite e i dati che hai già salvato resteranno sempre accessibili, anche senza abbonamento. Il prezzo e le condizioni di questa offerta saranno indicati chiaramente prima di qualsiasi acquisto.</p>
 
 <h2>2. Il tuo account</h2>
 <ul>
