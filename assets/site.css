@@ -102,3 +102,6 @@ footer a { color: var(--muted); }
 .alert { background: #FBE9E7; border-left: 4px solid #A3221A; color: #A3221A; border-radius: 12px; padding: 12px 16px; margin: 16px 0; font-weight: 700; }
 .form .button { width: 100%; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .form .button[disabled] { opacity: .6; cursor: default; }
+
+/* Un élément marqué « hidden » reste caché, même s'il a une classe qui l'affiche (ex. .button). */
+[hidden] { display: none !important; }

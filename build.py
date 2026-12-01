@@ -78,7 +78,7 @@ TEXTS = {
 <p>Les rappels sont programmés sur votre téléphone : aucun serveur publicitaire ou de suivi n'est utilisé.</p>
 <h3>Nos autres prestataires</h3>
 <ul>
-  <li><strong>Brevo</strong> (Sendinblue SAS, France) envoie les e-mails liés à votre compte (confirmation de l'inscription, mot de passe oublié, mot de passe modifié). Brevo reçoit uniquement votre adresse e-mail, votre prénom et le contenu de ces messages.</li>
+  <li><strong>Brevo</strong> (Sendinblue SAS, France) envoie les e-mails liés à votre compte (confirmation de l'inscription, mot de passe oublié, mot de passe modifié) et, si vous les avez activés, les rappels d'expiration par e-mail. Brevo reçoit uniquement votre adresse e-mail, votre prénom et le contenu de ces messages (pour un rappel : nom, solde et date de validité des cadeaux concernés).</li>
   <li><strong>Apple</strong> et <strong>Google</strong>, si vous choisissez de vous connecter avec eux : la connexion se fait selon leurs propres règles de confidentialité. Nous recevons seulement les informations décrites plus haut.</li>
   <li><strong>Expo</strong> (650 Industries, États-Unis), l'outil avec lequel l'app est construite, fournit les mises à jour de l'app. Pour cela, il reçoit des informations techniques (version de l'app, type de téléphone et de système), sans lien avec le contenu de votre compte.</li>
 </ul>
@@ -216,7 +216,7 @@ TEXTS = {
 <p>Reminders are scheduled on your phone: no advertising or tracking server is involved.</p>
 <h3>Our other service providers</h3>
 <ul>
-  <li><strong>Brevo</strong> (Sendinblue SAS, France) sends the emails related to your account (sign-up confirmation, forgotten password, password changed). Brevo only receives your email address, your first name and the content of these messages.</li>
+  <li><strong>Brevo</strong> (Sendinblue SAS, France) sends the emails related to your account (sign-up confirmation, forgotten password, password changed) and, if you have switched them on, expiry reminders by email. Brevo only receives your email address, your first name and the content of these messages (for a reminder: name, balance and expiry date of the gifts concerned).</li>
   <li><strong>Apple</strong> and <strong>Google</strong>, if you choose to sign in with them: sign-in follows their own privacy rules. We only receive the information described above.</li>
   <li><strong>Expo</strong> (650 Industries, United States), the tool used to build the app, delivers app updates. To do so, it receives technical information (app version, phone and system type), unrelated to the content of your account.</li>
 </ul>
@@ -536,6 +536,74 @@ def build_reset() -> None:
     write("reset-password/index.html", without_language_pills(html))
 
 
+def build_unsubscribe() -> None:
+    """Page /unsubscribe/ : ouverte depuis le lien en bas des e-mails de rappel (MVP2).
+    La désinscription ne se fait qu'après un clic sur le bouton (les antivirus des
+    messageries ouvrent les liens des e-mails tout seuls). Langue : paramètre l=
+    du lien, sinon celle du navigateur."""
+    import json
+    from texts_unsubscribe import UNSUBSCRIBE
+
+    texts_json = json.dumps(UNSUBSCRIBE, ensure_ascii=False)
+    content = f"""<section class="hero" style="padding-top:8px">
+  <img src="../assets/logo-256.png" alt="MemoGift">
+</section>
+<article class="page">
+  <div class="form" id="app">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="alert" id="alert" hidden></div>
+    <button class="button" id="confirm" type="button" hidden></button>
+  </div>
+</article>
+<script>
+(function () {{
+  var URL_FN = {json.dumps(SUPABASE_URL + "/functions/v1/email-unsubscribe")};
+  var T = {texts_json};
+  var query = new URLSearchParams(location.search);
+  var lang = (query.get('l') || navigator.language || 'en').slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var u = query.get('u'), tok = query.get('t');
+  // Le lien personnel ne reste pas dans la barre d'adresse ni dans l'historique.
+  if (location.search) history.replaceState(null, '', location.pathname);
+
+  $('title').textContent = t.title;
+  $('intro').textContent = t.intro;
+  $('confirm').textContent = t.confirm;
+  function alertMsg(msg) {{ $('alert').textContent = msg; $('alert').hidden = !msg; }}
+
+  if (!u || !tok) {{ $('intro').hidden = true; alertMsg(t.invalid); return; }}
+  $('confirm').hidden = false;
+
+  $('confirm').addEventListener('click', function () {{
+    alertMsg('');
+    $('confirm').disabled = true;
+    fetch(URL_FN, {{
+      method: 'POST',
+      headers: {{ 'Content-Type': 'application/json' }},
+      body: JSON.stringify({{ u: u, t: tok }})
+    }}).then(function (res) {{
+      if (res.ok) {{
+        $('confirm').hidden = true;
+        $('title').textContent = t.done_title;
+        $('intro').textContent = t.done_text;
+        return;
+      }}
+      if (res.status === 400) {{ $('confirm').hidden = true; $('intro').hidden = true; alertMsg(t.invalid); return; }}
+      alertMsg(t.network);
+      $('confirm').disabled = false;
+    }}).catch(function () {{ alertMsg(t.network); $('confirm').disabled = false; }});
+  }});
+}})();
+</script>"""
+    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
+    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    write("unsubscribe/index.html", without_language_pills(html))
+
+
 if __name__ == "__main__":
     build()
     build_reset()
+    build_unsubscribe()

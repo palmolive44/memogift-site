@@ -9,6 +9,7 @@ Site public de l'app MemoGift : accueil, politique de confidentialité, conditio
 | Conditions | /xx/terms/ |
 | Support | /xx/support/ |
 | E-mail confirmé | /email-confirmed/ (langue du navigateur) |
+| Rappels par e-mail (désinscription) | /unsubscribe/ (lien en bas des e-mails de rappel ; langue du lien, sinon du navigateur ; texte dans `texts_unsubscribe.py`) |
 
 ## Modifier un texte
 

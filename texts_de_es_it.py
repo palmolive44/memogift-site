@@ -62,7 +62,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Erinnerungen werden auf deinem Handy geplant: Es wird kein Werbe- oder Tracking-Server genutzt.</p>
 <h3>Unsere weiteren Dienstleister</h3>
 <ul>
-  <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich) versendet die E-Mails zu deinem Konto (Bestätigung der Registrierung, Passwort vergessen, Passwort geändert). Brevo erhält nur deine E-Mail-Adresse, deinen Vornamen und den Inhalt dieser Nachrichten.</li>
+  <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich) versendet die E-Mails zu deinem Konto (Bestätigung der Registrierung, Passwort vergessen, Passwort geändert) und, wenn du sie eingeschaltet hast, die Ablauf-Erinnerungen per E-Mail. Brevo erhält nur deine E-Mail-Adresse, deinen Vornamen und den Inhalt dieser Nachrichten (bei einer Erinnerung: Name, Guthaben und Ablaufdatum der betroffenen Geschenke).</li>
   <li><strong>Apple</strong> und <strong>Google</strong>, wenn du dich mit ihnen anmeldest: Die Anmeldung erfolgt nach ihren eigenen Datenschutzregeln. Wir erhalten nur die oben beschriebenen Informationen.</li>
   <li><strong>Expo</strong> (650 Industries, USA), das Werkzeug, mit dem die App gebaut wird, liefert App-Updates aus. Dafür erhält es technische Informationen (App-Version, Handy- und Systemtyp), ohne Bezug zum Inhalt deines Kontos.</li>
 </ul>
@@ -202,7 +202,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Los recordatorios se programan en tu teléfono: no se utiliza ningún servidor de publicidad ni de seguimiento.</p>
 <h3>Nuestros otros proveedores</h3>
 <ul>
-  <li><strong>Brevo</strong> (Sendinblue SAS, Francia) envía los correos relacionados con tu cuenta (confirmación del registro, contraseña olvidada, contraseña cambiada). Brevo solo recibe tu dirección de correo, tu nombre y el contenido de esos mensajes.</li>
+  <li><strong>Brevo</strong> (Sendinblue SAS, Francia) envía los correos relacionados con tu cuenta (confirmación del registro, contraseña olvidada, contraseña cambiada) y, si los has activado, los recordatorios de caducidad por correo. Brevo solo recibe tu dirección de correo, tu nombre y el contenido de esos mensajes (en un recordatorio: nombre, saldo y fecha de caducidad de los regalos afectados).</li>
   <li><strong>Apple</strong> y <strong>Google</strong>, si decides iniciar sesión con ellos: el inicio de sesión se rige por sus propias normas de privacidad. Solo recibimos la información descrita más arriba.</li>
   <li><strong>Expo</strong> (650 Industries, Estados Unidos), la herramienta con la que se construye la app, proporciona las actualizaciones de la app. Para ello recibe información técnica (versión de la app, tipo de teléfono y de sistema), sin relación con el contenido de tu cuenta.</li>
 </ul>
@@ -342,7 +342,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>I promemoria sono programmati sul tuo telefono: non viene usato alcun server pubblicitario o di tracciamento.</p>
 <h3>Gli altri nostri fornitori</h3>
 <ul>
-  <li><strong>Brevo</strong> (Sendinblue SAS, Francia) invia le e-mail relative al tuo account (conferma della registrazione, password dimenticata, password modificata). Brevo riceve solo il tuo indirizzo e-mail, il tuo nome e il contenuto di questi messaggi.</li>
+  <li><strong>Brevo</strong> (Sendinblue SAS, Francia) invia le e-mail relative al tuo account (conferma della registrazione, password dimenticata, password modificata) e, se li hai attivati, i promemoria di scadenza via e-mail. Brevo riceve solo il tuo indirizzo e-mail, il tuo nome e il contenuto di questi messaggi (per un promemoria: nome, saldo e data di scadenza dei regali interessati).</li>
   <li><strong>Apple</strong> e <strong>Google</strong>, se scegli di accedere con loro: l'accesso segue le loro regole sulla privacy. Riceviamo solo le informazioni descritte sopra.</li>
   <li><strong>Expo</strong> (650 Industries, Stati Uniti), lo strumento con cui è costruita l'app, fornisce gli aggiornamenti dell'app. Per farlo riceve informazioni tecniche (versione dell'app, tipo di telefono e di sistema), senza alcun legame con il contenuto del tuo account.</li>
 </ul>
