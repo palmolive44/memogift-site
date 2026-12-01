@@ -15,7 +15,7 @@ from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).parent
-UPDATED = {"fr": "30 novembre 2026", "en": "30 November 2026"}
+UPDATED = {"fr": "1er décembre 2026", "en": "1 December 2026"}
 EMAIL = "hello@memogift.com"
 PUBLISHER = "Olivier Bertrand"
 LANGS = ["en", "fr", "de", "es", "it"]  # ordre d'affichage des pastilles
@@ -94,6 +94,7 @@ TEXTS = {
 
 <h2>1. Le service</h2>
 <p>MemoGift est une application qui vous aide à garder une trace de vos cartes et bons cadeaux, de leur date de validité, de votre wishlist et de vos idées cadeaux. L'app est éditée par {PUBLISHER} et proposée gratuitement.</p>
+<p>Une offre Premium payante, avec des fonctions avancées (par exemple des rappels personnalisés ou un nombre de cadeaux illimité), pourra être proposée dans une version future. Les fonctions de base resteront gratuites, et les données que vous avez déjà enregistrées resteront toujours accessibles, même sans abonnement. Le prix et les conditions de cette offre seront indiqués clairement avant tout achat.</p>
 
 <h2>2. Votre compte</h2>
 <ul>
@@ -224,6 +225,7 @@ TEXTS = {
 
 <h2>1. The service</h2>
 <p>MemoGift is an app that helps you keep track of your gift cards and vouchers, their expiry dates, your wishlist and your gift ideas. The app is published by {PUBLISHER} and offered free of charge.</p>
+<p>A paid Premium plan with advanced features (for example custom reminders or an unlimited number of gifts) may be offered in a future version. The core features will remain free, and the data you have already saved will always remain accessible, even without a subscription. The price and terms of this plan will be shown clearly before any purchase.</p>
 
 <h2>2. Your account</h2>
 <ul>
