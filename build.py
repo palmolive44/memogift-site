@@ -49,6 +49,7 @@ TEXTS = {
   <li>Votre adresse e-mail et votre mot de passe (le mot de passe est chiffré : personne ne peut le lire, pas même nous).</li>
   <li>Votre prénom et, si vous l'ajoutez, votre nom.</li>
   <li>Vos préférences : langue de l'app, rappels activés ou non.</li>
+  <li>Si vous vous connectez avec Apple ou Google : l'adresse e-mail qu'ils nous transmettent (avec Apple, il peut s'agir d'une adresse relais si vous choisissez de masquer votre e-mail) et votre nom s'ils le partagent. Nous ne recevons jamais votre mot de passe Apple ou Google.</li>
 </ul>
 <h3>Ce que vous enregistrez dans l'app</h3>
 <ul>
@@ -75,6 +76,12 @@ TEXTS = {
 <p>Vos données et vos fichiers sont hébergés par <strong>Supabase</strong>, notre fournisseur de base de données et d'hébergement. Chaque utilisateur ne peut accéder qu'à ses propres données : c'est vérifié directement par la base de données. Les photos et PDF sont rangés dans un espace privé, accessible seulement avec des liens temporaires. Les échanges entre l'app et les serveurs sont chiffrés (HTTPS).</p>
 <p>Si des données devaient être traitées en dehors de l'Union européenne, ce serait uniquement avec les garanties prévues par le RGPD (par exemple les clauses contractuelles types de la Commission européenne).</p>
 <p>Les rappels sont programmés sur votre téléphone : aucun serveur publicitaire ou de suivi n'est utilisé.</p>
+<h3>Nos autres prestataires</h3>
+<ul>
+  <li><strong>Brevo</strong> (Sendinblue SAS, France) envoie les e-mails liés à votre compte (confirmation de l'inscription, mot de passe oublié, mot de passe modifié). Brevo reçoit uniquement votre adresse e-mail, votre prénom et le contenu de ces messages.</li>
+  <li><strong>Apple</strong> et <strong>Google</strong>, si vous choisissez de vous connecter avec eux : la connexion se fait selon leurs propres règles de confidentialité. Nous recevons seulement les informations décrites plus haut.</li>
+  <li><strong>Expo</strong> (650 Industries, États-Unis), l'outil avec lequel l'app est construite, fournit les mises à jour de l'app. Pour cela, il reçoit des informations techniques (version de l'app, type de téléphone et de système), sans lien avec le contenu de votre compte.</li>
+</ul>
 
 <h2>Combien de temps nous les gardons</h2>
 <p>Vos données sont conservées tant que votre compte existe. Quand vous supprimez un cadeau, une envie, une idée ou un fichier, il est effacé. Quand vous supprimez votre compte (Profil → Supprimer mon compte), toutes vos données et tous vos fichiers sont définitivement effacés.</p>
@@ -180,6 +187,7 @@ TEXTS = {
   <li>Your email address and password (the password is encrypted: nobody can read it, not even us).</li>
   <li>Your first name and, if you add it, your last name.</li>
   <li>Your preferences: app language, reminders on or off.</li>
+  <li>If you sign in with Apple or Google: the email address they share with us (with Apple, this may be a relay address if you choose to hide your email) and your name if they share it. We never receive your Apple or Google password.</li>
 </ul>
 <h3>What you save in the app</h3>
 <ul>
@@ -206,6 +214,12 @@ TEXTS = {
 <p>Your data and files are hosted by <strong>Supabase</strong>, our database and hosting provider. Each user can only access their own data: this is enforced by the database itself. Photos and PDFs are kept in private storage, reachable only through temporary links. Traffic between the app and the servers is encrypted (HTTPS).</p>
 <p>Should any data be processed outside the European Union, this would only happen with the safeguards required by the GDPR (for example the European Commission's standard contractual clauses).</p>
 <p>Reminders are scheduled on your phone: no advertising or tracking server is involved.</p>
+<h3>Our other service providers</h3>
+<ul>
+  <li><strong>Brevo</strong> (Sendinblue SAS, France) sends the emails related to your account (sign-up confirmation, forgotten password, password changed). Brevo only receives your email address, your first name and the content of these messages.</li>
+  <li><strong>Apple</strong> and <strong>Google</strong>, if you choose to sign in with them: sign-in follows their own privacy rules. We only receive the information described above.</li>
+  <li><strong>Expo</strong> (650 Industries, United States), the tool used to build the app, delivers app updates. To do so, it receives technical information (app version, phone and system type), unrelated to the content of your account.</li>
+</ul>
 
 <h2>How long we keep it</h2>
 <p>Your data is kept for as long as your account exists. When you delete a gift, wish, idea or file, it is erased. When you delete your account (Profile → Delete my account), all your data and files are permanently erased.</p>
