@@ -10,6 +10,7 @@ Site public de l'app MemoGift : accueil, politique de confidentialité, conditio
 | Support | /xx/support/ |
 | E-mail confirmé | /email-confirmed/ (langue du navigateur) |
 | Rappels par e-mail (désinscription) | /unsubscribe/ (lien en bas des e-mails de rappel ; langue du lien, sinon du navigateur ; texte dans `texts_unsubscribe.py`) |
+| Ouvrir MemoGift | /app/ (bouton des e-mails de rappel : ouvre l'app ou propose le store ; texte dans `texts_open_app.py`, liens des stores dans `build.py` : `APP_STORE_URL`, `PLAY_STORE_URL`) |
 
 ## Modifier un texte
 
