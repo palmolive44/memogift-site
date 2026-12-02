@@ -603,7 +603,95 @@ def build_unsubscribe() -> None:
     write("unsubscribe/index.html", without_language_pills(html))
 
 
+# Liens des stores pour la page /app/. Laisser vide tant que l'app n'est pas publiée :
+# la page affiche alors « Bientôt sur l'App Store et Google Play ».
+# App Store : lien « https://apps.apple.com/app/idXXXXXXXXXX » (App Store Connect → Informations sur l'app → Apple ID).
+APP_STORE_URL = ""
+# Google Play : https://play.google.com/store/apps/details?id=com.memogift.app (une fois l'app publiée).
+PLAY_STORE_URL = ""
+APP_SCHEME = "memogift://"
+ANDROID_PACKAGE = "com.memogift.app"
+
+
+def build_open_app() -> None:
+    """Page /app/ : ouverte depuis le bouton « Ouvrir MemoGift » des e-mails de rappel.
+    Gmail et Outlook bloquent les liens memogift:// dans les e-mails : on passe par cette
+    page, qui ouvre l'app (bouton) ou propose le store. Sur Android, l'app est ouverte
+    tout de suite si elle est installée (lien « intent », avec repli vers Google Play).
+    Langue : paramètre l= du lien, sinon celle du navigateur."""
+    import json
+    from texts_open_app import OPEN_APP
+
+    texts_json = json.dumps(OPEN_APP, ensure_ascii=False)
+    content = f"""<section class="hero" style="padding-top:8px">
+  <img src="../assets/logo-256.png" alt="MemoGift">
+</section>
+<article class="page">
+  <div class="form" id="app" style="text-align:center">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+    <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    <p class="hint" id="no-app" style="margin-top:28px" hidden></p>
+    <p id="stores" style="display:flex;flex-direction:column;gap:10px;margin:10px 0 0"></p>
+    <p class="soon" id="soon" hidden></p>
+  </div>
+</article>
+<script>
+(function () {{
+  var T = {texts_json};
+  var APP_STORE = {json.dumps(APP_STORE_URL)};
+  var PLAY_STORE = {json.dumps(PLAY_STORE_URL)};
+  var SCHEME = {json.dumps(APP_SCHEME)};
+  var PACKAGE = {json.dumps(ANDROID_PACKAGE)};
+  var query = new URLSearchParams(location.search);
+  var lang = (query.get('l') || navigator.language || 'en').slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+
+  $('title').textContent = t.title;
+  function store(url, label) {{
+    var a = document.createElement('a');
+    a.className = 'button'; a.href = url; a.textContent = label;
+    a.style.cssText = 'background:transparent;color:var(--primary);border:1.5px solid var(--primary);margin:0';
+    $('stores').appendChild(a);
+  }}
+  function stores() {{
+    var shown = false;
+    if (APP_STORE && !android) {{ store(APP_STORE, t.ios); shown = true; }}
+    if (PLAY_STORE && !ios) {{ store(PLAY_STORE, t.android); shown = true; }}
+    if (!shown) {{ $('soon').textContent = t.soon; $('soon').hidden = false; }}
+  }}
+
+  if (!ios && !android) {{ $('intro').textContent = t.desktop; stores(); return; }}
+
+  var link = SCHEME;
+  if (android) {{
+    var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
+    link = 'intent://#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }}
+  $('intro').textContent = t.intro;
+  $('open').textContent = t.open;
+  $('open').href = link;
+  $('open').hidden = false;
+  $('no-app').textContent = t.no_app;
+  $('no-app').hidden = false;
+  stores();
+  // Android : l'app s'ouvre tout de suite si elle est installée (sinon Chrome suit le repli).
+  if (android && PLAY_STORE) location.href = link;
+}})();
+</script>"""
+    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
+    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    write("app/index.html", without_language_pills(html))
+
+
 if __name__ == "__main__":
     build()
     build_reset()
     build_unsubscribe()
+    build_open_app()
