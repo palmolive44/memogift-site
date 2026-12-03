@@ -15,7 +15,8 @@ from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).parent
-UPDATED = {"fr": "1er décembre 2026", "en": "1 December 2026"}
+UPDATED = {"fr": "3 décembre 2026", "en": "3 December 2026"}
+TERMS_UPDATED = {"fr": "1er décembre 2026", "en": "1 December 2026", "de": "1. Dezember 2026", "es": "1 de diciembre de 2026", "it": "1º dicembre 2026"}
 EMAIL = "hello@memogift.com"
 PUBLISHER = "Olivier Bertrand"
 LANGS = ["en", "fr", "de", "es", "it"]  # ordre d'affichage des pastilles
@@ -74,7 +75,7 @@ TEXTS = {
 <p>Ces traitements sont nécessaires pour vous fournir le service que vous avez demandé en créant votre compte (exécution du contrat, article 6.1.b du RGPD).</p>
 
 <h2>Où sont stockées vos données ?</h2>
-<p>Vos données et vos fichiers sont hébergés par <strong>Supabase</strong>, notre fournisseur de base de données et d'hébergement. Chaque utilisateur ne peut accéder qu'à ses propres données : c'est vérifié directement par la base de données. Les photos et PDF sont rangés dans un espace privé, accessible seulement avec des liens temporaires. Les échanges entre l'app et les serveurs sont chiffrés (HTTPS).</p>
+<p>Vos données et vos fichiers sont hébergés par <strong>Supabase</strong>, notre fournisseur de base de données et d'hébergement, dans un centre de données situé dans l'<strong>Union européenne (Irlande)</strong>. Supabase est lié par un accord de traitement des données conforme au RGPD. Chaque utilisateur ne peut accéder qu'à ses propres données : c'est vérifié directement par la base de données. Les photos et PDF sont rangés dans un espace privé, accessible seulement avec des liens temporaires. Les échanges entre l'app et les serveurs sont chiffrés (HTTPS).</p>
 <p>Si des données devaient être traitées en dehors de l'Union européenne, ce serait uniquement avec les garanties prévues par le RGPD (par exemple les clauses contractuelles types de la Commission européenne).</p>
 <p>Les rappels sont programmés sur votre téléphone : aucun serveur publicitaire ou de suivi n'est utilisé.</p>
 <h3>Nos autres prestataires</h3>
@@ -212,7 +213,7 @@ TEXTS = {
 <p>This processing is necessary to provide the service you asked for by creating your account (performance of a contract, Article 6(1)(b) GDPR).</p>
 
 <h2>Where is your data stored?</h2>
-<p>Your data and files are hosted by <strong>Supabase</strong>, our database and hosting provider. Each user can only access their own data: this is enforced by the database itself. Photos and PDFs are kept in private storage, reachable only through temporary links. Traffic between the app and the servers is encrypted (HTTPS).</p>
+<p>Your data and files are hosted by <strong>Supabase</strong>, our database and hosting provider, in a data centre located in the <strong>European Union (Ireland)</strong>. Supabase is bound by a GDPR-compliant data processing agreement. Each user can only access their own data: this is enforced by the database itself. Photos and PDFs are kept in private storage, reachable only through temporary links. Traffic between the app and the servers is encrypted (HTTPS).</p>
 <p>Should any data be processed outside the European Union, this would only happen with the safeguards required by the GDPR (for example the European Commission's standard contractual clauses).</p>
 <p>Reminders are scheduled on your phone: no advertising or tracking server is involved.</p>
 <h3>Our other service providers</h3>
@@ -448,7 +449,9 @@ def build() -> None:
         for key in ("privacy", "terms", "support", "legal", "delete"):
             p = t[key]
             label = UPDATED_LABEL[lang]
-            updated = "" if key in ("support", "legal", "delete") else f'<p class="updated">{label} {UPDATED[lang]}</p>'
+            # Conditions : inchangées depuis le 1er décembre ; confidentialité : 3 décembre (région des données).
+            date = TERMS_UPDATED[lang] if key == "terms" else UPDATED[lang]
+            updated = "" if key in ("support", "legal", "delete") else f'<p class="updated">{label} {date}</p>'
             body = f'<article class="page"><h1>{p["title"]}</h1>{updated}{p["body"]}</article>'
             write(f"{lang}/{SLUGS[key]}index.html", page(lang, key, 2, f"{p['title']} — MemoGift", h["description"], body))
 
