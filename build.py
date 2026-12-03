@@ -350,9 +350,12 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
         f'<meta name="twitter:card" content="summary_large_image">'
     )
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" translate="no">
 <head>
 <meta charset="utf-8">
+<!-- Le site existe déjà en 5 langues : pas de traduction automatique du navigateur
+     (Chrome/Xiaomi retraduisait la page en français 2-3 s après le choix d'une autre langue). -->
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}">
