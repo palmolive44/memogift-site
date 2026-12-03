@@ -404,6 +404,30 @@ def write(path: str, html: str) -> None:
     print("écrit :", path)
 
 
+# Badges officiels des stores (assets/badges/, fichiers d'Apple et de Google, à ne pas modifier).
+# Affichés seulement quand APP_STORE_URL / PLAY_STORE_URL (plus bas) sont renseignés ;
+# sinon : « Bientôt sur l'App Store et Google Play ».
+STORE_ALT = {
+    "en": ("Download on the App Store", "Get it on Google Play"),
+    "fr": ("Télécharger dans l'App Store", "Disponible sur Google Play"),
+    "de": ("Laden im App Store", "Jetzt bei Google Play"),
+    "es": ("Consíguelo en el App Store", "Disponible en Google Play"),
+    "it": ("Scarica su App Store", "Disponibile su Google Play"),
+}
+
+
+def store_badges(lang: str, up: str, soon: str) -> str:
+    apple_alt, google_alt = STORE_ALT[lang]
+    badges = []
+    if APP_STORE_URL:
+        badges.append(f'<a href="{APP_STORE_URL}"><img class="badge-apple" src="{up}assets/badges/app-store-{lang}.svg" alt="{escape(apple_alt)}" width="138" height="44"></a>')
+    if PLAY_STORE_URL:
+        badges.append(f'<a href="{PLAY_STORE_URL}"><img class="badge-google" src="{up}assets/badges/google-play-{lang}.png" alt="{escape(google_alt)}" width="173" height="51"></a>')
+    if not badges:
+        return f'<p class="soon">{soon}</p>'
+    return f'<div class="stores">{"".join(badges)}</div>'
+
+
 def build() -> None:
     for lang in LANGS:
         t = TEXTS[lang]
@@ -413,7 +437,7 @@ def build() -> None:
   <h1 class="wordmark">MemoGift</h1>
   <p class="tagline">{t['tagline']}</p>
   <p class="lead">{h['intro']}</p>
-  <p class="soon">{h['soon']}</p>
+  {store_badges(lang, '../', h['soon'])}
   <div class="links">
     <a href="privacy/">{t['nav']['privacy']}</a>
     <a href="terms/">{t['nav']['terms']}</a>
@@ -669,7 +693,7 @@ def build_open_app() -> None:
     <p class="lead" id="intro"></p>
     <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
     <p class="hint" id="no-app" style="margin-top:28px" hidden></p>
-    <p id="stores" style="display:flex;flex-direction:column;gap:10px;margin:10px 0 0"></p>
+    <div id="stores" class="stores" style="margin-top:10px"></div>
     <p class="soon" id="soon" hidden></p>
   </div>
 </article>
@@ -690,16 +714,21 @@ def build_open_app() -> None:
   var android = /Android/.test(ua);
 
   $('title').textContent = t.title;
-  function store(url, label) {{
+  // Badges officiels (assets/badges/) dans la langue de la page.
+  var badgeLang = T[lang] ? lang : 'en';
+  function store(url, label, file, cls) {{
     var a = document.createElement('a');
-    a.className = 'button'; a.href = url; a.textContent = label;
-    a.style.cssText = 'background:transparent;color:var(--primary);border:1.5px solid var(--primary);margin:0';
+    a.href = url;
+    var img = document.createElement('img');
+    img.src = '../assets/badges/' + file + '-' + badgeLang + (file === 'app-store' ? '.svg' : '.png');
+    img.alt = label; img.className = cls;
+    a.appendChild(img);
     $('stores').appendChild(a);
   }}
   function stores() {{
     var shown = false;
-    if (APP_STORE && !android) {{ store(APP_STORE, t.ios); shown = true; }}
-    if (PLAY_STORE && !ios) {{ store(PLAY_STORE, t.android); shown = true; }}
+    if (APP_STORE && !android) {{ store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }}
+    if (PLAY_STORE && !ios) {{ store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }}
     if (!shown) {{ $('soon').textContent = t.soon; $('soon').hidden = false; }}
   }}
 
