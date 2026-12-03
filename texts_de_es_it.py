@@ -10,7 +10,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "de": {
             "lang_name": "Deutsch",
             "tagline": "Jedes Geschenk zählt",
-            "updated": "1. Dezember 2026",
+            "updated": "3. Dezember 2026",
             "updated_label": "Zuletzt aktualisiert:",
             "nav": {"privacy": "Datenschutz", "terms": "Nutzungsbedingungen", "support": "Support"},
             "home": {
@@ -57,7 +57,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Diese Verarbeitung ist erforderlich, um den Dienst zu erbringen, den du mit der Erstellung deines Kontos angefordert hast (Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO).</p>
 
 <h2>Wo werden deine Daten gespeichert?</h2>
-<p>Deine Daten und Dateien werden bei <strong>Supabase</strong> gehostet, unserem Anbieter für Datenbank und Hosting. Jede Person kann nur auf ihre eigenen Daten zugreifen: Das stellt die Datenbank selbst sicher. Fotos und PDFs liegen in einem privaten Speicher, der nur über zeitlich begrenzte Links erreichbar ist. Die Verbindung zwischen App und Servern ist verschlüsselt (HTTPS).</p>
+<p>Deine Daten und Dateien werden bei <strong>Supabase</strong> gehostet, unserem Anbieter für Datenbank und Hosting, in einem Rechenzentrum in der <strong>Europäischen Union (Irland)</strong>. Supabase ist an einen DSGVO-konformen Auftragsverarbeitungsvertrag gebunden. Jede Person kann nur auf ihre eigenen Daten zugreifen: Das stellt die Datenbank selbst sicher. Fotos und PDFs liegen in einem privaten Speicher, der nur über zeitlich begrenzte Links erreichbar ist. Die Verbindung zwischen App und Servern ist verschlüsselt (HTTPS).</p>
 <p>Sollten Daten außerhalb der Europäischen Union verarbeitet werden, geschieht dies nur mit den von der DSGVO vorgesehenen Garantien (zum Beispiel den Standardvertragsklauseln der Europäischen Kommission).</p>
 <p>Erinnerungen werden auf deinem Handy geplant: Es wird kein Werbe- oder Tracking-Server genutzt.</p>
 <h3>Unsere weiteren Dienstleister</h3>
@@ -150,7 +150,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "es": {
             "lang_name": "Español",
             "tagline": "Cada regalo cuenta",
-            "updated": "1 de diciembre de 2026",
+            "updated": "3 de diciembre de 2026",
             "updated_label": "Última actualización:",
             "nav": {"privacy": "Privacidad", "terms": "Términos de uso", "support": "Soporte"},
             "home": {
@@ -197,7 +197,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Este tratamiento es necesario para prestarte el servicio que solicitaste al crear tu cuenta (ejecución de un contrato, artículo 6.1.b del RGPD).</p>
 
 <h2>¿Dónde se guardan tus datos?</h2>
-<p>Tus datos y archivos están alojados en <strong>Supabase</strong>, nuestro proveedor de base de datos y alojamiento. Cada usuario solo puede acceder a sus propios datos: lo garantiza la propia base de datos. Las fotos y los PDF se guardan en un espacio privado, accesible solo mediante enlaces temporales. La comunicación entre la app y los servidores está cifrada (HTTPS).</p>
+<p>Tus datos y archivos están alojados en <strong>Supabase</strong>, nuestro proveedor de base de datos y alojamiento, en un centro de datos situado en la <strong>Unión Europea (Irlanda)</strong>. Supabase está sujeto a un acuerdo de tratamiento de datos conforme al RGPD. Cada usuario solo puede acceder a sus propios datos: lo garantiza la propia base de datos. Las fotos y los PDF se guardan en un espacio privado, accesible solo mediante enlaces temporales. La comunicación entre la app y los servidores está cifrada (HTTPS).</p>
 <p>Si algún dato se tratara fuera de la Unión Europea, solo sería con las garantías previstas por el RGPD (por ejemplo, las cláusulas contractuales tipo de la Comisión Europea).</p>
 <p>Los recordatorios se programan en tu teléfono: no se utiliza ningún servidor de publicidad ni de seguimiento.</p>
 <h3>Nuestros otros proveedores</h3>
@@ -290,7 +290,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "it": {
             "lang_name": "Italiano",
             "tagline": "Ogni regalo conta",
-            "updated": "1º dicembre 2026",
+            "updated": "3 dicembre 2026",
             "updated_label": "Ultimo aggiornamento:",
             "nav": {"privacy": "Privacy", "terms": "Termini di utilizzo", "support": "Supporto"},
             "home": {
@@ -337,7 +337,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Questo trattamento è necessario per fornirti il servizio che hai richiesto creando il tuo account (esecuzione di un contratto, art. 6, par. 1, lett. b del GDPR).</p>
 
 <h2>Dove sono conservati i tuoi dati?</h2>
-<p>I tuoi dati e i tuoi file sono ospitati da <strong>Supabase</strong>, il nostro fornitore di database e hosting. Ogni utente può accedere solo ai propri dati: lo garantisce il database stesso. Foto e PDF sono conservati in uno spazio privato, raggiungibile solo tramite link temporanei. Le comunicazioni tra l'app e i server sono cifrate (HTTPS).</p>
+<p>I tuoi dati e i tuoi file sono ospitati da <strong>Supabase</strong>, il nostro fornitore di database e hosting, in un data center situato nell'<strong>Unione europea (Irlanda)</strong>. Supabase è vincolata da un accordo sul trattamento dei dati conforme al GDPR. Ogni utente può accedere solo ai propri dati: lo garantisce il database stesso. Foto e PDF sono conservati in uno spazio privato, raggiungibile solo tramite link temporanei. Le comunicazioni tra l'app e i server sono cifrate (HTTPS).</p>
 <p>Se alcuni dati dovessero essere trattati al di fuori dell'Unione europea, ciò avverrebbe solo con le garanzie previste dal GDPR (ad esempio le clausole contrattuali tipo della Commissione europea).</p>
 <p>I promemoria sono programmati sul tuo telefono: non viene usato alcun server pubblicitario o di tracciamento.</p>
 <h3>Gli altri nostri fornitori</h3>
