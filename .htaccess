@@ -1,0 +1,24 @@
+# memogift.com — réglages du serveur (hébergement IONOS, Apache). Retour testeur 03/12/2026.
+# Sans effet sur GitHub Pages (ancien hébergeur) : ce fichier n'y est pas lu.
+
+# Page « introuvable » aux couleurs de MemoGift
+ErrorDocument 404 /404.html
+
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+  # Toujours HTTPS (1 an)
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Le site ne peut pas être affiché dans la page d'un autre site (clickjacking)
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Sources autorisées : le site lui-même + Supabase (pages « nouveau mot de passe »,
+  # « rappels par e-mail »). Les petits scripts sont écrits dans les pages (unsafe-inline).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://voeubdjbxgmiruywpmzl.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+</IfModule>
+
+# Fichiers de travail du dépôt : pas besoin de les servir
+<FilesMatch "\.(py|pyc|md)$">
+  Require all denied
+</FilesMatch>

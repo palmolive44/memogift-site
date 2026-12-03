@@ -73,7 +73,7 @@ details p { margin: 8px 0 0; }
 
 .hero { text-align: center; padding: 28px 0 8px; }
 .hero img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 10px 30px rgba(94,1,55,.18); }
-.wordmark { font-family: 'Lato', sans-serif; color: var(--primary); font-size: clamp(40px, 8vw, 56px); margin: 18px 0 0; }
+.wordmark { font-family: 'Lato', sans-serif; font-weight: 400; color: var(--primary); font-size: clamp(40px, 8vw, 56px); margin: 18px 0 0; }
 .tagline { font-family: 'Lato', sans-serif; font-style: italic; color: var(--primary); font-size: 21px; margin: 0 0 18px; }
 .soon { display: inline-block; background: var(--champagne); color: var(--primary); font-weight: 700; border-radius: 999px; padding: 8px 16px; }
 .links { display: flex; justify-content: center; gap: 10px 22px; flex-wrap: wrap; margin-top: 26px; }

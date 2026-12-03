@@ -19,7 +19,8 @@ UPDATED = {"fr": "1er décembre 2026", "en": "1 December 2026"}
 EMAIL = "hello@memogift.com"
 PUBLISHER = "Olivier Bertrand"
 LANGS = ["en", "fr", "de", "es", "it"]  # ordre d'affichage des pastilles
-SLUGS = {"home": "", "privacy": "privacy/", "terms": "terms/", "support": "support/"}
+OG_LOCALES = {"en": "en_GB", "fr": "fr_FR", "de": "de_DE", "es": "es_ES", "it": "it_IT"}
+SLUGS = {"home": "", "privacy": "privacy/", "terms": "terms/", "support": "support/", "legal": "legal/", "delete": "delete-account/"}
 
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 
@@ -306,6 +307,16 @@ TEXTS = {
 from texts_de_es_it import texts as _more  # noqa: E402
 
 TEXTS.update(_more(PUBLISHER, MAIL, EMAIL))
+
+# Mentions légales, suppression du compte sans l'app, 404 (texts_legal.py, 03/12/2026)
+from texts_legal import NOT_FOUND, texts as _legal  # noqa: E402
+
+for _l, _t in _legal(MAIL).items():
+    TEXTS[_l]["nav"]["legal"] = _t["nav_legal"]
+    TEXTS[_l]["nav"]["delete"] = _t["nav_delete"]
+    TEXTS[_l]["legal"] = _t["legal"]
+    TEXTS[_l]["delete"] = _t["delete"]
+    TEXTS[_l]["privacy"]["body"] += _t["privacy_hosting"]
 for _l, _t in TEXTS.items():
     if "updated" in _t:
         UPDATED[_l] = _t["updated"]
@@ -322,6 +333,22 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
         for l in LANGS
     )
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://memogift.com/{l}/{SLUGS[key]}">' for l in LANGS)
+    # Version par défaut (aucune langue ne correspond) : l'anglais.
+    alternates += f'<link rel="alternate" hreflang="x-default" href="https://memogift.com/en/{SLUGS[key]}">'
+    canonical = f"https://memogift.com/{lang}/{SLUGS[key]}"
+    og = (
+        f'<link rel="canonical" href="{canonical}">\n'
+        f'<meta property="og:type" content="website">\n'
+        f'<meta property="og:site_name" content="MemoGift">\n'
+        f'<meta property="og:title" content="{escape(title)}">\n'
+        f'<meta property="og:description" content="{escape(description)}">\n'
+        f'<meta property="og:url" content="{canonical}">\n'
+        f'<meta property="og:image" content="https://memogift.com/assets/og-image.png">\n'
+        f'<meta property="og:image:width" content="1200">\n'
+        f'<meta property="og:image:height" content="630">\n'
+        f'<meta property="og:locale" content="{OG_LOCALES[lang]}">\n'
+        f'<meta name="twitter:card" content="summary_large_image">'
+    )
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -331,13 +358,14 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
 <meta name="description" content="{escape(description)}">
 <meta name="theme-color" content="#5E0137">
 {alternates}
+{og}
 <link rel="icon" type="image/png" href="{up}assets/favicon.png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="{up}{lang}/"><img src="{up}assets/logo-256.png" alt=""><span>MemoGift</span></a>
+  <a class="brand" href="{up}{lang}/"><img src="{up}assets/logo-256.webp" alt="" width="44" height="44"><span>MemoGift</span></a>
   <nav class="langs" aria-label="Language">{pills}</nav>
 </header>
 <main>
@@ -348,6 +376,8 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
   <a href="{up}{lang}/privacy/">{nav['privacy']}</a>
   <a href="{up}{lang}/terms/">{nav['terms']}</a>
   <a href="{up}{lang}/support/">{nav['support']}</a>
+  <a href="{up}{lang}/legal/">{nav['legal']}</a>
+  <a href="{up}{lang}/delete-account/">{nav['delete']}</a>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
 </footer>
 </body>
@@ -358,7 +388,10 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
 def without_language_pills(html: str) -> str:
     """Pages ouvertes depuis un e-mail : la langue suit le navigateur, pas de pastilles."""
     import re
-    return re.sub(r'<nav class="langs".*?</nav>', "", html, flags=re.S)
+    html = re.sub(r'<nav class="langs".*?</nav>', "", html, flags=re.S)
+    html = re.sub(r'<link rel="canonical"[^>]*>\n?', "", html)
+    html = re.sub(r'<link rel="alternate" hreflang="x-default"[^>]*>', "", html)
+    return re.sub(r'<meta property="og:url"[^>]*>\n?', "", html)
 
 
 def write(path: str, html: str) -> None:
@@ -373,8 +406,8 @@ def build() -> None:
         t = TEXTS[lang]
         h = t["home"]
         home = f"""<section class="hero">
-  <img src="../assets/logo-256.png" alt="MemoGift">
-  <p class="wordmark">MemoGift</p>
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
+  <h1 class="wordmark">MemoGift</h1>
   <p class="tagline">{t['tagline']}</p>
   <p class="lead">{h['intro']}</p>
   <p class="soon">{h['soon']}</p>
@@ -385,10 +418,10 @@ def build() -> None:
   </div>
 </section>"""
         write(f"{lang}/index.html", page(lang, "home", 1, h["title"], h["description"], home))
-        for key in ("privacy", "terms", "support"):
+        for key in ("privacy", "terms", "support", "legal", "delete"):
             p = t[key]
             label = UPDATED_LABEL[lang]
-            updated = "" if key == "support" else f'<p class="updated">{label} {UPDATED[lang]}</p>'
+            updated = "" if key in ("support", "legal", "delete") else f'<p class="updated">{label} {UPDATED[lang]}</p>'
             body = f'<article class="page"><h1>{p["title"]}</h1>{updated}{p["body"]}</article>'
             write(f"{lang}/{SLUGS[key]}index.html", page(lang, key, 2, f"{p['title']} — MemoGift", h["description"], body))
 
@@ -407,7 +440,7 @@ def build() -> None:
         for l in LANGS
     )
     confirmed = f"""<section class="hero">
-  <img src="../assets/logo-256.png" alt="MemoGift">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
   <div style="margin-top:22px">{variants}</div>
 </section>
 <script>(function(){{var l=(navigator.language||'en').slice(0,2);var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
@@ -428,7 +461,7 @@ def build_reset() -> None:
 
     texts_json = json.dumps(RESET, ensure_ascii=False)
     content = f"""<section class="hero" style="padding-top:8px">
-  <img src="../assets/logo-256.png" alt="MemoGift">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
 </section>
 <article class="page">
   <div class="form" id="app">
@@ -456,7 +489,8 @@ def build_reset() -> None:
   var SUPABASE_URL = {json.dumps(SUPABASE_URL)};
   var KEY = {json.dumps(SUPABASE_PUBLISHABLE_KEY)};
   var T = {texts_json};
-  var lang = (navigator.language || 'en').slice(0, 2);
+  // Langue de l'app transmise dans le lien de l'e-mail (?l=fr), sinon celle du navigateur.
+  var lang = (new URLSearchParams(location.search).get('l') || navigator.language || 'en').slice(0, 2);
   var t = T[lang] || T.en;
   document.documentElement.lang = T[lang] ? lang : 'en';
   var $ = function (id) {{ return document.getElementById(id); }};
@@ -546,7 +580,7 @@ def build_unsubscribe() -> None:
 
     texts_json = json.dumps(UNSUBSCRIBE, ensure_ascii=False)
     content = f"""<section class="hero" style="padding-top:8px">
-  <img src="../assets/logo-256.png" alt="MemoGift">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
 </section>
 <article class="page">
   <div class="form" id="app">
@@ -624,7 +658,7 @@ def build_open_app() -> None:
 
     texts_json = json.dumps(OPEN_APP, ensure_ascii=False)
     content = f"""<section class="hero" style="padding-top:8px">
-  <img src="../assets/logo-256.png" alt="MemoGift">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
 </section>
 <article class="page">
   <div class="form" id="app" style="text-align:center">
@@ -690,8 +724,50 @@ def build_open_app() -> None:
     write("app/index.html", without_language_pills(html))
 
 
+def build_seo_files() -> None:
+    """robots.txt + sitemap.xml (pages publiques uniquement, avec leurs versions linguistiques)."""
+    write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://memogift.com/sitemap.xml\n")
+    urls = []
+    for key, slug in SLUGS.items():
+        for lang in LANGS:
+            links = "".join(
+                f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="https://memogift.com/{l}/{slug}"/>' for l in LANGS
+            )
+            links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="https://memogift.com/en/{slug}"/>'
+            urls.append(f"  <url>\n    <loc>https://memogift.com/{lang}/{slug}</loc>{links}\n  </url>")
+    write(
+        "sitemap.xml",
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n",
+    )
+
+
+def build_404() -> None:
+    """Page 404 aux couleurs de MemoGift (chemins depuis la racine : elle peut s'afficher à n'importe quelle adresse)."""
+    variants = "".join(
+        f'<div class="variant" lang="{l}" data-lang="{l}" hidden><h1>{NOT_FOUND[l][0]}</h1><p class="lead">{NOT_FOUND[l][1]}</p></div>'
+        for l in LANGS
+    )
+    homes = "".join(f'<a href="/{l}/">{TEXTS[l]["lang_name"]}</a>' for l in LANGS)
+    content = f"""<section class="hero">
+  <img src="/assets/logo-256.webp" alt="MemoGift" width="128" height="128">
+  <div style="margin-top:22px">{variants}</div>
+  <div class="links">{homes}</div>
+</section>
+<script>(function(){{var l=(navigator.language||'en').slice(0,2);var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
+    html = page("en", "home", 0, "MemoGift", TEXTS["en"]["home"]["description"], content)
+    html = without_language_pills(html.replace('<link rel="alternate"', '<link rel="x-alt"'))
+    html = html.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('href="en/', 'href="/en/')
+    html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    write("404.html", html)
+
+
 if __name__ == "__main__":
     build()
     build_reset()
     build_unsubscribe()
     build_open_app()
+    build_seo_files()
+    build_404()
