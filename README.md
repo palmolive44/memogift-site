@@ -16,7 +16,7 @@ Site public de l'app MemoGift : accueil, politique de confidentialité, conditio
 
 1. Modifier les textes dans `build.py` (dictionnaire `TEXTS`).
 2. Lancer `python3 build.py` : les pages HTML sont regénérées.
-3. Envoyer sur GitHub : le site se met à jour tout seul (GitHub Pages).
+3. Envoyer sur GitHub (PR fusionnée dans `main`) : le site se met à jour tout seul chez IONOS (Deploy Now).
 
 Ne pas modifier les fichiers `.html` à la main : ils sont écrasés à chaque génération.
 
@@ -28,6 +28,8 @@ Ne pas modifier les fichiers `.html` à la main : ils sont écrasés à chaque g
 
 ## Publication
 
-- Hébergé gratuitement par GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `/ (root)`).
-- Domaine : fichier `CNAME` = `memogift.com`, réglages DNS chez IONOS.
+- Hébergé chez **IONOS Deploy Now** depuis le 04/12/2026 (projet « memogift-site », branche `main`, dossier publié `./`) ; les workflows `.github/workflows/` ajoutés par IONOS publient chaque fusion. Les déploiements lancés par le robot IONOS peuvent demander une validation dans l'onglet Actions de GitHub.
+- Domaine memogift.com relié au projet Deploy Now (DNS IONOS : A / AAAA `@` et `www` gérés par Deploy Now ; e-mails MX, SPF, DKIM, Brevo, DMARC inchangés).
+- En-têtes de sécurité, page 404 et fichiers non servis : `.htaccess` (note A sur securityheaders.com).
+- Avant le 04/12/2026 : GitHub Pages (désactivé ; fichier `CNAME` retiré).
 - Polices hébergées sur le site (pas de Google Fonts) : aucune donnée de visiteur envoyée à un tiers.
