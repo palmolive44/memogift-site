@@ -759,6 +759,97 @@ def build_open_app() -> None:
     write("app/index.html", without_language_pills(html))
 
 
+def build_invite() -> None:
+    """Page /invite/?c=CODE : lien envoyé par le bouton « Inviter » de la fiche d'un proche
+    (app, MVP2, chantier 4a). Ouvre l'app sur l'écran d'invitation (memogift://invite/CODE),
+    sinon affiche le code à taper dans l'app après l'avoir installée.
+    Langue : paramètre l= du lien, sinon celle du navigateur."""
+    import json
+    from texts_invite import INVITE
+
+    texts_json = json.dumps(INVITE, ensure_ascii=False)
+    content = f"""<section class="hero" style="padding-top:8px">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
+</section>
+<article class="page">
+  <div class="form" id="app" style="text-align:center">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="alert" id="alert" hidden></div>
+    <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    <div id="code-box" style="margin-top:22px" hidden>
+      <p class="hint" id="code-label" style="margin:0"></p>
+      <p id="code" style="font-size:28px;font-weight:700;letter-spacing:3px;margin:6px 0 0"></p>
+    </div>
+    <p class="hint" id="no-app" style="margin-top:28px" hidden></p>
+    <div id="stores" class="stores" style="margin-top:10px"></div>
+    <p class="soon" id="soon" hidden></p>
+  </div>
+</article>
+<script>
+(function () {{
+  var T = {texts_json};
+  var APP_STORE = {json.dumps(APP_STORE_URL)};
+  var PLAY_STORE = {json.dumps(PLAY_STORE_URL)};
+  var SCHEME = {json.dumps(APP_SCHEME)};
+  var PACKAGE = {json.dumps(ANDROID_PACKAGE)};
+  var query = new URLSearchParams(location.search);
+  var lang = (query.get('l') || navigator.language || 'en').slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  // Code : 8 caractères sans 0/O, 1/I/L (même règle que l'app).
+  var code = (query.get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+
+  $('title').textContent = t.title;
+  if (!/^[A-Z2-9]{{8}}$/.test(code)) {{ $('alert').textContent = t.invalid; $('alert').hidden = false; return; }}
+
+  $('intro').textContent = t.intro;
+  $('code-label').textContent = t.code_label;
+  $('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+  $('code-box').hidden = false;
+
+  var badgeLang = T[lang] ? lang : 'en';
+  function store(url, label, file, cls) {{
+    var a = document.createElement('a');
+    a.href = url;
+    var img = document.createElement('img');
+    img.src = '../assets/badges/' + file + '-' + badgeLang + (file === 'app-store' ? '.svg' : '.png');
+    img.alt = label; img.className = cls;
+    a.appendChild(img);
+    $('stores').appendChild(a);
+  }}
+  function stores() {{
+    var shown = false;
+    if (APP_STORE && !android) {{ store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }}
+    if (PLAY_STORE && !ios) {{ store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }}
+    if (!shown) {{ $('soon').textContent = t.soon; $('soon').hidden = false; }}
+  }}
+  $('no-app').textContent = t.no_app;
+  $('no-app').hidden = false;
+
+  if (!ios && !android) {{ $('intro').textContent = t.intro + ' ' + t.desktop; stores(); return; }}
+
+  var link = SCHEME + 'invite/' + code;
+  if (android) {{
+    var fallback = PLAY_STORE || location.href;
+    link = 'intent://invite/' + code + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }}
+  $('open').textContent = t.open;
+  $('open').href = link;
+  $('open').hidden = false;
+  stores();
+}})();
+</script>"""
+    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
+    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    write("invite/index.html", without_language_pills(html))
+
+
 def build_seo_files() -> None:
     """robots.txt + sitemap.xml (pages publiques uniquement, avec leurs versions linguistiques)."""
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://memogift.com/sitemap.xml\n")
@@ -804,5 +895,6 @@ if __name__ == "__main__":
     build_reset()
     build_unsubscribe()
     build_open_app()
+    build_invite()
     build_seo_files()
     build_404()

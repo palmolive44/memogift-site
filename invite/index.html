@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<!-- Le site existe déjà en 5 langues : pas de traduction automatique du navigateur
+     (Chrome/Xiaomi retraduisait la page en français 2-3 s après le choix d'une autre langue). -->
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoGift</title>
+<meta name="description" content="MemoGift keeps your gift cards and vouchers safe, reminds you before they expire and keeps your wishlist and gift ideas in one place.">
+<meta name="theme-color" content="#5E0137">
+<link rel="x-alt" hreflang="en" href="https://memogift.com/en/"><link rel="x-alt" hreflang="fr" href="https://memogift.com/fr/"><link rel="x-alt" hreflang="de" href="https://memogift.com/de/"><link rel="x-alt" hreflang="es" href="https://memogift.com/es/"><link rel="x-alt" hreflang="it" href="https://memogift.com/it/"><link rel="x-alt" hreflang="x-default" href="https://memogift.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoGift">
+<meta property="og:title" content="MemoGift">
+<meta property="og:description" content="MemoGift keeps your gift cards and vouchers safe, reminds you before they expire and keeps your wishlist and gift ideas in one place.">
+<meta property="og:image" content="https://memogift.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../en/"><img src="../assets/logo-256.webp" alt="" width="44" height="44"><span>MemoGift</span></a>
+  
+</header>
+<main>
+<section class="hero" style="padding-top:8px">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
+</section>
+<article class="page">
+  <div class="form" id="app" style="text-align:center">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="alert" id="alert" hidden></div>
+    <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    <div id="code-box" style="margin-top:22px" hidden>
+      <p class="hint" id="code-label" style="margin:0"></p>
+      <p id="code" style="font-size:28px;font-weight:700;letter-spacing:3px;margin:6px 0 0"></p>
+    </div>
+    <p class="hint" id="no-app" style="margin-top:28px" hidden></p>
+    <div id="stores" class="stores" style="margin-top:10px"></div>
+    <p class="soon" id="soon" hidden></p>
+  </div>
+</article>
+<script>
+(function () {
+  var T = {"en": {"title": "You've been invited to MemoGift", "intro": "One of your loved ones would like to link your MemoGift accounts so you can share your wish lists.", "open": "Open the invitation in the app", "code_label": "Your invitation code", "no_app": "Don't have the app yet? Install it, create your account, then go to More > My loved ones > I have an invitation code.", "ios": "Download on the App Store", "android": "Get it on Google Play", "soon": "Coming soon to the App Store and Google Play", "desktop": "MemoGift is an app for iPhone and Android: open this link on your phone to accept the invitation.", "invalid": "This invitation link is incomplete. Ask your loved one to send it again."}, "fr": {"title": "Vous êtes invité(e) sur MemoGift", "intro": "Un de vos proches aimerait relier vos comptes MemoGift pour que vous puissiez partager vos listes de souhaits.", "open": "Ouvrir l'invitation dans l'app", "code_label": "Votre code d'invitation", "no_app": "Vous n'avez pas encore l'app ? Installez-la, créez votre compte, puis allez dans Plus > Mes proches > J'ai un code d'invitation.", "ios": "Télécharger dans l'App Store", "android": "Disponible sur Google Play", "soon": "Bientôt sur l'App Store et Google Play", "desktop": "MemoGift est une app pour iPhone et Android : ouvrez ce lien sur votre téléphone pour accepter l'invitation.", "invalid": "Ce lien d'invitation est incomplet. Demandez à votre proche de vous le renvoyer."}, "de": {"title": "Du wurdest zu MemoGift eingeladen", "intro": "Jemand, der dir nahesteht, möchte eure MemoGift-Konten verbinden, damit ihr eure Wunschlisten teilen könnt.", "open": "Einladung in der App öffnen", "code_label": "Dein Einladungscode", "no_app": "Du hast die App noch nicht? Installiere sie, erstelle dein Konto und gehe dann zu Mehr > Meine Liebsten > Ich habe einen Einladungscode.", "ios": "Im App Store laden", "android": "Jetzt bei Google Play", "soon": "Bald im App Store und bei Google Play", "desktop": "MemoGift ist eine App für iPhone und Android: Öffne diesen Link auf deinem Handy, um die Einladung anzunehmen.", "invalid": "Dieser Einladungslink ist unvollständig. Bitte um einen neuen Link."}, "es": {"title": "Te han invitado a MemoGift", "intro": "Un ser querido quiere vincular vuestras cuentas de MemoGift para que podáis compartir vuestras listas de deseos.", "open": "Abrir la invitación en la app", "code_label": "Tu código de invitación", "no_app": "¿Aún no tienes la app? Instálala, crea tu cuenta y ve a Más > Mis seres queridos > Tengo un código de invitación.", "ios": "Descargar en el App Store", "android": "Disponible en Google Play", "soon": "Muy pronto en el App Store y Google Play", "desktop": "MemoGift es una app para iPhone y Android: abre este enlace en tu móvil para aceptar la invitación.", "invalid": "Este enlace de invitación está incompleto. Pide que te lo vuelvan a enviar."}, "it": {"title": "Sei stato invitato su MemoGift", "intro": "Una persona cara vorrebbe collegare i vostri account MemoGift per condividere le vostre liste dei desideri.", "open": "Apri l'invito nell'app", "code_label": "Il tuo codice d'invito", "no_app": "Non hai ancora l'app? Installala, crea il tuo account, poi vai su Altro > Le mie persone care > Ho un codice d'invito.", "ios": "Scarica dall'App Store", "android": "Disponibile su Google Play", "soon": "Presto sull'App Store e su Google Play", "desktop": "MemoGift è un'app per iPhone e Android: apri questo link sul telefono per accettare l'invito.", "invalid": "Questo link d'invito è incompleto. Chiedi di rimandartelo."}};
+  var APP_STORE = "";
+  var PLAY_STORE = "";
+  var SCHEME = "memogift://";
+  var PACKAGE = "com.memogift.app";
+  var query = new URLSearchParams(location.search);
+  var lang = (query.get('l') || navigator.language || 'en').slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  // Code : 8 caractères sans 0/O, 1/I/L (même règle que l'app).
+  var code = (query.get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+
+  $('title').textContent = t.title;
+  if (!/^[A-Z2-9]{8}$/.test(code)) { $('alert').textContent = t.invalid; $('alert').hidden = false; return; }
+
+  $('intro').textContent = t.intro;
+  $('code-label').textContent = t.code_label;
+  $('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+  $('code-box').hidden = false;
+
+  var badgeLang = T[lang] ? lang : 'en';
+  function store(url, label, file, cls) {
+    var a = document.createElement('a');
+    a.href = url;
+    var img = document.createElement('img');
+    img.src = '../assets/badges/' + file + '-' + badgeLang + (file === 'app-store' ? '.svg' : '.png');
+    img.alt = label; img.className = cls;
+    a.appendChild(img);
+    $('stores').appendChild(a);
+  }
+  function stores() {
+    var shown = false;
+    if (APP_STORE && !android) { store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }
+    if (PLAY_STORE && !ios) { store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }
+    if (!shown) { $('soon').textContent = t.soon; $('soon').hidden = false; }
+  }
+  $('no-app').textContent = t.no_app;
+  $('no-app').hidden = false;
+
+  if (!ios && !android) { $('intro').textContent = t.intro + ' ' + t.desktop; stores(); return; }
+
+  var link = SCHEME + 'invite/' + code;
+  if (android) {
+    var fallback = PLAY_STORE || location.href;
+    link = 'intent://invite/' + code + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  $('open').textContent = t.open;
+  $('open').href = link;
+  $('open').hidden = false;
+  stores();
+})();
+</script>
+</main>
+<footer>
+  <span>© 2026 MemoGift</span>
+  <a href="../en/privacy/">Privacy</a>
+  <a href="../en/terms/">Terms of use</a>
+  <a href="../en/support/">Support</a>
+  <a href="../en/legal/">Legal notice</a>
+  <a href="../en/delete-account/">Delete my account</a>
+  <a href="mailto:hello@memogift.com">hello@memogift.com</a>
+</footer>
+</body>
+</html>
