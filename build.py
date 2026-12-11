@@ -850,6 +850,224 @@ def build_invite() -> None:
     write("invite/index.html", without_language_pills(html))
 
 
+def build_shared_list() -> None:
+    """Page /list/?t=… : une wishlist partagée par lien (app, MVP2, chantier 4d), lisible sans l'app.
+    Les données passent par la fonction Supabase « public-list » (jamais directement par la base).
+    On peut réserver un cadeau avec son prénom ; une clé tirée au hasard, gardée dans ce navigateur,
+    permet ensuite d'annuler ou de changer « Prévenir ». Tout le texte venant des listes est inséré
+    avec textContent (jamais en HTML). Langue : paramètre l= du lien, sinon celle du navigateur."""
+    import json
+    from texts_shared_list import OCCASIONS, SHARED_LIST
+
+    texts_json = json.dumps(SHARED_LIST, ensure_ascii=False)
+    occ_json = json.dumps(OCCASIONS, ensure_ascii=False)
+    content = f"""<style>
+  .sl-items {{ display: grid; gap: 14px; margin-top: 18px; text-align: left; }}
+  .sl-item {{ background: #fff; border: 1px solid #E6DCD3; border-radius: 16px; padding: 16px; display: grid; gap: 6px; }}
+  .sl-name {{ font-weight: 700; font-size: 17px; color: #2B1622; margin: 0; }}
+  .sl-meta {{ color: #6E5A64; font-size: 14px; margin: 0; }}
+  .sl-notes {{ font-size: 15px; margin: 2px 0 0; white-space: pre-line; }}
+  .sl-files {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }}
+  .sl-files img, .sl-pdf {{ width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: #EBDDE3; }}
+  .sl-pdf {{ display: flex; align-items: center; justify-content: center; font-weight: 700; color: #5E0137; text-decoration: none; border: 1px solid #E6DCD3; }}
+  .sl-taken {{ background: #F7F3EE; border-radius: 12px; padding: 10px; text-align: center; color: #6E5A64; font-weight: 700; margin: 6px 0 0; }}
+  .sl-mine {{ background: #FDF6EC; border: 1px solid #D9B45A; border-radius: 12px; padding: 12px; display: grid; gap: 6px; margin-top: 6px; }}
+  .sl-mine strong {{ color: #5E0137; }}
+  .sl-actions {{ display: flex; flex-wrap: wrap; gap: 6px 16px; }}
+  .sl-link {{ background: none; border: 0; padding: 0; color: #5E0137; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }}
+  .sl-form {{ display: grid; gap: 10px; margin-top: 8px; }}
+  .sl-form input[type=text] {{ font: inherit; padding: 12px; border: 1px solid #E6DCD3; border-radius: 12px; }}
+  .sl-form label {{ display: flex; gap: 8px; align-items: flex-start; font-size: 15px; }}
+  .sl-error {{ color: #A3221A; font-weight: 600; margin: 0; }}
+  .sl-app {{ margin-top: 30px; }}
+</style>
+<section class="hero" style="padding-top:8px">
+  <img src="../assets/logo-256.webp" alt="MemoGift" width="96" height="96">
+</section>
+<article class="page">
+  <div class="form" id="app" style="text-align:center">
+    <p class="hint" id="owner" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:0"></p>
+    <h1 id="title"></h1>
+    <p class="lead" id="intro" hidden></p>
+    <div class="alert" id="alert" hidden></div>
+    <p class="hint" id="empty" hidden></p>
+    <div class="sl-items" id="items"></div>
+    <div class="sl-app" id="app-promo" hidden>
+      <p class="hint" id="app-text"></p>
+      <div id="stores" class="stores" style="margin-top:10px"></div>
+      <p class="soon" id="soon" hidden></p>
+    </div>
+  </div>
+</article>
+<script>
+(function () {{
+  var FN = {json.dumps(SUPABASE_URL + "/functions/v1/public-list")};
+  var T = {texts_json};
+  var OCC = {occ_json};
+  var APP_STORE = {json.dumps(APP_STORE_URL)};
+  var PLAY_STORE = {json.dumps(PLAY_STORE_URL)};
+  var query = new URLSearchParams(location.search);
+  var lang = (query.get('l') || navigator.language || 'en').slice(0, 2);
+  if (!T[lang]) lang = 'en';
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var token = query.get('t') || '';
+  var owner = '';
+
+  // Clé de ce navigateur (pour retrouver et annuler sa réservation) et prénom déjà saisi.
+  function store(key, value) {{ try {{ if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); }} catch (e) {{ return null; }} }}
+  var guest = store('memogift.guestKey');
+  if (!guest || !/^[A-Za-z0-9_-]{{16,80}}$/.test(guest)) {{
+    var bytes = new Uint8Array(24);
+    crypto.getRandomValues(bytes);
+    guest = btoa(String.fromCharCode.apply(null, bytes)).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');
+    store('memogift.guestKey', guest);
+  }}
+
+  function fill(s, vars) {{ return s.replace(/\\{{(\\w+)\\}}/g, function (m, k) {{ return vars[k] != null ? vars[k] : m; }}); }}
+  function el(tag, cls, text) {{ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }}
+  function tag(x) {{ return (OCC[lang] && OCC[lang][x]) || (/^occasion_/.test(x) ? x.slice(9).replace(/_/g, ' ') : x); }}
+  function alertMsg(msg) {{ $('alert').textContent = msg || ''; $('alert').hidden = !msg; }}
+  function money(n, cur) {{ try {{ return new Intl.NumberFormat(lang, {{ style: 'currency', currency: cur }}).format(n); }} catch (e) {{ return n + ' ' + cur; }} }}
+
+  function call(body) {{
+    body.t = token; body.k = guest;
+    return fetch(FN, {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(body) }})
+      .then(function (res) {{ return res.json().catch(function () {{ return {{}}; }}).then(function (data) {{ data.status = res.status; return data; }}); }});
+  }}
+
+  function errorText(code) {{
+    if (code === 'wish_taken') return t.error_taken;
+    if (code === 'name_required') return t.name_required;
+    if (code === 'link_invalid') return t.invalid;
+    return t.network;
+  }}
+
+  function act(body, errBox) {{
+    return call(body).then(function (r) {{
+      if (r.error) {{ if (errBox) {{ errBox.textContent = errorText(r.error); errBox.hidden = false; }} else alertMsg(errorText(r.error)); if (r.error === 'wish_taken') load(); return; }}
+      load();
+    }}).catch(function () {{ if (errBox) {{ errBox.textContent = t.network; errBox.hidden = false; }} else alertMsg(t.network); }});
+  }}
+
+  function reserveForm(card, item, button) {{
+    button.hidden = true;
+    var form = el('form', 'sl-form');
+    form.appendChild(el('p', 'sl-name', fill(t.form_title, {{ item: item.name }})));
+    var name = el('input');
+    name.type = 'text'; name.maxLength = 60; name.autocomplete = 'given-name';
+    name.placeholder = t.form_name; name.setAttribute('aria-label', t.form_name);
+    name.value = store('memogift.guestName') || '';
+    form.appendChild(name);
+    var label = el('label');
+    var box = el('input'); box.type = 'checkbox';
+    label.appendChild(box); label.appendChild(el('span', null, fill(t.form_notify, {{ name: owner }})));
+    form.appendChild(label);
+    var err = el('p', 'sl-error'); err.hidden = true; form.appendChild(err);
+    var ok = el('button', 'button', t.form_ok); ok.type = 'submit';
+    var back = el('button', 'sl-link', t.form_cancel); back.type = 'button';
+    back.onclick = function () {{ form.remove(); button.hidden = false; }};
+    form.appendChild(ok); form.appendChild(back);
+    form.onsubmit = function (e) {{
+      e.preventDefault();
+      var v = name.value.replace(/\\s+/g, ' ').trim();
+      if (!v) {{ err.textContent = t.name_required; err.hidden = false; return; }}
+      store('memogift.guestName', v);
+      ok.disabled = true;
+      act({{ action: 'reserve', wish: item.id, name: v, notify: box.checked }}, err).then(function () {{ ok.disabled = false; }});
+    }};
+    card.appendChild(form);
+    name.focus();
+  }}
+
+  function render(list) {{
+    owner = list.owner_name || '';
+    $('owner').textContent = fill(t.owner, {{ name: owner }});
+    var title = list.name ? (/^occasion_/.test(list.name) ? tag(list.name) : list.name) : t.default_list;
+    $('title').textContent = title;
+    document.title = title + ' · MemoGift';
+    $('intro').textContent = fill(t.intro, {{ name: owner }});
+    $('intro').hidden = false;
+    var box = $('items');
+    box.textContent = '';
+    $('empty').textContent = t.empty;
+    $('empty').hidden = list.items.length > 0;
+    list.items.forEach(function (item) {{
+      var card = el('div', 'sl-item');
+      card.appendChild(el('p', 'sl-name', item.name));
+      var tags = (item.occasions || []).map(tag).join(' · ');
+      if (tags) card.appendChild(el('p', 'sl-meta', tags));
+      if (item.budget != null) card.appendChild(el('p', 'sl-meta', fill(t.budget, {{ amount: money(Number(item.budget), item.currency || 'EUR') }})));
+      if (item.notes) card.appendChild(el('p', 'sl-notes', item.notes));
+      if (item.attachments && item.attachments.length) {{
+        var files = el('div', 'sl-files');
+        item.attachments.forEach(function (a) {{
+          var link = el('a'); link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
+          if (a.kind === 'image') {{ var img = el('img'); img.src = a.url; img.alt = item.name; img.loading = 'lazy'; link.appendChild(img); }}
+          else {{ link.className = 'sl-pdf'; link.textContent = 'PDF'; }}
+          files.appendChild(link);
+        }});
+        card.appendChild(files);
+      }}
+      if (item.link) {{
+        var href = /^https?:\\/\\//i.test(item.link) ? item.link : 'https://' + item.link;
+        var a = el('a', null, t.open_link); a.href = href; a.target = '_blank'; a.rel = 'noopener nofollow';
+        a.className = 'sl-link'; card.appendChild(a);
+      }}
+      if (item.reserved_by_me) {{
+        var mine = el('div', 'sl-mine');
+        mine.appendChild(el('strong', null, '✓ ' + t.mine));
+        mine.appendChild(el('span', 'sl-meta', fill(item.notify_owner ? t.mine_knows : t.mine_secret, {{ name: owner }})));
+        var acts = el('div', 'sl-actions');
+        var n = el('button', 'sl-link', fill(item.notify_owner ? t.notify_off : t.notify_on, {{ name: owner }}));
+        n.type = 'button';
+        n.onclick = function () {{ act({{ action: 'reserve', wish: item.id, name: '', notify: !item.notify_owner }}); }};
+        var c = el('button', 'sl-link', t.cancel);
+        c.type = 'button';
+        c.onclick = function () {{ act({{ action: 'cancel', wish: item.id }}); }};
+        acts.appendChild(n); acts.appendChild(c); mine.appendChild(acts);
+        card.appendChild(mine);
+      }} else if (item.reserved) {{
+        card.appendChild(el('p', 'sl-taken', item.reserved_by ? fill(t.taken_by, {{ who: item.reserved_by }}) : t.taken));
+      }} else {{
+        var b = el('button', 'button', '🎁 ' + t.reserve);
+        b.type = 'button';
+        b.onclick = function () {{ alertMsg(''); reserveForm(card, item, b); }};
+        card.appendChild(b);
+      }}
+      box.appendChild(card);
+    }});
+    $('app-text').textContent = t.app;
+    var stores = $('stores'); stores.textContent = '';
+    var shown = false;
+    function badge(url, file, alt, cls) {{
+      var a = el('a'); a.href = url;
+      var img = el('img'); img.src = '../assets/badges/' + file + '-' + lang + (file === 'app-store' ? '.svg' : '.png'); img.alt = alt; img.className = cls;
+      a.appendChild(img); stores.appendChild(a); shown = true;
+    }}
+    if (APP_STORE) badge(APP_STORE, 'app-store', t.ios, 'badge-apple');
+    if (PLAY_STORE) badge(PLAY_STORE, 'google-play', t.android, 'badge-google');
+    $('soon').textContent = t.soon; $('soon').hidden = shown;
+    $('app-promo').hidden = false;
+  }}
+
+  function load() {{
+    return call({{ action: 'get' }}).then(function (r) {{
+      if (r.error || !r.items) {{ $('items').textContent = ''; $('intro').hidden = true; alertMsg(errorText(r.error || 'link_invalid')); return; }}
+      render(r);
+    }}).catch(function () {{ alertMsg(t.network); }});
+  }}
+
+  if (!/^[A-Za-z0-9_-]{{20,40}}$/.test(token)) {{ alertMsg(t.invalid); return; }}
+  load();
+}})();
+</script>"""
+    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
+    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n</head>')
+    write("list/index.html", without_language_pills(html))
+
+
 def build_seo_files() -> None:
     """robots.txt + sitemap.xml (pages publiques uniquement, avec leurs versions linguistiques)."""
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://memogift.com/sitemap.xml\n")
@@ -896,5 +1114,6 @@ if __name__ == "__main__":
     build_unsubscribe()
     build_open_app()
     build_invite()
+    build_shared_list()
     build_seo_files()
     build_404()
