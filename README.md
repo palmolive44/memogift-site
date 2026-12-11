@@ -12,6 +12,7 @@ Site public de l'app MemoGift : accueil, politique de confidentialité, conditio
 | Rappels par e-mail (désinscription) | /unsubscribe/ (lien en bas des e-mails de rappel ; langue du lien, sinon du navigateur ; texte dans `texts_unsubscribe.py`) |
 | Ouvrir MemoGift | /app/ (bouton des e-mails de rappel : ouvre l'app ou propose le store ; texte dans `texts_open_app.py`, liens des stores dans `build.py` : `APP_STORE_URL`, `PLAY_STORE_URL`) |
 | Invitation d'un proche | /invite/?c=CODE (lien du bouton « Inviter » de la fiche d'un proche, app MVP2 chantier 4a : ouvre l'app sur l'invitation, sinon affiche le code ; texte dans `texts_invite.py`) |
+| Liste partagée | /list/?t=… (lien « Créer un lien » d'une wishlist, app MVP2 chantier 4d : liste lisible sans l'app, réservation avec son prénom ; données par la fonction Supabase `public-list` ; texte dans `texts_shared_list.py`) |
 
 ## Modifier un texte
 
