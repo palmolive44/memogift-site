@@ -18,6 +18,14 @@ ErrorDocument 404 /404.html
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://voeubdjbxgmiruywpmzl.supabase.co; font-src 'self'; connect-src 'self' https://voeubdjbxgmiruywpmzl.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 </IfModule>
 
+# Version de test (branche « test », adresse …app-ionos.space) : jamais indexée par Google.
+# Sans effet sur memogift.com.
+<IfModule mod_headers.c>
+  <If "%{HTTP_HOST} =~ /\.app-ionos\.space$/">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
+
 # Fichiers de travail du dépôt : pas besoin de les servir
 <FilesMatch "\.(py|pyc|md)$">
   Require all denied

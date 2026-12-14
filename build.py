@@ -682,7 +682,9 @@ def build_open_app() -> None:
     Gmail et Outlook bloquent les liens memogift:// dans les e-mails : on passe par cette
     page, qui ouvre l'app (bouton) ou propose le store. Sur Android, l'app est ouverte
     tout de suite si elle est installée (lien « intent », avec repli vers Google Play).
-    Langue : paramètre l= du lien, sinon celle du navigateur."""
+    Langue : paramètre l= du lien, sinon celle du navigateur.
+    Écran de l'app (14/12/2026) : paramètre to= (gift/<id>, gifts, dates/<id>, dates) → la
+    fiche du bon ou de la date s'ouvre directement (memogift://gift/<id>) ; sinon l'accueil."""
     import json
     from texts_open_app import OPEN_APP
 
@@ -737,10 +739,14 @@ def build_open_app() -> None:
 
   if (!ios && !android) {{ $('intro').textContent = t.desktop; stores(); return; }}
 
-  var link = SCHEME;
+  // Écran à ouvrir dans l'app (seulement les formes connues : rien d'autre ne passe).
+  var to = query.get('to') || '';
+  var ID = '[0-9a-f]{{8}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{12}}';
+  if (!new RegExp('^(gifts|dates|gift/' + ID + '|dates/' + ID + ')$').test(to)) to = '';
+  var link = SCHEME + to;
   if (android) {{
     var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
-    link = 'intent://#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
+    link = 'intent://' + to + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
       ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
   }}
   $('intro').textContent = t.intro;
