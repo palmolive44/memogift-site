@@ -337,6 +337,8 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
     # Version par défaut (aucune langue ne correspond) : l'anglais.
     alternates += f'<link rel="alternate" hreflang="x-default" href="https://memogift.com/en/{SLUGS[key]}">'
     canonical = f"https://memogift.com/{lang}/{SLUGS[key]}"
+    # Image de l'aperçu du lien (WhatsApp…) dans la langue de la page (voir build_og.py).
+    og_image = "og-image.png" if lang == "en" else f"og-image-{lang}.png"
     og = (
         f'<link rel="canonical" href="{canonical}">\n'
         f'<meta property="og:type" content="website">\n'
@@ -344,7 +346,7 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
         f'<meta property="og:title" content="{escape(title)}">\n'
         f'<meta property="og:description" content="{escape(description)}">\n'
         f'<meta property="og:url" content="{canonical}">\n'
-        f'<meta property="og:image" content="https://memogift.com/assets/og-image.png">\n'
+        f'<meta property="og:image" content="https://memogift.com/assets/{og_image}">\n'
         f'<meta property="og:image:width" content="1200">\n'
         f'<meta property="og:image:height" content="630">\n'
         f'<meta property="og:locale" content="{OG_LOCALES[lang]}">\n'
