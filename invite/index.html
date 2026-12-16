@@ -39,6 +39,7 @@
     <p class="lead" id="intro"></p>
     <div class="alert" id="alert" hidden></div>
     <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    <a class="button" id="open-test" href="#" style="width:100%;box-sizing:border-box;text-align:center;margin-top:12px;background:#8A6A1F" hidden></a>
     <div id="code-box" style="margin-top:22px" hidden>
       <p class="hint" id="code-label" style="margin:0"></p>
       <p id="code" style="font-size:28px;font-weight:700;letter-spacing:3px;margin:6px 0 0"></p>
@@ -63,6 +64,23 @@
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
+  // Testeurs : 2e bouton vers « MemoGift Test » (voir TEST_APP_JSON dans build.py).
+  var TEST = {"scheme": "memogift-test", "package": "com.memogift.app.test", "label": {"en": "Open in MemoGift Test", "fr": "Ouvrir dans MemoGift Test", "de": "In MemoGift Test öffnen", "es": "Abrir en MemoGift Test", "it": "Apri in MemoGift Test"}};
+  var tester = query.get('test') === '1';
+  try {
+    if (tester) localStorage.setItem('memogift.testApp', '1');
+    else if (query.get('test') === '0') localStorage.removeItem('memogift.testApp');
+    else tester = localStorage.getItem('memogift.testApp') === '1';
+  } catch (e) {}
+  function testButton(path) {
+    if (!tester) return;
+    $('open-test').textContent = TEST.label[lang] || TEST.label.en;
+    $('open-test').href = android
+      ? 'intent://' + path + '#Intent;scheme=' + TEST.scheme + ';package=' + TEST.package +
+        ';S.browser_fallback_url=' + encodeURIComponent(location.origin + '/') + ';end'
+      : TEST.scheme + '://' + path;
+    $('open-test').hidden = false;
+  }
   // Code : 8 caractères sans 0/O, 1/I/L (même règle que l'app).
   var code = (query.get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 
@@ -104,6 +122,7 @@
   $('open').textContent = t.open;
   $('open').href = link;
   $('open').hidden = false;
+  testButton('invite/' + code);
   stores();
 })();
 </script>

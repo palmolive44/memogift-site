@@ -14,6 +14,10 @@ Site public de l'app MemoGift : accueil, politique de confidentialité, conditio
 | Invitation d'un proche | /invite/?c=CODE (lien du bouton « Inviter » de la fiche d'un proche, app MVP2 chantier 4a : ouvre l'app sur l'invitation, sinon affiche le code ; texte dans `texts_invite.py`) |
 | Liste partagée | /list/?t=… (lien « Créer un lien » d'une wishlist, app MVP2 chantier 4d : liste lisible sans l'app, réservation avec son prénom ; données par la fonction Supabase `public-list` ; texte dans `texts_shared_list.py`) |
 
+### Ouvrir « MemoGift Test »
+
+Sur le téléphone d'un testeur, ouvrir une fois `memogift.com/app/?test=1` dans son navigateur : les pages `/app/` et `/invite/` affichent alors un 2e bouton « Ouvrir dans MemoGift Test ». Pour l'enlever : `memogift.com/app/?test=0`. Les autres visiteurs ne voient rien. Réglages : `TEST_APP_JSON` dans `build.py`.
+
 ## Modifier un texte
 
 1. Modifier les textes dans `build.py` (dictionnaire `TEXTS`).
