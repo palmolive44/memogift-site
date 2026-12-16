@@ -32,6 +32,8 @@ Ne pas modifier les fichiers `.html` à la main : ils sont écrasés à chaque g
 - Allemand, espagnol, italien : dans `texts_de_es_it.py` (tutoiement, comme dans l'app). Relecture par des natifs conseillée.
 - Ajouter une langue : nouvelle entrée dans le dictionnaire, puis l'ajouter à `LANGS` dans `build.py`.
 
+- Image d'aperçu des liens (WhatsApp…) : une par langue, `assets/og-image-xx.png`, textes dans `build_og.py` (anglais : `og-image.png`).
+
 ## Publication
 
 - Hébergé chez **IONOS Deploy Now** depuis le 04/12/2026 (projet « memogift-site », branche `main`, dossier publié `./`) ; les workflows `.github/workflows/` ajoutés par IONOS publient chaque fusion. Les déploiements lancés par le robot IONOS peuvent demander une validation dans l'onglet Actions de GitHub.
