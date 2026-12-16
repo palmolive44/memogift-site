@@ -676,6 +676,45 @@ PLAY_STORE_URL = ""
 APP_SCHEME = "memogift://"
 ANDROID_PACKAGE = "com.memogift.app"
 
+# « MemoGift Test » (com.memogift.app.test), installée à côté de la vraie app chez les testeurs.
+# Les pages /app/ et /invite/ montrent un 2e bouton seulement sur un téléphone où l'on a ouvert
+# une fois memogift.com/app/?test=1 (gardé dans ce navigateur ; ?test=0 pour l'enlever).
+import json  # noqa: E402
+
+TEST_APP_JSON = json.dumps(
+    {
+        "scheme": "memogift-test",
+        "package": "com.memogift.app.test",
+        "label": {
+            "en": "Open in MemoGift Test",
+            "fr": "Ouvrir dans MemoGift Test",
+            "de": "In MemoGift Test öffnen",
+            "es": "Abrir en MemoGift Test",
+            "it": "Apri in MemoGift Test",
+        },
+    },
+    ensure_ascii=False,
+)
+TEST_BUTTON_HTML = '<a class="button" id="open-test" href="#" style="width:100%;box-sizing:border-box;text-align:center;margin-top:12px;background:#8A6A1F" hidden></a>'
+TEST_BUTTON_JS = """  // Testeurs : 2e bouton vers « MemoGift Test » (voir TEST_APP_JSON dans build.py).
+  var TEST = __TEST__;
+  var tester = query.get('test') === '1';
+  try {
+    if (tester) localStorage.setItem('memogift.testApp', '1');
+    else if (query.get('test') === '0') localStorage.removeItem('memogift.testApp');
+    else tester = localStorage.getItem('memogift.testApp') === '1';
+  } catch (e) {}
+  function testButton(path) {
+    if (!tester) return;
+    $('open-test').textContent = TEST.label[lang] || TEST.label.en;
+    $('open-test').href = android
+      ? 'intent://' + path + '#Intent;scheme=' + TEST.scheme + ';package=' + TEST.package +
+        ';S.browser_fallback_url=' + encodeURIComponent(location.origin + '/') + ';end'
+      : TEST.scheme + '://' + path;
+    $('open-test').hidden = false;
+  }
+""".replace("__TEST__", TEST_APP_JSON)
+
 
 def build_open_app() -> None:
     """Page /app/ : ouverte depuis le bouton « Ouvrir MemoGift » des e-mails de rappel.
@@ -697,6 +736,7 @@ def build_open_app() -> None:
     <h1 id="title"></h1>
     <p class="lead" id="intro"></p>
     <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    {TEST_BUTTON_HTML}
     <p class="hint" id="no-app" style="margin-top:28px" hidden></p>
     <div id="stores" class="stores" style="margin-top:10px"></div>
     <p class="soon" id="soon" hidden></p>
@@ -717,7 +757,7 @@ def build_open_app() -> None:
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
-
+{TEST_BUTTON_JS}
   $('title').textContent = t.title;
   // Badges officiels (assets/badges/) dans la langue de la page.
   var badgeLang = T[lang] ? lang : 'en';
@@ -753,11 +793,13 @@ def build_open_app() -> None:
   $('open').textContent = t.open;
   $('open').href = link;
   $('open').hidden = false;
+  testButton(to);
   $('no-app').textContent = t.no_app;
   $('no-app').hidden = false;
   stores();
   // Android : l'app s'ouvre tout de suite si elle est installée (sinon Chrome suit le repli).
-  if (android && PLAY_STORE) location.href = link;
+  // Testeurs : pas d'ouverture automatique, pour laisser le choix entre les deux apps.
+  if (android && PLAY_STORE && !tester) location.href = link;
 }})();
 </script>"""
     html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
@@ -783,6 +825,7 @@ def build_invite() -> None:
     <p class="lead" id="intro"></p>
     <div class="alert" id="alert" hidden></div>
     <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    {TEST_BUTTON_HTML}
     <div id="code-box" style="margin-top:22px" hidden>
       <p class="hint" id="code-label" style="margin:0"></p>
       <p id="code" style="font-size:28px;font-weight:700;letter-spacing:3px;margin:6px 0 0"></p>
@@ -807,7 +850,7 @@ def build_invite() -> None:
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
-  // Code : 8 caractères sans 0/O, 1/I/L (même règle que l'app).
+{TEST_BUTTON_JS}  // Code : 8 caractères sans 0/O, 1/I/L (même règle que l'app).
   var code = (query.get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 
   $('title').textContent = t.title;
@@ -848,6 +891,7 @@ def build_invite() -> None:
   $('open').textContent = t.open;
   $('open').href = link;
   $('open').hidden = false;
+  testButton('invite/' + code);
   stores();
 }})();
 </script>"""
