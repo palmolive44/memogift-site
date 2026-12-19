@@ -944,8 +944,10 @@ def build_shared_list() -> None:
     <div class="alert" id="alert" hidden></div>
     <p class="hint" id="empty" hidden></p>
     <div class="sl-items" id="items"></div>
-    <div class="sl-app" id="app-promo" hidden>
+    <div class="sl-app" id="app-promo" hidden style="margin-top:28px;padding-top:20px;border-top:1px solid #E8DCD3">
+      <h2 id="app-title" style="margin:0 0 6px"></h2>
       <p class="hint" id="app-text"></p>
+      <p style="margin:8px 0 0"><a id="app-discover" href="../" style="font-weight:700;text-decoration:underline"></a></p>
       <div id="stores" class="stores" style="margin-top:10px"></div>
       <p class="soon" id="soon" hidden></p>
     </div>
@@ -1090,7 +1092,10 @@ def build_shared_list() -> None:
       }}
       box.appendChild(card);
     }});
+    $('app-title').textContent = t.app_title;
     $('app-text').textContent = t.app;
+    $('app-discover').textContent = t.discover + ' \u203a';
+    $('app-discover').href = '../' + lang + '/';
     var stores = $('stores'); stores.textContent = '';
     var shown = false;
     function badge(url, file, alt, cls) {{
