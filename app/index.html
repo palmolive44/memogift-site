@@ -101,7 +101,8 @@
   // Écran à ouvrir dans l'app (seulement les formes connues : rien d'autre ne passe).
   var to = query.get('to') || '';
   var ID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-  if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + ')$').test(to)) to = '';
+  // open-list/<lien> : lien d'une liste partagée, ouvert dans l'app (proche relié, 20/12).
+  if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + '|open-list/[A-Za-z0-9_-]{16,64})$').test(to)) to = '';
   var link = SCHEME + to;
   if (android) {
     var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
