@@ -407,6 +407,21 @@ def write(path: str, html: str) -> None:
     print("écrit :", path)
 
 
+def write_shared_page(path: str, content: str, extra_head: str) -> None:
+    """Page ouverte depuis un lien partagé (app, liste, invitation).
+
+    La version anglaise reste à l'adresse habituelle (/app/, /list/, /invite/). Copies par langue
+    (/fr/app/, /de/list/…) : même page, mais l'aperçu du lien (WhatsApp, Messages…) est dans la
+    langue de celui qui partage (20/12/2026). Le texte de la page suit toujours le navigateur.
+    """
+    for lang in LANGS:
+        depth = 1 if lang == "en" else 2
+        body = content if lang == "en" else content.replace("../", "../../")
+        html = page(lang, "home", depth, "MemoGift", TEXTS[lang]["home"]["description"], body)
+        html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", extra_head + "</head>")
+        write(path if lang == "en" else f"{lang}/{path}", without_language_pills(html))
+
+
 # Badges officiels des stores (assets/badges/, fichiers d'Apple et de Google, à ne pas modifier).
 # Affichés seulement quand APP_STORE_URL / PLAY_STORE_URL (plus bas) sont renseignés ;
 # sinon : « Bientôt sur l'App Store et Google Play ».
@@ -807,9 +822,7 @@ def build_open_app() -> None:
   if (android && PLAY_STORE && !tester) location.href = link;
 }})();
 </script>"""
-    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
-    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    write("app/index.html", without_language_pills(html))
+    write_shared_page("app/index.html", content, '<meta name="robots" content="noindex">\n')
 
 
 def build_invite() -> None:
@@ -900,9 +913,7 @@ def build_invite() -> None:
   stores();
 }})();
 </script>"""
-    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
-    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    write("invite/index.html", without_language_pills(html))
+    write_shared_page("invite/index.html", content, '<meta name="robots" content="noindex">\n')
 
 
 def build_shared_list() -> None:
@@ -1132,9 +1143,7 @@ def build_shared_list() -> None:
   load();
 }})();
 </script>"""
-    html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], content)
-    html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", '<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n</head>')
-    write("list/index.html", without_language_pills(html))
+    write_shared_page("list/index.html", content, '<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n')
 
 
 def build_seo_files() -> None:
