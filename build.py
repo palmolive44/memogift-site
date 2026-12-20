@@ -784,7 +784,10 @@ def build_open_app() -> None:
   // Écran à ouvrir dans l'app (seulement les formes connues : rien d'autre ne passe).
   var to = query.get('to') || '';
   var ID = '[0-9a-f]{{8}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{4}}-[0-9a-f]{{12}}';
-  if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + ')$').test(to)) to = '';
+  // open-list/<lien> : lien d'une liste partagée, ouvert dans l'app (proche relié, 20/12).
+  // add-date/<occasion>/<jour>/<mois>/<année ou 0>/<0|1>/<nom>[/<occasion libre>] : « Partager cette date » (20/12).
+  var ADD = 'add-date/[a-z_]{{3,40}}/[0-9]{{1,2}}/[0-9]{{1,2}}/[0-9]{{1,4}}/[01]/[^/?#]{{1,400}}(/[^/?#]{{1,250}})?';
+  if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + '|open-list/[A-Za-z0-9_-]{{16,64}}|' + ADD + ')$').test(to)) to = '';
   var link = SCHEME + to;
   if (android) {{
     var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
@@ -941,6 +944,7 @@ def build_shared_list() -> None:
     <p class="hint" id="owner" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin:0"></p>
     <h1 id="title"></h1>
     <p class="lead" id="intro" hidden></p>
+    <p class="hint" id="in-app" hidden style="margin:4px 0 0"><a id="in-app-link" href="#" style="font-weight:700;text-decoration:underline"></a><br><span id="in-app-hint"></span></p>
     <div class="alert" id="alert" hidden></div>
     <p class="hint" id="empty" hidden></p>
     <div class="sl-items" id="items"></div>
@@ -1043,6 +1047,14 @@ def build_shared_list() -> None:
     document.title = title + ' · MemoGift';
     $('intro').textContent = fill(t.intro, {{ name: owner }});
     $('intro').hidden = false;
+    // Téléphone : « Vous avez MemoGift ? Ouvrir dans l'app » → /app/ → l'app (réserver avec son compte, 20/12).
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod|Android/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {{
+      $('in-app-link').textContent = t.in_app + ' \u203a';
+      $('in-app-link').href = '../app/?to=open-list/' + encodeURIComponent(token) + '&l=' + lang;
+      $('in-app-hint').textContent = fill(t.in_app_hint, {{ name: owner }});
+      $('in-app').hidden = false;
+    }}
     var box = $('items');
     box.textContent = '';
     $('empty').textContent = t.empty;
