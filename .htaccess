@@ -26,6 +26,15 @@ ErrorDocument 404 /404.html
   </If>
 </IfModule>
 
+# Abonnement à l'agenda MemoGift (20/12/2026) : lien « pro » à l'adresse du site,
+#   webcal://memogift.com/agenda/<lien secret>.ics
+# renvoyé vers la fonction Supabase « calendar-feed », qui fabrique l'agenda.
+# Les anciens liens (…supabase.co/functions/v1/calendar-feed?t=…) continuent de marcher.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^agenda/([A-Za-z0-9_-]{16,64})\.ics$ https://voeubdjbxgmiruywpmzl.supabase.co/functions/v1/calendar-feed?t=$1 [R=302,L,NE]
+</IfModule>
+
 # Fichiers de travail du dépôt : pas besoin de les servir
 <FilesMatch "\.(py|pyc|md)$">
   Require all denied
