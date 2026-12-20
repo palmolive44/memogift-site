@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it" translate="no">
+<head>
+<meta charset="utf-8">
+<!-- Le site existe déjà en 5 langues : pas de traduction automatique du navigateur
+     (Chrome/Xiaomi retraduisait la page en français 2-3 s après le choix d'une autre langue). -->
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoGift</title>
+<meta name="description" content="MemoGift custodisce le tue carte e i tuoi buoni regalo, ti avvisa prima della scadenza e tiene la tua lista dei desideri e le idee regalo in un unico posto.">
+<meta name="theme-color" content="#5E0137">
+<link rel="x-alt" hreflang="en" href="https://memogift.com/en/"><link rel="x-alt" hreflang="fr" href="https://memogift.com/fr/"><link rel="x-alt" hreflang="de" href="https://memogift.com/de/"><link rel="x-alt" hreflang="es" href="https://memogift.com/es/"><link rel="x-alt" hreflang="it" href="https://memogift.com/it/"><link rel="x-alt" hreflang="x-default" href="https://memogift.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MemoGift">
+<meta property="og:title" content="MemoGift">
+<meta property="og:description" content="MemoGift custodisce le tue carte e i tuoi buoni regalo, ti avvisa prima della scadenza e tiene la tua lista dei desideri e le idee regalo in un unico posto.">
+<meta property="og:image" content="https://memogift.com/assets/og-image-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../it/"><img src="../../assets/logo-256.webp" alt="" width="44" height="44"><span>MemoGift</span></a>
+  
+</header>
+<main>
+<section class="hero" style="padding-top:8px">
+  <img src="../../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
+</section>
+<article class="page">
+  <div class="form" id="app" style="text-align:center">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+    <a class="button" id="open" href="#" style="width:100%;box-sizing:border-box;text-align:center" hidden></a>
+    <a class="button" id="open-test" href="#" style="width:100%;box-sizing:border-box;text-align:center;margin-top:12px;background:#8A6A1F" hidden></a>
+    <p class="hint" id="no-app" style="margin-top:28px" hidden></p>
+    <div id="stores" class="stores" style="margin-top:10px"></div>
+    <p class="soon" id="soon" hidden></p>
+  </div>
+</article>
+<script>
+(function () {
+  var T = {"en": {"title": "Open MemoGift", "intro": "Tap the button to open the app on your phone.", "open": "Open the app", "no_app": "Don't have the app yet?", "ios": "Download on the App Store", "android": "Get it on Google Play", "soon": "Coming soon to the App Store and Google Play", "desktop": "MemoGift is an app for iPhone and Android: open this email on your phone to go straight to the app."}, "fr": {"title": "Ouvrir MemoGift", "intro": "Touchez le bouton pour ouvrir l'app sur votre téléphone.", "open": "Ouvrir l'app", "no_app": "Vous n'avez pas encore l'app ?", "ios": "Télécharger dans l'App Store", "android": "Disponible sur Google Play", "soon": "Bientôt sur l'App Store et Google Play", "desktop": "MemoGift est une app pour iPhone et Android : ouvrez cet e-mail sur votre téléphone pour accéder directement à l'app."}, "de": {"title": "MemoGift öffnen", "intro": "Tippe auf die Schaltfläche, um die App auf deinem Handy zu öffnen.", "open": "App öffnen", "no_app": "Du hast die App noch nicht?", "ios": "Im App Store laden", "android": "Jetzt bei Google Play", "soon": "Bald im App Store und bei Google Play", "desktop": "MemoGift ist eine App für iPhone und Android: Öffne diese E-Mail auf deinem Handy, um direkt zur App zu gelangen."}, "es": {"title": "Abrir MemoGift", "intro": "Toca el botón para abrir la app en tu móvil.", "open": "Abrir la app", "no_app": "¿Aún no tienes la app?", "ios": "Descargar en el App Store", "android": "Disponible en Google Play", "soon": "Muy pronto en el App Store y Google Play", "desktop": "MemoGift es una app para iPhone y Android: abre este correo en tu móvil para ir directamente a la app."}, "it": {"title": "Apri MemoGift", "intro": "Tocca il pulsante per aprire l'app sul tuo telefono.", "open": "Apri l'app", "no_app": "Non hai ancora l'app?", "ios": "Scarica dall'App Store", "android": "Disponibile su Google Play", "soon": "Presto sull'App Store e su Google Play", "desktop": "MemoGift è un'app per iPhone e Android: apri questa e-mail sul telefono per andare direttamente all'app."}};
+  var APP_STORE = "";
+  var PLAY_STORE = "";
+  var SCHEME = "memogift://";
+  var PACKAGE = "com.memogift.app";
+  var query = new URLSearchParams(location.search);
+  var lang = (query.get('l') || navigator.language || 'en').slice(0, 2);
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  // Testeurs : 2e bouton vers « MemoGift Test » (voir TEST_APP_JSON dans build.py).
+  var TEST = {"scheme": "memogift-test", "package": "com.memogift.app.test", "label": {"en": "Open in MemoGift Test", "fr": "Ouvrir dans MemoGift Test", "de": "In MemoGift Test öffnen", "es": "Abrir en MemoGift Test", "it": "Apri in MemoGift Test"}};
+  var tester = query.get('test') === '1';
+  try {
+    if (tester) localStorage.setItem('memogift.testApp', '1');
+    else if (query.get('test') === '0') localStorage.removeItem('memogift.testApp');
+    else tester = localStorage.getItem('memogift.testApp') === '1';
+  } catch (e) {}
+  function testButton(path) {
+    if (!tester) return;
+    $('open-test').textContent = TEST.label[lang] || TEST.label.en;
+    $('open-test').href = android
+      ? 'intent://' + path + '#Intent;scheme=' + TEST.scheme + ';package=' + TEST.package +
+        ';S.browser_fallback_url=' + encodeURIComponent(location.origin + '/') + ';end'
+      : TEST.scheme + '://' + path;
+    $('open-test').hidden = false;
+  }
+
+  $('title').textContent = t.title;
+  // Badges officiels (assets/badges/) dans la langue de la page.
+  var badgeLang = T[lang] ? lang : 'en';
+  function store(url, label, file, cls) {
+    var a = document.createElement('a');
+    a.href = url;
+    var img = document.createElement('img');
+    img.src = '../../assets/badges/' + file + '-' + badgeLang + (file === 'app-store' ? '.svg' : '.png');
+    img.alt = label; img.className = cls;
+    a.appendChild(img);
+    $('stores').appendChild(a);
+  }
+  function stores() {
+    var shown = false;
+    if (APP_STORE && !android) { store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }
+    if (PLAY_STORE && !ios) { store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }
+    if (!shown) { $('soon').textContent = t.soon; $('soon').hidden = false; }
+  }
+
+  if (!ios && !android) { $('intro').textContent = t.desktop; stores(); return; }
+
+  // Écran à ouvrir dans l'app (seulement les formes connues : rien d'autre ne passe).
+  var to = query.get('to') || '';
+  var ID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  // open-list/<lien> : lien d'une liste partagée, ouvert dans l'app (proche relié, 20/12).
+  // add-date/<occasion>/<jour>/<mois>/<année ou 0>/<0|1>/<nom>[/<occasion libre>] : « Partager cette date » (20/12).
+  var ADD = 'add-date/[a-z_]{3,40}/[0-9]{1,2}/[0-9]{1,2}/[0-9]{1,4}/[01]/[^/?#]{1,400}(/[^/?#]{1,250})?';
+  if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + '|open-list/[A-Za-z0-9_-]{16,64}|' + ADD + ')$').test(to)) to = '';
+  var link = SCHEME + to;
+  if (android) {
+    var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
+    link = 'intent://' + to + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  $('intro').textContent = t.intro;
+  $('open').textContent = t.open;
+  $('open').href = link;
+  $('open').hidden = false;
+  testButton(to);
+  $('no-app').textContent = t.no_app;
+  $('no-app').hidden = false;
+  stores();
+  // Android : l'app s'ouvre tout de suite si elle est installée (sinon Chrome suit le repli).
+  // Testeurs : pas d'ouverture automatique, pour laisser le choix entre les deux apps.
+  if (android && PLAY_STORE && !tester) location.href = link;
+})();
+</script>
+</main>
+<footer>
+  <span>© 2026 MemoGift</span>
+  <a href="../../it/privacy/">Privacy</a>
+  <a href="../../it/terms/">Termini di utilizzo</a>
+  <a href="../../it/support/">Supporto</a>
+  <a href="../../it/legal/">Note legali</a>
+  <a href="../../it/delete-account/">Elimina il mio account</a>
+  <a href="mailto:hello@memogift.com">hello@memogift.com</a>
+</footer>
+</body>
+</html>
