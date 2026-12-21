@@ -35,7 +35,7 @@ TEXTS = {
             "title": "MemoGift — Chaque cadeau compte",
             "description": "MemoGift garde vos cartes et bons cadeaux, vous rappelle leur date de validité et range vos envies et idées cadeaux.",
             "intro": "Ne laissez plus jamais un bon cadeau expirer. MemoGift range vos cartes et bons cadeaux, vous prévient avant leur date de validité, et garde votre wishlist et vos idées cadeaux au même endroit.",
-            "soon": "Bientôt sur l'App Store et Google Play",
+            "soon": "Bientôt sur l'App Store",
         },
         "privacy": {
             "title": "Politique de confidentialité",
@@ -173,7 +173,7 @@ TEXTS = {
             "title": "MemoGift — Every gift matters",
             "description": "MemoGift keeps your gift cards and vouchers safe, reminds you before they expire and keeps your wishlist and gift ideas in one place.",
             "intro": "Never let a gift card expire again. MemoGift keeps your gift cards and vouchers, reminds you before they run out, and keeps your wishlist and gift ideas in one place.",
-            "soon": "Coming soon to the App Store and Google Play",
+            "soon": "Coming soon to the App Store",
         },
         "privacy": {
             "title": "Privacy policy",
@@ -443,7 +443,9 @@ def store_badges(lang: str, up: str, soon: str) -> str:
         badges.append(f'<a href="{PLAY_STORE_URL}"><img class="badge-google" src="{up}assets/badges/google-play-{lang}.png" alt="{escape(google_alt)}" width="173" height="51"></a>')
     if not badges:
         return f'<p class="soon">{soon}</p>'
-    return f'<div class="stores">{"".join(badges)}</div>'
+    # Google Play en ligne (22/12/2026), App Store pas encore : badge + « Bientôt sur l'App Store ».
+    later = '' if APP_STORE_URL else f'<p class="soon">{soon}</p>'
+    return f'<div class="stores">{"".join(badges)}</div>{later}'
 
 
 def build() -> None:
@@ -689,7 +691,7 @@ def build_unsubscribe() -> None:
 # App Store : lien « https://apps.apple.com/app/idXXXXXXXXXX » (App Store Connect → Informations sur l'app → Apple ID).
 APP_STORE_URL = ""
 # Google Play : https://play.google.com/store/apps/details?id=com.memogift.app (une fois l'app publiée).
-PLAY_STORE_URL = ""
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.memogift.app"
 APP_SCHEME = "memogift://"
 ANDROID_PACKAGE = "com.memogift.app"
 
@@ -1129,7 +1131,7 @@ def build_shared_list() -> None:
     }}
     if (APP_STORE) badge(APP_STORE, 'app-store', t.ios, 'badge-apple');
     if (PLAY_STORE) badge(PLAY_STORE, 'google-play', t.android, 'badge-google');
-    $('soon').textContent = t.soon; $('soon').hidden = shown;
+    $('soon').textContent = t.soon; $('soon').hidden = shown && !!APP_STORE;
     $('app-promo').hidden = false;
   }}
 

@@ -12,7 +12,7 @@ OPEN_APP = {
         "no_app": "Don't have the app yet?",
         "ios": "Download on the App Store",
         "android": "Get it on Google Play",
-        "soon": "Coming soon to the App Store and Google Play",
+        "soon": "Coming soon to the App Store",
         "desktop": "MemoGift is an app for iPhone and Android: open this email on your phone to go straight to the app.",
     },
     "fr": {
@@ -22,7 +22,7 @@ OPEN_APP = {
         "no_app": "Vous n'avez pas encore l'app ?",
         "ios": "Télécharger dans l'App Store",
         "android": "Disponible sur Google Play",
-        "soon": "Bientôt sur l'App Store et Google Play",
+        "soon": "Bientôt sur l'App Store",
         "desktop": "MemoGift est une app pour iPhone et Android : ouvrez cet e-mail sur votre téléphone pour accéder directement à l'app.",
     },
     "de": {
@@ -32,7 +32,7 @@ OPEN_APP = {
         "no_app": "Du hast die App noch nicht?",
         "ios": "Im App Store laden",
         "android": "Jetzt bei Google Play",
-        "soon": "Bald im App Store und bei Google Play",
+        "soon": "Bald im App Store",
         "desktop": "MemoGift ist eine App für iPhone und Android: Öffne diese E-Mail auf deinem Handy, um direkt zur App zu gelangen.",
     },
     "es": {
@@ -42,7 +42,7 @@ OPEN_APP = {
         "no_app": "¿Aún no tienes la app?",
         "ios": "Descargar en el App Store",
         "android": "Disponible en Google Play",
-        "soon": "Muy pronto en el App Store y Google Play",
+        "soon": "Muy pronto en el App Store",
         "desktop": "MemoGift es una app para iPhone y Android: abre este correo en tu móvil para ir directamente a la app.",
     },
     "it": {
@@ -52,7 +52,7 @@ OPEN_APP = {
         "no_app": "Non hai ancora l'app?",
         "ios": "Scarica dall'App Store",
         "android": "Disponibile su Google Play",
-        "soon": "Presto sull'App Store e su Google Play",
+        "soon": "Presto sull'App Store",
         "desktop": "MemoGift è un'app per iPhone e Android: apri questa e-mail sul telefono per andare direttamente all'app.",
     },
 }

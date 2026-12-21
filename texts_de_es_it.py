@@ -17,7 +17,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
                 "title": "MemoGift — Jedes Geschenk zählt",
                 "description": "MemoGift bewahrt deine Geschenkkarten und Gutscheine auf, erinnert dich rechtzeitig vor dem Ablauf und hält deine Wunschliste und Geschenkideen an einem Ort.",
                 "intro": "Lass nie wieder einen Gutschein verfallen. MemoGift bewahrt deine Geschenkkarten und Gutscheine auf, erinnert dich vor dem Ablaufdatum und hält deine Wunschliste und Geschenkideen an einem Ort.",
-                "soon": "Bald im App Store und bei Google Play",
+                "soon": "Bald im App Store",
             },
             "privacy": {
                 "title": "Datenschutzerklärung",
@@ -157,7 +157,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
                 "title": "MemoGift — Cada regalo cuenta",
                 "description": "MemoGift guarda tus tarjetas y vales regalo, te avisa antes de que caduquen y reúne tu lista de deseos y tus ideas de regalo en un solo lugar.",
                 "intro": "No dejes que vuelva a caducar un vale regalo. MemoGift guarda tus tarjetas y vales regalo, te avisa antes de su fecha de validez y reúne tu lista de deseos y tus ideas de regalo en un solo lugar.",
-                "soon": "Muy pronto en el App Store y Google Play",
+                "soon": "Muy pronto en el App Store",
             },
             "privacy": {
                 "title": "Política de privacidad",
@@ -297,7 +297,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
                 "title": "MemoGift — Ogni regalo conta",
                 "description": "MemoGift custodisce le tue carte e i tuoi buoni regalo, ti avvisa prima della scadenza e tiene la tua lista dei desideri e le idee regalo in un unico posto.",
                 "intro": "Non lasciare più scadere un buono regalo. MemoGift custodisce le tue carte e i tuoi buoni regalo, ti avvisa prima della data di validità e tiene la tua lista dei desideri e le tue idee regalo in un unico posto.",
-                "soon": "Presto su App Store e Google Play",
+                "soon": "Presto su App Store",
             },
             "privacy": {
                 "title": "Informativa sulla privacy",
