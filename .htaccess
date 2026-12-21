@@ -39,3 +39,11 @@ ErrorDocument 404 /404.html
 <FilesMatch "\.(py|pyc|md)$">
   Require all denied
 </FilesMatch>
+
+# Pages HTML toujours revérifiées auprès du serveur (22/12/2026) : après une mise à jour du site,
+# les visiteurs voient tout de suite la nouvelle version (le navigateur ne garde plus l'ancienne page).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
