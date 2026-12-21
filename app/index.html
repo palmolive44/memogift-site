@@ -92,7 +92,7 @@
   function stores() {
     var shown = false;
     if (APP_STORE && !android) { store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }
-    if (PLAY_STORE && !ios) { store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }
+    if (PLAY_STORE && !ios) { store(PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en'), t.android, 'google-play', 'badge-google'); shown = true; }
     if (!shown) { $('soon').textContent = t.soon; $('soon').hidden = false; }
   }
 
@@ -107,7 +107,7 @@
   if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + '|open-list/[A-Za-z0-9_-]{16,64}|' + ADD + ')$').test(to)) to = '';
   var link = SCHEME + to;
   if (android) {
-    var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
+    var fallback = PLAY_STORE ? PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en') : location.origin + '/' + (T[lang] ? lang : 'en') + '/';
     link = 'intent://' + to + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
       ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
   }

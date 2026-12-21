@@ -440,7 +440,7 @@ def store_badges(lang: str, up: str, soon: str) -> str:
     if APP_STORE_URL:
         badges.append(f'<a href="{APP_STORE_URL}"><img class="badge-apple" src="{up}assets/badges/app-store-{lang}.svg" alt="{escape(apple_alt)}" width="138" height="44"></a>')
     if PLAY_STORE_URL:
-        badges.append(f'<a href="{PLAY_STORE_URL}"><img class="badge-google" src="{up}assets/badges/google-play-{lang}.png" alt="{escape(google_alt)}" width="173" height="51"></a>')
+        badges.append(f'<a href="{PLAY_STORE_URL}&amp;hl={lang}"><img class="badge-google" src="{up}assets/badges/google-play-{lang}.png" alt="{escape(google_alt)}" width="173" height="51"></a>')
     if not badges:
         return f'<p class="soon">{soon}</p>'
     # Google Play en ligne (22/12/2026), App Store pas encore : badge + « Bientôt sur l'App Store ».
@@ -792,7 +792,7 @@ def build_open_app() -> None:
   function stores() {{
     var shown = false;
     if (APP_STORE && !android) {{ store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }}
-    if (PLAY_STORE && !ios) {{ store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }}
+    if (PLAY_STORE && !ios) {{ store(PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en'), t.android, 'google-play', 'badge-google'); shown = true; }}
     if (!shown) {{ $('soon').textContent = t.soon; $('soon').hidden = false; }}
   }}
 
@@ -807,7 +807,7 @@ def build_open_app() -> None:
   if (!new RegExp('^(gifts|dates|christmas|gift/' + ID + '|dates/' + ID + '|open-list/[A-Za-z0-9_-]{{16,64}}|' + ADD + ')$').test(to)) to = '';
   var link = SCHEME + to;
   if (android) {{
-    var fallback = PLAY_STORE || location.origin + '/' + (T[lang] ? lang : 'en') + '/';
+    var fallback = PLAY_STORE ? PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en') : location.origin + '/' + (T[lang] ? lang : 'en') + '/';
     link = 'intent://' + to + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
       ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
   }}
@@ -894,7 +894,7 @@ def build_invite() -> None:
   function stores() {{
     var shown = false;
     if (APP_STORE && !android) {{ store(APP_STORE, t.ios, 'app-store', 'badge-apple'); shown = true; }}
-    if (PLAY_STORE && !ios) {{ store(PLAY_STORE, t.android, 'google-play', 'badge-google'); shown = true; }}
+    if (PLAY_STORE && !ios) {{ store(PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en'), t.android, 'google-play', 'badge-google'); shown = true; }}
     if (!shown) {{ $('soon').textContent = t.soon; $('soon').hidden = false; }}
   }}
   $('no-app').textContent = t.no_app;
@@ -904,7 +904,7 @@ def build_invite() -> None:
 
   var link = SCHEME + 'invite/' + code;
   if (android) {{
-    var fallback = PLAY_STORE || location.href;
+    var fallback = PLAY_STORE ? PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en') : location.href;
     link = 'intent://invite/' + code + '#Intent;scheme=' + SCHEME.replace('://', '') + ';package=' + PACKAGE +
       ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
   }}
@@ -1130,7 +1130,7 @@ def build_shared_list() -> None:
       a.appendChild(img); stores.appendChild(a); shown = true;
     }}
     if (APP_STORE) badge(APP_STORE, 'app-store', t.ios, 'badge-apple');
-    if (PLAY_STORE) badge(PLAY_STORE, 'google-play', t.android, 'badge-google');
+    if (PLAY_STORE) badge(PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en'), 'google-play', t.android, 'badge-google');
     $('soon').textContent = t.soon; $('soon').hidden = shown && !!APP_STORE;
     $('app-promo').hidden = false;
   }}
