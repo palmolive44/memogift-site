@@ -1062,7 +1062,8 @@ def build_shared_list() -> None:
     var ua = navigator.userAgent || '';
     if (/iPhone|iPad|iPod|Android/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {{
       $('in-app-link').textContent = t.in_app + ' \u203a';
-      $('in-app-link').href = '../app/?to=open-list/' + encodeURIComponent(token) + '&l=' + lang;
+      // Lien envoyé depuis MemoGift Test (&test=1, 21/12) : la page /app/ montre « Ouvrir dans MemoGift Test ».
+      $('in-app-link').href = '../app/?to=open-list/' + encodeURIComponent(token) + '&l=' + lang + (query.get('test') === '1' ? '&test=1' : '');
       $('in-app-hint').textContent = fill(t.in_app_hint, {{ name: owner }});
       $('in-app').hidden = false;
     }}
