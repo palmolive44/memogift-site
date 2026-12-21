@@ -232,7 +232,7 @@
       a.appendChild(img); stores.appendChild(a); shown = true;
     }
     if (APP_STORE) badge(APP_STORE, 'app-store', t.ios, 'badge-apple');
-    if (PLAY_STORE) badge(PLAY_STORE, 'google-play', t.android, 'badge-google');
+    if (PLAY_STORE) badge(PLAY_STORE + '&hl=' + (T[lang] ? lang : 'en'), 'google-play', t.android, 'badge-google');
     $('soon').textContent = t.soon; $('soon').hidden = shown && !!APP_STORE;
     $('app-promo').hidden = false;
   }
