@@ -985,6 +985,8 @@ def build_shared_list() -> None:
   var $ = function (id) {{ return document.getElementById(id); }};
   var token = query.get('t') || '';
   var owner = '';
+  var manager = '';
+  var forOther = false; /* liste « pour quelqu'un d'autre » (SQL 047) : l'organisateur est prévenu */
 
   // Clé de ce navigateur (pour retrouver et annuler sa réservation) et prénom déjà saisi.
   function store(key, value) {{ try {{ if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); }} catch (e) {{ return null; }} }}
@@ -1033,8 +1035,12 @@ def build_shared_list() -> None:
     form.appendChild(name);
     var label = el('label');
     var box = el('input'); box.type = 'checkbox';
-    label.appendChild(box); label.appendChild(el('span', null, fill(t.form_notify, {{ name: owner }})));
-    form.appendChild(label);
+    if (forOther) {{
+      form.appendChild(el('p', 'sl-meta', fill(t.form_other, {{ name: owner, manager: manager }})));
+    }} else {{
+      label.appendChild(box); label.appendChild(el('span', null, fill(t.form_notify, {{ name: owner }})));
+      form.appendChild(label);
+    }}
     var err = el('p', 'sl-error'); err.hidden = true; form.appendChild(err);
     var ok = el('button', 'button', t.form_ok); ok.type = 'submit';
     var back = el('button', 'sl-link', t.form_cancel); back.type = 'button';
@@ -1054,11 +1060,13 @@ def build_shared_list() -> None:
 
   function render(list) {{
     owner = list.owner_name || '';
+    manager = list.manager_name || '';
+    forOther = !!list.for_other;
     $('owner').textContent = fill(t.owner, {{ name: owner }});
     var title = list.name ? (/^occasion_/.test(list.name) ? tag(list.name) : list.name) : t.default_list;
     $('title').textContent = title;
     document.title = title + ' · MemoGift';
-    $('intro').textContent = fill(t.intro, {{ name: owner }});
+    $('intro').textContent = forOther ? fill(t.intro_other, {{ name: owner, manager: manager }}) : fill(t.intro, {{ name: owner }});
     $('intro').hidden = false;
     // Téléphone : « Vous avez MemoGift ? Ouvrir dans l'app » → /app/ → l'app (réserver avec son compte, 20/12).
     var ua = navigator.userAgent || '';
@@ -1098,15 +1106,24 @@ def build_shared_list() -> None:
       if (item.reserved_by_me) {{
         var mine = el('div', 'sl-mine');
         mine.appendChild(el('strong', null, '✓ ' + t.mine));
-        mine.appendChild(el('span', 'sl-meta', fill(item.notify_owner ? t.mine_knows : t.mine_secret, {{ name: owner }})));
+        mine.appendChild(el('span', 'sl-meta', forOther
+          ? fill(t.mine_other, {{ name: owner, manager: manager }})
+          : fill(item.notify_owner ? t.mine_knows : t.mine_secret, {{ name: owner }})));
         var acts = el('div', 'sl-actions');
-        var n = el('button', 'sl-link', fill(item.notify_owner ? t.notify_off : t.notify_on, {{ name: owner }}));
-        n.type = 'button';
-        n.onclick = function () {{ act({{ action: 'reserve', wish: item.id, name: '', notify: !item.notify_owner }}); }};
+        if (!forOther) {{
+          var n = el('button', 'sl-link', fill(item.notify_owner ? t.notify_off : t.notify_on, {{ name: owner }}));
+          n.type = 'button';
+          n.onclick = function () {{
+            /* Prévenir : confirmation, la surprise peut être éventée (22/12) */
+            if (!item.notify_owner && !window.confirm(fill(t.notify_confirm, {{ name: owner, item: item.name }}))) return;
+            act({{ action: 'reserve', wish: item.id, name: '', notify: !item.notify_owner }});
+          }};
+          acts.appendChild(n);
+        }}
         var c = el('button', 'sl-link', t.cancel);
         c.type = 'button';
         c.onclick = function () {{ act({{ action: 'cancel', wish: item.id }}); }};
-        acts.appendChild(n); acts.appendChild(c); mine.appendChild(acts);
+        acts.appendChild(c); mine.appendChild(acts);
         card.appendChild(mine);
       }} else if (item.reserved) {{
         card.appendChild(el('p', 'sl-taken', item.reserved_by ? fill(t.taken_by, {{ who: item.reserved_by }}) : t.taken));
