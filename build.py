@@ -715,7 +715,7 @@ def build_unsubscribe() -> None:
 # Liens des stores pour la page /app/. Laisser vide tant que l'app n'est pas publiée :
 # la page affiche alors « Bientôt sur l'App Store et Google Play ».
 # App Store : lien « https://apps.apple.com/app/idXXXXXXXXXX » (App Store Connect → Informations sur l'app → Apple ID).
-APP_STORE_URL = ""
+APP_STORE_URL = "https://apps.apple.com/app/id6841156335"
 # Google Play : https://play.google.com/store/apps/details?id=com.memogift.app (une fois l'app publiée).
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.memogift.app"
 APP_SCHEME = "memogift://"
