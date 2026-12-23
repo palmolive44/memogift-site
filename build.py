@@ -428,7 +428,7 @@ def write_shared_page(path: str, content: str, extra_head: str) -> None:
 FACEBOOK_URL = ""
 INSTAGRAM_URL = ""
 TIKTOK_URL = ""
-YOUTUBE_URL = ""
+YOUTUBE_URL = "https://www.youtube.com/@memogift_app"
 
 SOCIAL_ICONS = {
     "Facebook": '<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/>',
