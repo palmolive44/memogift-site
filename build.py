@@ -385,6 +385,7 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
   <a href="{up}{lang}/legal/">{nav['legal']}</a>
   <a href="{up}{lang}/delete-account/">{nav['delete']}</a>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
+  {social_links()}
 </footer>
 </body>
 </html>
@@ -420,6 +421,31 @@ def write_shared_page(path: str, content: str, extra_head: str) -> None:
         html = page(lang, "home", depth, "MemoGift", TEXTS[lang]["home"]["description"], body)
         html = html.replace('<link rel="alternate"', '<link rel="x-alt"').replace("</head>", extra_head + "</head>")
         write(path if lang == "en" else f"{lang}/{path}", without_language_pills(html))
+
+
+# Réseaux sociaux (23/12/2026) : icône affichée en bas de page seulement si l'adresse est renseignée
+# (pas d'icône vers une page qui n'existe pas encore).
+FACEBOOK_URL = ""
+INSTAGRAM_URL = ""
+TIKTOK_URL = ""
+YOUTUBE_URL = ""
+
+SOCIAL_ICONS = {
+    "Facebook": '<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/>',
+    "Instagram": '<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17.1 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/><path d="M16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2zm3.7 14.5a3.7 3.7 0 0 1-3.7 3.7h-9a3.7 3.7 0 0 1-3.7-3.7v-9a3.7 3.7 0 0 1 3.7-3.7h9a3.7 3.7 0 0 1 3.7 3.7z"/>',
+    "TikTok": '<path d="M16.6 2h-3.3v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.1a6.2 6.2 0 1 0 5.3 6.1V8.6a7.9 7.9 0 0 0 4.4 1.3V6.6a4.5 4.5 0 0 1-4.4-4.6z"/>',
+    "YouTube": '<path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/>',
+}
+
+
+def social_links() -> str:
+    urls = {"Facebook": FACEBOOK_URL, "Instagram": INSTAGRAM_URL, "TikTok": TIKTOK_URL, "YouTube": YOUTUBE_URL}
+    links = [
+        f'<a href="{escape(url)}" target="_blank" rel="noopener" aria-label="MemoGift sur {name}" title="{name}">'
+        f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">{SOCIAL_ICONS[name]}</svg></a>'
+        for name, url in urls.items() if url
+    ]
+    return f'<span class="social">{"".join(links)}</span>' if links else ""
 
 
 # Badges officiels des stores (assets/badges/, fichiers d'Apple et de Google, à ne pas modifier).
