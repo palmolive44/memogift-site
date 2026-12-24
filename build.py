@@ -425,9 +425,9 @@ def write_shared_page(path: str, content: str, extra_head: str) -> None:
 
 # Réseaux sociaux (23/12/2026) : icône affichée en bas de page seulement si l'adresse est renseignée
 # (pas d'icône vers une page qui n'existe pas encore).
-FACEBOOK_URL = ""
-INSTAGRAM_URL = ""
-TIKTOK_URL = ""
+FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61585790440928"
+INSTAGRAM_URL = "https://www.instagram.com/memogift_68/"
+TIKTOK_URL = "https://www.tiktok.com/@memogift_68"
 YOUTUBE_URL = "https://www.youtube.com/@memogift_app"
 
 SOCIAL_ICONS = {
