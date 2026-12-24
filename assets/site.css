@@ -113,9 +113,15 @@ footer a { color: var(--muted); }
 .stores .badge-apple { height: 44px; }
 .stores .badge-google { height: 46px; }
 
-footer .social { display: inline-flex; gap: 14px; align-items: center; }
-footer .social a { color: var(--muted); display: inline-flex; }
-footer .social a:hover { color: var(--primary); }
+/* Réseaux sociaux (24/12) : pastilles aux couleurs officielles, sur leur propre ligne */
+footer .social { flex-basis: 100%; display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 10px; }
+footer .social .follow { color: var(--muted); font-size: 14px; margin-right: 4px; }
+footer .social a.sn { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: transform .15s; }
+footer .social a.sn:hover { transform: translateY(-2px) scale(1.06); color: #fff; }
+.sn-facebook { background: #1877F2; }
+.sn-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.sn-tiktok { background: #000; }
+.sn-youtube { background: #FF0000; }
 
 /* Vidéos de la page d'accueil (24/12/2026) */
 .hero-end { padding-top: 0; }
@@ -123,6 +129,18 @@ footer .social a:hover { color: var(--primary); }
 .videos h2 { font-family: Fraunces, Georgia, serif; color: #5E0137; font-size: 28px; margin: 8px 0 18px; }
 .vrow { display: flex; gap: 22px; justify-content: center; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .videos figure { margin: 0; flex: 0 0 240px; scroll-snap-align: center; }
-.videos video { width: 240px; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 28px; border: 8px solid #1a1418; background: #F7F3EE; box-shadow: 0 10px 30px rgba(94,1,55,.18); }
+.vbox { position: relative; width: 240px; }
+.videos video { width: 240px; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 28px; border: 8px solid #1a1418; background: #F7F3EE; box-shadow: 0 10px 30px rgba(94,1,55,.18); cursor: pointer; }
+/* Cadeau à ouvrir (24/12) : voile crème sur l'image, cadeau qui se dandine, couvercle qui saute au clic */
+.gift { position: absolute; inset: 8px; border: 0; border-radius: 20px; background: rgba(247,243,238,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font: 600 17px 'DM Sans', system-ui, sans-serif; color: #5E0137; transition: opacity .3s; }
+.gift svg { animation: wiggle 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(94,1,55,.25)); }
+.gift span { background: #5E0137; color: #fff; border-radius: 999px; padding: 6px 18px; }
+.gift:hover svg, .gift:focus-visible svg { animation-duration: .8s; }
+.gift .lid { transform-origin: 60px 45px; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.vid.opening .gift .lid { transform: translate(18px, -40px) rotate(28deg); }
+.vid.opening .gift svg { animation: none; }
+.vid.open .gift { opacity: 0; pointer-events: none; }
+@keyframes wiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-7deg); } 82% { transform: rotate(6deg); } 88% { transform: rotate(-4deg); } 94% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .gift svg { animation: none; } .gift .lid { transition: none; } }
 .videos figcaption { margin-top: 10px; color: #6E5A64; font-size: 15px; }
-@media (max-width: 600px) { .videos h2 { font-size: 24px; } .vrow { justify-content: flex-start; } .videos figure { flex-basis: 220px; } .videos video { width: 220px; } }
+@media (max-width: 600px) { .videos h2 { font-size: 24px; } .vrow { justify-content: flex-start; } .videos figure { flex-basis: 220px; } .vbox, .videos video { width: 220px; } }
