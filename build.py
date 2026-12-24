@@ -385,7 +385,7 @@ def page(lang: str, key: str, depth: int, title: str, description: str, content:
   <a href="{up}{lang}/legal/">{nav['legal']}</a>
   <a href="{up}{lang}/delete-account/">{nav['delete']}</a>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
-  {social_links()}
+  {social_links(lang)}
 </footer>
 </body>
 </html>
@@ -425,9 +425,9 @@ def write_shared_page(path: str, content: str, extra_head: str) -> None:
 
 # Réseaux sociaux (23/12/2026) : icône affichée en bas de page seulement si l'adresse est renseignée
 # (pas d'icône vers une page qui n'existe pas encore).
-FACEBOOK_URL = ""
-INSTAGRAM_URL = ""
-TIKTOK_URL = ""
+FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61585790440928"
+INSTAGRAM_URL = "https://www.instagram.com/memogift_68/"
+TIKTOK_URL = "https://www.tiktok.com/@memogift_68"
 YOUTUBE_URL = "https://www.youtube.com/@memogift_app"
 
 SOCIAL_ICONS = {
@@ -438,14 +438,19 @@ SOCIAL_ICONS = {
 }
 
 
-def social_links() -> str:
+FOLLOW_US = {"fr": "Suivez-nous", "en": "Follow us", "de": "Folge uns", "es": "Síguenos", "it": "Seguici"}
+
+
+def social_links(lang: str = "en") -> str:
+    # 24/12 : pastilles aux couleurs officielles de chaque réseau (avant : petites icônes grises).
     urls = {"Facebook": FACEBOOK_URL, "Instagram": INSTAGRAM_URL, "TikTok": TIKTOK_URL, "YouTube": YOUTUBE_URL}
     links = [
-        f'<a href="{escape(url)}" target="_blank" rel="noopener" aria-label="MemoGift sur {name}" title="{name}">'
+        f'<a class="sn sn-{name.lower()}" href="{url}" target="_blank" rel="noopener" aria-label="MemoGift sur {name}" title="{name}">'
         f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">{SOCIAL_ICONS[name]}</svg></a>'
         for name, url in urls.items() if url
     ]
-    return f'<span class="social">{"".join(links)}</span>' if links else ""
+    return (f'<div class="social"><span class="follow">{FOLLOW_US.get(lang, FOLLOW_US["en"])}</span>{"".join(links)}</div>'
+            if links else "")
 
 
 # Badges officiels des stores (assets/badges/, fichiers d'Apple et de Google, à ne pas modifier).
@@ -484,19 +489,42 @@ HOME_VIDEOS = {
 }
 
 
+GIFT_SVG = (
+    '<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">'
+    '<g class="lid"><rect x="14" y="34" width="92" height="22" rx="5" fill="#5E0137"/>'
+    '<rect x="53" y="34" width="14" height="22" fill="#D9B45A"/>'
+    '<path d="M60 34c-6-14-26-16-24-4 2 8 16 6 24 4zm0 0c6-14 26-16 24-4-2 8-16 6-24 4z" fill="none" stroke="#D9B45A" stroke-width="6" stroke-linejoin="round"/></g>'
+    '<rect x="20" y="56" width="80" height="50" rx="5" fill="#7A1A52"/>'
+    '<rect x="53" y="56" width="14" height="50" fill="#D9B45A"/></svg>'
+)
+PLAY_LABEL = {"fr": "Ouvrir", "en": "Open", "de": "Öffnen", "es": "Abrir", "it": "Apri"}
+
+
 def home_videos(lang: str) -> str:
     v = HOME_VIDEOS.get(lang)
     if not v:
         return ""
+    # 24/12 : plus de lecture automatique (deux vidéos en même temps, déroutant) :
+    # chaque vidéo est un cadeau à ouvrir ; en ouvrir une arrête l'autre.
     figs = "".join(
-        f'<figure><video src="../assets/videos/{slug}.mp4" poster="../assets/videos/{slug}.jpg" '
-        f'autoplay muted loop playsinline preload="metadata" width="540" height="960" aria-label="{label}"></video>'
+        f'<figure class="vid"><div class="vbox">'
+        f'<video src="../assets/videos/{slug}.mp4" poster="../assets/videos/{slug}.jpg" '
+        f'playsinline preload="none" width="540" height="960" aria-label="{label}"></video>'
+        f'<button type="button" class="gift" aria-label="{PLAY_LABEL[lang]} : {label}">{GIFT_SVG}'
+        f'<span>{PLAY_LABEL[lang]}</span></button></div>'
         f'<figcaption>{label}</figcaption></figure>'
         for slug, label in v["items"]
     )
-    # Mouvement réduit demandé par le téléphone : on n'anime pas (les vidéos restent sur leur image).
-    js = ("<script>if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)"
-          "document.querySelectorAll('.videos video').forEach(function(x){x.removeAttribute('autoplay');x.pause();x.controls=true;});</script>")
+    js = (
+        "<script>(function(){var figs=[].slice.call(document.querySelectorAll('.videos .vid'));"
+        "function stop(f){var v=f.querySelector('video');v.pause();f.classList.remove('open','opening');}"
+        "figs.forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('.gift');"
+        "b.addEventListener('click',function(){figs.forEach(function(o){if(o!==f)stop(o);});"
+        "f.classList.add('opening');setTimeout(function(){f.classList.add('open');v.currentTime=0;v.play();},"
+        "matchMedia('(prefers-reduced-motion: reduce)').matches?0:450);});"
+        "v.addEventListener('click',function(){stop(f);});"
+        "v.addEventListener('ended',function(){stop(f);});});})();</script>"
+    )
     return f'<section class="videos" aria-label="{v["title"]}"><h2>{v["title"]}</h2><div class="vrow">{figs}</div></section>{js}'
 
 
