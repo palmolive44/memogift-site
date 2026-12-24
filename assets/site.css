@@ -116,3 +116,13 @@ footer a { color: var(--muted); }
 footer .social { display: inline-flex; gap: 14px; align-items: center; }
 footer .social a { color: var(--muted); display: inline-flex; }
 footer .social a:hover { color: var(--primary); }
+
+/* Vidéos de la page d'accueil (24/12/2026) */
+.hero-end { padding-top: 0; }
+.videos { max-width: 760px; margin: 8px auto 32px; padding: 0 20px; text-align: center; }
+.videos h2 { font-family: Fraunces, Georgia, serif; color: #5E0137; font-size: 28px; margin: 8px 0 18px; }
+.vrow { display: flex; gap: 22px; justify-content: center; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.videos figure { margin: 0; flex: 0 0 240px; scroll-snap-align: center; }
+.videos video { width: 240px; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 28px; border: 8px solid #1a1418; background: #F7F3EE; box-shadow: 0 10px 30px rgba(94,1,55,.18); }
+.videos figcaption { margin-top: 10px; color: #6E5A64; font-size: 15px; }
+@media (max-width: 600px) { .videos h2 { font-size: 24px; } .vrow { justify-content: flex-start; } .videos figure { flex-basis: 220px; } .videos video { width: 220px; } }
