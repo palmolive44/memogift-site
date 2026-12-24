@@ -474,6 +474,32 @@ def store_badges(lang: str, up: str, soon: str) -> str:
     return f'<div class="stores">{"".join(badges)}</div>{later}'
 
 
+# Vidéos de la page d'accueil (24/12/2026). Textes des vidéos en français : affichées sur /fr/ seulement,
+# les autres langues viendront avec des vidéos traduites. Fichiers dans assets/videos/ (versions web, sans son).
+HOME_VIDEOS = {
+    "fr": {
+        "title": "MemoGift en 30 secondes",
+        "items": [("bon-cadeau", "Le bon cadeau oublié"), ("caisse", "La file à la caisse")],
+    },
+}
+
+
+def home_videos(lang: str) -> str:
+    v = HOME_VIDEOS.get(lang)
+    if not v:
+        return ""
+    figs = "".join(
+        f'<figure><video src="../assets/videos/{slug}.mp4" poster="../assets/videos/{slug}.jpg" '
+        f'autoplay muted loop playsinline preload="metadata" width="540" height="960" aria-label="{label}"></video>'
+        f'<figcaption>{label}</figcaption></figure>'
+        for slug, label in v["items"]
+    )
+    # Mouvement réduit demandé par le téléphone : on n'anime pas (les vidéos restent sur leur image).
+    js = ("<script>if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)"
+          "document.querySelectorAll('.videos video').forEach(function(x){x.removeAttribute('autoplay');x.pause();x.controls=true;});</script>")
+    return f'<section class="videos" aria-label="{v["title"]}"><h2>{v["title"]}</h2><div class="vrow">{figs}</div></section>{js}'
+
+
 def build() -> None:
     for lang in LANGS:
         t = TEXTS[lang]
@@ -484,6 +510,9 @@ def build() -> None:
   <p class="tagline">{t['tagline']}</p>
   <p class="lead">{h['intro']}</p>
   {store_badges(lang, '../', h['soon'])}
+</section>
+{home_videos(lang)}
+<section class="hero hero-end">
   <div class="links">
     <a href="privacy/">{t['nav']['privacy']}</a>
     <a href="terms/">{t['nav']['terms']}</a>
