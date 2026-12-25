@@ -112,7 +112,7 @@ footer a { color: var(--muted); }
 .stores { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; align-items: center; margin: 18px 0 6px; }
 .stores a { display: inline-flex; }
 .stores img { box-shadow: none; border-radius: 0; margin: 0; width: auto; }
-.stores .badge-apple { height: 44px; }
+.stores .badge-apple { height: 46px; } /* même hauteur que Google Play (25/12) */
 .stores .badge-google { height: 46px; }
 
 /* Réseaux sociaux (24/12) : pastilles aux couleurs officielles, sur leur propre ligne */
