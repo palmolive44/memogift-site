@@ -4,7 +4,7 @@ Génère le site memogift.com (pages HTML statiques) à partir des textes ci-des
 
     python3 build.py
 
-Langues : en, fr (ici) ; de, es, it (fichier texts_de_es_it.py).
+Langues : en, fr (ici) ; de, es, it (fichier texts_de_es_it.py) ; pt, nl, sv, fi, no (texts_<langue>.py, 25/12/2026).
 Pages par langue : accueil, confidentialité, conditions, support.
 Page commune : /email-confirmed/ (choisit la langue du navigateur).
 
@@ -19,7 +19,11 @@ UPDATED = {"fr": "3 décembre 2026", "en": "3 December 2026"}
 TERMS_UPDATED = {"fr": "1er décembre 2026", "en": "1 December 2026", "de": "1. Dezember 2026", "es": "1 de diciembre de 2026", "it": "1º dicembre 2026"}
 EMAIL = "hello@memogift.com"
 PUBLISHER = "Olivier Bertrand"
-LANGS = ["en", "fr", "de", "es", "it"]  # ordre d'affichage des pastilles
+LANGS = ["en", "fr", "de", "es", "it", "pt", "nl", "sv", "fi", "no"]  # ordre d'affichage des pastilles
+# Langues de l'app (pages ouvertes depuis l'app ou ses e-mails : /app/, /list/, /invite/…).
+# PT, NL, SV, FI, NO (25/12/2026) : site seulement, l'app n'existe pas encore dans ces langues.
+APP_LANGS = ["en", "fr", "de", "es", "it"]
+NEW_LANGS = ["pt", "nl", "sv", "fi", "no"]
 OG_LOCALES = {"en": "en_GB", "fr": "fr_FR", "de": "de_DE", "es": "es_ES", "it": "it_IT"}
 SLUGS = {"home": "", "privacy": "privacy/", "terms": "terms/", "support": "support/", "legal": "legal/", "delete": "delete-account/"}
 
@@ -318,6 +322,19 @@ for _l, _t in _legal(MAIL).items():
     TEXTS[_l]["legal"] = _t["legal"]
     TEXTS[_l]["delete"] = _t["delete"]
     TEXTS[_l]["privacy"]["body"] += _t["privacy_hosting"]
+# Portugais, néerlandais, suédois, finnois, norvégien (25/12/2026) : un fichier par langue.
+import importlib  # noqa: E402
+from texts_legal import HOST_FR  # noqa: E402
+
+NEW = {_l: importlib.import_module(f"texts_{_l}").texts(PUBLISHER, MAIL, EMAIL, HOST_FR) for _l in NEW_LANGS}
+for _l, _t in NEW.items():
+    TEXTS[_l] = {k: _t[k] for k in ("lang_name", "tagline", "updated", "updated_label", "nav", "home",
+                                     "privacy", "terms", "support", "confirmed", "legal", "delete")}
+    TEXTS[_l]["privacy"] = dict(_t["privacy"], body=_t["privacy"]["body"] + _t["privacy_hosting"])
+    TERMS_UPDATED[_l] = _t["terms_updated"]
+    OG_LOCALES[_l] = _t["og_locale"]
+    NOT_FOUND[_l] = _t["not_found"]
+
 for _l, _t in TEXTS.items():
     if "updated" in _t:
         UPDATED[_l] = _t["updated"]
@@ -415,7 +432,7 @@ def write_shared_page(path: str, content: str, extra_head: str) -> None:
     (/fr/app/, /de/list/…) : même page, mais l'aperçu du lien (WhatsApp, Messages…) est dans la
     langue de celui qui partage (20/12/2026). Le texte de la page suit toujours le navigateur.
     """
-    for lang in LANGS:
+    for lang in APP_LANGS:
         depth = 1 if lang == "en" else 2
         body = content if lang == "en" else content.replace("../", "../../")
         html = page(lang, "home", depth, "MemoGift", TEXTS[lang]["home"]["description"], body)
@@ -439,6 +456,7 @@ SOCIAL_ICONS = {
 
 
 FOLLOW_US = {"fr": "Suivez-nous", "en": "Follow us", "de": "Folge uns", "es": "Síguenos", "it": "Seguici"}
+FOLLOW_US.update({_l: NEW[_l]["follow_us"] for _l in NEW_LANGS})
 
 
 def social_links(lang: str = "en") -> str:
@@ -463,6 +481,7 @@ STORE_ALT = {
     "es": ("Consíguelo en el App Store", "Disponible en Google Play"),
     "it": ("Scarica su App Store", "Disponibile su Google Play"),
 }
+STORE_ALT.update({_l: NEW[_l]["store_alt"] for _l in NEW_LANGS})
 
 
 def store_badges(lang: str, up: str, soon: str) -> str:
@@ -479,16 +498,21 @@ def store_badges(lang: str, up: str, soon: str) -> str:
     return f'<div class="stores">{"".join(badges)}</div>{later}'
 
 
-# Vidéos de la page d'accueil (24/12/2026). Textes des vidéos en français : affichées sur /fr/ seulement,
-# les autres langues viendront avec des vidéos traduites. Fichiers dans assets/videos/ (versions web, sans son).
+# Vidéos de la page d'accueil (24/12/2026 en français ; 25/12 dans toutes les langues du site).
+# Fichiers dans assets/videos/ (versions web, sans son) : <sujet>.mp4 pour le français, <sujet>-<code>.mp4 ailleurs.
+# Une seule page par langue : sur /en/ et /pt/, la vidéo suit le navigateur (en-US → $, en-AU, pt-BR → R$),
+# sinon la version par défaut (en-GB, pt) ; sans script, la version par défaut s'affiche.
 HOME_VIDEOS = {
-    "fr": {
-        "title": "MemoGift en 30 secondes",
-        "items": [("bon-cadeau", "Le bon cadeau oublié"), ("caisse", "La file à la caisse")],
-    },
+    "fr": {"title": "MemoGift en 30 secondes", "bon-cadeau": "Le bon cadeau oublié", "caisse": "La file à la caisse"},
+    "en": {"title": "MemoGift in 30 seconds", "bon-cadeau": "The forgotten gift voucher", "caisse": "The checkout queue"},
+    "de": {"title": "MemoGift in 30 Sekunden", "bon-cadeau": "Der vergessene Gutschein", "caisse": "Die Schlange an der Kasse"},
+    "es": {"title": "MemoGift en 30 segundos", "bon-cadeau": "La tarjeta regalo olvidada", "caisse": "La cola en la caja"},
+    "it": {"title": "MemoGift in 30 secondi", "bon-cadeau": "Il buono regalo dimenticato", "caisse": "La fila alla cassa"},
 }
-
-
+HOME_VIDEOS.update({_l: NEW[_l]["videos"] for _l in NEW_LANGS})
+VIDEO_SLUGS = ["bon-cadeau", "caisse"]
+VIDEO_DEFAULT = {"fr": "", "en": "-en-gb", "pt": "-pt"}  # autres langues : "-<langue>"
+VIDEO_VARIANTS = {"en": {"en-us": "-en-us", "en-au": "-en-au"}, "pt": {"pt-br": "-pt-br"}}
 GIFT_SVG = (
     '<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">'
     '<g class="lid"><rect x="14" y="34" width="92" height="22" rx="5" fill="#5E0137"/>'
@@ -498,25 +522,38 @@ GIFT_SVG = (
     '<rect x="53" y="56" width="14" height="50" fill="#D9B45A"/></svg>'
 )
 PLAY_LABEL = {"fr": "Ouvrir", "en": "Open", "de": "Öffnen", "es": "Abrir", "it": "Apri"}
+PLAY_LABEL.update({_l: NEW[_l]["play_label"] for _l in NEW_LANGS})
 
 
 def home_videos(lang: str) -> str:
     v = HOME_VIDEOS.get(lang)
     if not v:
         return ""
+    suffix = VIDEO_DEFAULT.get(lang, f"-{lang}")
     # 24/12 : plus de lecture automatique (deux vidéos en même temps, déroutant) :
     # chaque vidéo est un cadeau à ouvrir ; en ouvrir une arrête l'autre.
     figs = "".join(
         f'<figure class="vid"><div class="vbox">'
-        f'<video src="../assets/videos/{slug}.mp4" poster="../assets/videos/{slug}.jpg" '
-        f'playsinline preload="none" width="540" height="960" aria-label="{label}"></video>'
-        f'<button type="button" class="gift" aria-label="{PLAY_LABEL[lang]} : {label}">{GIFT_SVG}'
+        f'<video data-slug="{slug}" src="../assets/videos/{slug}{suffix}.mp4" poster="../assets/videos/{slug}{suffix}.jpg" '
+        f'playsinline preload="none" width="540" height="960" aria-label="{v[slug]}"></video>'
+        f'<button type="button" class="gift" aria-label="{PLAY_LABEL[lang]} : {v[slug]}">{GIFT_SVG}'
         f'<span>{PLAY_LABEL[lang]}</span></button></div>'
-        f'<figcaption>{label}</figcaption></figure>'
-        for slug, label in v["items"]
+        f'<figcaption>{v[slug]}</figcaption></figure>'
+        for slug in VIDEO_SLUGS
     )
+    variants = VIDEO_VARIANTS.get(lang)
+    pick = ""
+    if variants:
+        # Version du pays du navigateur (anglais américain / australien, portugais du Brésil).
+        rules = ",".join(f"'{k}':'{x}'" for k, x in variants.items())
+        pick = (
+            "var V={%s},n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase(),s=null;"
+            "for(var k in V){if(n.indexOf(k)===0)s=V[k];}"
+            "if(s)figs.forEach(function(f){var v=f.querySelector('video'),g=v.dataset.slug;"
+            "v.src='../assets/videos/'+g+s+'.mp4';v.poster='../assets/videos/'+g+s+'.jpg';});" % rules
+        )
     js = (
-        "<script>(function(){var figs=[].slice.call(document.querySelectorAll('.videos .vid'));"
+        "<script>(function(){var figs=[].slice.call(document.querySelectorAll('.videos .vid'));" + pick +
         "function stop(f){var v=f.querySelector('video');v.pause();f.classList.remove('open','opening');}"
         "figs.forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('.gift');"
         "b.addEventListener('click',function(){figs.forEach(function(o){if(o!==f)stop(o);});"
@@ -559,7 +596,7 @@ def build() -> None:
 
     # Accueil : anglais par défaut, français si le navigateur est en français.
     en_home = (ROOT / "en/index.html").read_text(encoding="utf-8")
-    redirect = """<script>(function(){var l=(navigator.language||'').slice(0,2);var ok=%s;if(l!=='en'&&ok.indexOf(l)>=0){location.replace(l+'/');}})();</script>""" % (
+    redirect = """<script>(function(){var l=(navigator.language||'').slice(0,2).replace(/^n[bn]$/,'no');var ok=%s;if(l!=='en'&&ok.indexOf(l)>=0){location.replace(l+'/');}})();</script>""" % (
         "[" + ",".join(f"'{l}'" for l in LANGS) + "]"
     )
     root_home = en_home.replace('href="../', 'href="').replace('src="../', 'src="').replace("</head>", redirect + "\n</head>")
@@ -575,7 +612,7 @@ def build() -> None:
   <img src="../assets/logo-256.webp" alt="MemoGift" width="128" height="128">
   <div style="margin-top:22px">{variants}</div>
 </section>
-<script>(function(){{var l=(navigator.language||'en').slice(0,2);var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
+<script>(function(){{var l=(navigator.language||'en').slice(0,2).replace(/^n[bn]$/,'no');var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
     html = page("en", "home", 1, "MemoGift", TEXTS["en"]["home"]["description"], confirmed)
     write("email-confirmed/index.html", without_language_pills(html.replace('<link rel="alternate"', '<link rel="x-alt"')))
 
@@ -1281,7 +1318,7 @@ def build_404() -> None:
   <div style="margin-top:22px">{variants}</div>
   <div class="links">{homes}</div>
 </section>
-<script>(function(){{var l=(navigator.language||'en').slice(0,2);var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
+<script>(function(){{var l=(navigator.language||'en').slice(0,2).replace(/^n[bn]$/,'no');var el=document.querySelector('[data-lang="'+l+'"]')||document.querySelector('[data-lang="en"]');el.hidden=false;document.documentElement.lang=el.dataset.lang;}})();</script>"""
     html = page("en", "home", 0, "MemoGift", TEXTS["en"]["home"]["description"], content)
     html = without_language_pills(html.replace('<link rel="alternate"', '<link rel="x-alt"'))
     html = html.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/').replace('href="en/', 'href="/en/')
