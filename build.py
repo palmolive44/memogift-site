@@ -488,7 +488,7 @@ def store_badges(lang: str, up: str, soon: str) -> str:
     apple_alt, google_alt = STORE_ALT[lang]
     badges = []
     if APP_STORE_URL:
-        badges.append(f'<a href="{APP_STORE_URL}"><img class="badge-apple" src="{up}assets/badges/app-store-{lang}.svg" alt="{escape(apple_alt)}" width="138" height="44"></a>')
+        badges.append(f'<a href="{APP_STORE_URL}"><img class="badge-apple" src="{up}assets/badges/app-store-{lang}.svg" alt="{escape(apple_alt)}" width="138" height="46"></a>')
     if PLAY_STORE_URL:
         badges.append(f'<a href="{PLAY_STORE_URL}&amp;hl={lang}"><img class="badge-google" src="{up}assets/badges/google-play-{lang}.png" alt="{escape(google_alt)}" width="173" height="51"></a>')
     if not badges:
