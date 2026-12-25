@@ -342,13 +342,29 @@ UPDATED_LABEL = {"fr": "Dernière mise à jour :", "en": "Last updated:"}
 UPDATED_LABEL.update({_l: _t["updated_label"] for _l, _t in TEXTS.items() if "updated_label" in _t})
 
 
+GLOBE_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
+             'stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9'
+             'M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>')
+CHEVRON_SVG = ('<svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" '
+               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>')
+
+
 def page(lang: str, key: str, depth: int, title: str, description: str, content: str) -> str:
     t = TEXTS[lang]
     up = "../" * depth
     nav = t["nav"]
-    pills = "".join(
-        f'<a href="{up}{l}/{SLUGS[key]}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{l.upper()}</a>'
+    # 25/12/2026 : menu déroulant (globe + nom de la langue écrit dans sa langue) au lieu de 10 pastilles.
+    # <details> : s'ouvre et se ferme sans script ; le petit script ferme le menu quand on touche ailleurs.
+    items = "".join(
+        f'<a href="{up}{l}/{SLUGS[key]}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>'
+        f'{TEXTS[l]["lang_name"]}<small>{l.upper()}</small></a>'
         for l in LANGS
+    )
+    pills = (
+        f'<details class="langmenu"><summary aria-label="Language : {TEXTS[lang]["lang_name"]}">{GLOBE_SVG}'
+        f'<span>{TEXTS[lang]["lang_name"]}</span>{CHEVRON_SVG}</summary><div class="langlist">{items}</div></details>'
+        "<script>document.addEventListener('click',function(e){var d=document.querySelector('.langmenu');"
+        "if(d&&d.open&&!d.contains(e.target))d.open=false;});</script>"
     )
     alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="https://memogift.com/{l}/{SLUGS[key]}">' for l in LANGS)
     # Version par défaut (aucune langue ne correspond) : l'anglais.
