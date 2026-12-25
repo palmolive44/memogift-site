@@ -38,12 +38,28 @@ a:hover { color: var(--gold-dark); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--primary); }
 .brand img { width: 44px; height: 44px; border-radius: 11px; }
 .brand span { font-family: 'Lato', sans-serif; font-size: 24px; letter-spacing: .2px; }
-.langs { display: flex; gap: 6px; flex-wrap: wrap; }
-.langs a {
-  font-weight: 700; font-size: 13px; text-decoration: none; color: var(--primary);
-  border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 11px;
+/* Menu des langues (25/12/2026) : globe + nom de la langue, liste déroulante */
+.langs { position: relative; }
+.langmenu { border: 0 !important; padding: 0; }
+.langmenu summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  font-weight: 700; font-size: 14px; color: var(--primary); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: 7px 13px;
 }
-.langs a[aria-current="true"] { background: var(--primary); color: var(--bg); border-color: var(--primary); }
+.langmenu summary::-webkit-details-marker { display: none; }
+.langmenu[open] .chev { transform: rotate(180deg); }
+.langlist {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 200px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px;
+  box-shadow: 0 8px 24px rgba(94, 1, 55, .12);
+}
+.langlist a {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 9px 12px; border-radius: 9px; font-size: 15px; text-decoration: none; color: var(--primary);
+}
+.langlist a:hover { background: var(--bg); }
+.langlist a[aria-current="true"] { background: var(--primary); color: var(--bg); }
+.langlist small { font-size: 11px; font-weight: 700; opacity: .6; letter-spacing: .4px; }
 
 main { max-width: 860px; margin: 0 auto; padding: 8px 24px 48px; }
 .page {
@@ -85,8 +101,6 @@ footer a { color: var(--muted); }
 @media (max-width: 520px) {
   .top { padding: 16px 18px; }
   .brand span { display: none; }
-  .langs { flex-wrap: nowrap; gap: 5px; }
-  .langs a { padding: 5px 9px; font-size: 12px; }
 }
 
 /* Formulaire « Nouveau mot de passe » */
@@ -110,7 +124,7 @@ footer a { color: var(--muted); }
 .stores { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; align-items: center; margin: 18px 0 6px; }
 .stores a { display: inline-flex; }
 .stores img { box-shadow: none; border-radius: 0; margin: 0; width: auto; }
-.stores .badge-apple { height: 44px; }
+.stores .badge-apple { height: 46px; } /* même hauteur que Google Play (25/12) */
 .stores .badge-google { height: 46px; }
 
 /* Réseaux sociaux (24/12) : pastilles aux couleurs officielles, sur leur propre ligne */
@@ -145,3 +159,6 @@ footer .social a.sn:hover { transform: translateY(-2px) scale(1.06); color: #fff
 .videos figcaption { margin-top: 10px; color: #6E5A64; font-size: 15px; }
 /* Téléphone (25/12) : les vidéos l'une sous l'autre, plus de défilement de côté */
 @media (max-width: 600px) { .videos h2 { font-size: 24px; } .vrow { flex-direction: column; align-items: center; overflow-x: visible; gap: 28px; } .videos figure { flex-basis: auto; } .vbox, .videos video { width: min(78vw, 300px); } }
+
+/* Mots longs des nouvelles langues (« Personvernerklæring », « Tietosuojakäytäntö », 25/12/2026) : coupure plutôt que débordement */
+.page h1, .page h2 { overflow-wrap: break-word; hyphens: auto; }
