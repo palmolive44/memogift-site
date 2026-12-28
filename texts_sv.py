@@ -10,7 +10,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
         "lang_name": "Svenska",
         "tagline": "Varje present räknas",
         "updated": "28 december 2026",
-        "terms_updated": "1 december 2026",
+        "terms_updated": "28 december 2026",
         "updated_label": "Senast uppdaterad:",
         "og_locale": "sv_SE",
         "nav": {"privacy": "Integritet", "terms": "Användarvillkor", "support": "Support",
@@ -96,38 +96,48 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
 <p class="lead">Genom att använda MemoGift godkänner du de här villkoren. Vi har gjort dem korta och tydliga.</p>
 
 <h2>1. Tjänsten</h2>
-<p>MemoGift är en app som hjälper dig att hålla koll på dina presentkort, när de går ut, din önskelista och dina presentidéer. Appen ges ut av {PUBLISHER} och erbjuds kostnadsfritt.</p>
-<p>Ett betalt Premium-abonnemang med avancerade funktioner (till exempel egna påminnelser, ett obegränsat antal presenter och mycket mer) kan komma att erbjudas i en framtida version. Grundfunktionerna förblir gratis, och de uppgifter du redan har sparat förblir alltid tillgängliga, även utan abonnemang. Pris och villkor för abonnemanget visas tydligt före varje köp.</p>
+<p>MemoGift är en app som hjälper dig att hålla koll på dina presentkort, när de går ut, din önskelista och dina presentidéer. Appen ges ut av {PUBLISHER}. Den är gratis, med ett frivilligt abonnemang: MemoGift Premium.</p>
 
-<h2>2. Ditt konto</h2>
+<h2>2. MemoGift Premium (frivilligt abonnemang)</h2>
+<p>I gratisversionen kan du spara ett begränsat antal presentkort, idéer, listor och nära och kära med datum; de aktuella gränserna visas i appen. MemoGift Premium tar bort gränserna och lägger till funktioner: bjuda in dina nära och kära att koppla sitt konto, välja när du får påminnelser via e-post, se dina datum i din kalender och hålla koll på dina presentbudgetar.</p>
+<ul>
+  <li><strong>Längd och pris</strong>: abonnemanget är månadsvis eller årsvis. Priset visas i appen före varje köp. Betalningen dras av Apple eller Google via ditt App Store- eller Google Play-konto när du bekräftar köpet.</li>
+  <li><strong>Förnyelse</strong>: abonnemanget förnyas automatiskt med samma längd, om du inte säger upp det minst 24 timmar innan den pågående perioden slutar.</li>
+  <li><strong>Uppsägning</strong>: du kan när som helst säga upp abonnemanget i abonnemangsinställningarna i App Store eller Google Play. Premium är aktivt till slutet av den period du redan har betalat för. Att radera appen eller ditt MemoGift-konto säger inte upp abonnemanget.</li>
+  <li><strong>Återbetalning</strong>: begäran hanteras av Apple eller Google enligt deras regler. Dina lagstadgade rättigheter, inklusive en eventuell ångerrätt, påverkas inte.</li>
+  <li><strong>När abonnemanget upphör</strong>: allt du har sparat är fortfarande tillgängligt. Premiumfunktionerna upphör och du kan inte längre lägga till något utöver gratisgränserna.</li>
+  <li><strong>Prisändringar</strong>: Apple eller Google meddelar dig i förväg och ber om ditt samtycke när lagen eller deras regler kräver det.</li>
+</ul>
+
+<h2>3. Ditt konto</h2>
 <ul>
   <li>Du skapar ett konto med en giltig e-postadress och ett lösenord som du håller hemligt.</li>
   <li>Du ansvarar för det som görs från ditt konto.</li>
   <li>Du kan när som helst radera ditt konto i appen (Profile → Delete my account).</li>
 </ul>
 
-<h2>3. Ditt innehåll</h2>
-<p>Den information, de foton och de dokument du sparar tillhör dig. Du ger oss bara rätt att lagra och visa dem för dig, så att appen fungerar. Spara bara innehåll som du har rätt att använda, och inget olagligt.</p>
+<h2>4. Ditt innehåll</h2>
+<p>Den information, de foton och de dokument du sparar tillhör dig. Du ger oss bara rätt att lagra och visa dem för dig, så att appen fungerar. Spara bara innehåll som du har rätt att använda, och inget olagligt. Om du delar en lista eller ett presentkort visar vi det också för de personer du har valt, eller för alla som har länken till en lista.</p>
 
-<h2>4. Påminnelser</h2>
+<h2>5. Påminnelser</h2>
 <p>MemoGift hjälper dig att komma ihåg, men kan inte garantera att varje påminnelse kommer fram (aviseringar avstängda, telefonen avstängd, systeminställningar …). Kontrollera alltid den sista giltighetsdag som utfärdaren av presentkortet anger: du ansvarar själv för att använda dina presenter i tid.</p>
 
-<h2>5. Presentkort</h2>
+<h2>6. Presentkort</h2>
 <p>MemoGift utfärdar, säljer eller byter inga presentkort och är inte knutet till någon butik eller kedja. Belopp, koder och datum är de du själv anger. Har du frågor om ett presentkort (saldo, giltighet, användning) ska du vända dig till butiken som utfärdade det.</p>
 
-<h2>6. Tillgänglighet</h2>
+<h2>7. Tillgänglighet</h2>
 <p>Vi gör vårt bästa för att appen ska fungera utan avbrott och att dina uppgifter ska vara skyddade, men kan inte garantera det till 100 %. Appen kan utvecklas: nya funktioner kan läggas till och andra ändras.</p>
 
-<h2>7. Ansvar</h2>
+<h2>8. Ansvar</h2>
 <p>I den mån lagen tillåter kan utgivaren inte hållas ansvarig för att ett presentkort förlorar sitt värde (till exempel ett utgånget presentkort) eller för indirekta skador kopplade till användningen av appen. Inget i dessa villkor begränsar de rättigheter du har enligt lag som konsument.</p>
 
-<h2>8. Äganderätt</h2>
+<h2>9. Äganderätt</h2>
 <p>Namnet MemoGift, logotypen och själva appen tillhör utgivaren. Kopiera eller återanvänd dem inte utan tillstånd.</p>
 
-<h2>9. Ändringar</h2>
+<h2>10. Ändringar</h2>
 <p>Villkoren kan ändras. Datumet högst upp på sidan visar senaste uppdateringen; vid viktiga ändringar meddelar vi dig i appen.</p>
 
-<h2>10. Tillämplig lag och kontakt</h2>
+<h2>11. Tillämplig lag och kontakt</h2>
 <p>Villkoren regleras av fransk lag, utan att du förlorar det skydd som tvingande regler i landet där du bor ger dig. Har du en fråga? Skriv till oss: {MAIL}.</p>
 """,
         },

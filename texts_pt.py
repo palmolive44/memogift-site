@@ -10,7 +10,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
         "lang_name": "Português",
         "tagline": "Cada presente conta",
         "updated": "28 de dezembro de 2026",
-        "terms_updated": "1 de dezembro de 2026",
+        "terms_updated": "28 de dezembro de 2026",
         "updated_label": "Última atualização:",
         "og_locale": "pt_PT",
         "nav": {"privacy": "Privacidade", "terms": "Termos de utilização", "support": "Suporte",
@@ -96,38 +96,48 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
 <p class="lead">Ao utilizares o MemoGift, aceitas estes termos. Quisemos que fossem curtos e claros.</p>
 
 <h2>1. O serviço</h2>
-<p>O MemoGift é uma app que te ajuda a acompanhar os teus cartões e vales de oferta, as suas datas de validade, a tua lista de desejos e as tuas ideias de presentes. A app é publicada por {PUBLISHER} e disponibilizada gratuitamente.</p>
-<p>Uma oferta Premium paga, com funções avançadas (por exemplo, lembretes personalizados, um número ilimitado de presentes e muito mais), poderá ser proposta numa versão futura. As funções básicas continuarão gratuitas, e os dados que já guardaste continuarão sempre acessíveis, mesmo sem subscrição. O preço e as condições desta oferta serão indicados claramente antes de qualquer compra.</p>
+<p>O MemoGift é uma app que te ajuda a acompanhar os teus cartões e vales de oferta, as suas datas de validade, a tua lista de desejos e as tuas ideias de presentes. A app é publicada por {PUBLISHER}. É gratuita, com uma subscrição opcional: MemoGift Premium.</p>
 
-<h2>2. A tua conta</h2>
+<h2>2. MemoGift Premium (subscrição opcional)</h2>
+<p>A versão gratuita permite guardar um número limitado de vales, ideias, listas e pessoas queridas com datas; os limites em vigor são indicados na app. O MemoGift Premium elimina esses limites e acrescenta funções: convidar as pessoas queridas a ligar a conta delas, escolher quando receber os lembretes por e-mail, ver as tuas datas no teu calendário e acompanhar os teus orçamentos de presentes.</p>
+<ul>
+  <li><strong>Duração e preço</strong>: a subscrição é mensal ou anual. O preço é indicado na app antes de qualquer compra. O pagamento é cobrado pela Apple ou pela Google na tua conta da App Store ou do Google Play, no momento em que confirmas a compra.</li>
+  <li><strong>Renovação</strong>: a subscrição renova-se automaticamente pela mesma duração, exceto se a cancelares pelo menos 24 horas antes do fim do período em curso.</li>
+  <li><strong>Cancelamento</strong>: podes cancelar a qualquer momento nas definições de subscrições da App Store ou do Google Play. O Premium continua ativo até ao fim do período já pago. Eliminar a app ou a tua conta MemoGift não cancela a subscrição.</li>
+  <li><strong>Reembolsos</strong>: os pedidos são tratados pela Apple ou pela Google, segundo as regras delas. Os teus direitos legais, incluindo um eventual direito de livre resolução, mantêm-se.</li>
+  <li><strong>Quando a subscrição termina</strong>: tudo o que guardaste continua acessível. As funções Premium param e deixas de poder acrescentar algo acima dos limites gratuitos.</li>
+  <li><strong>Alterações de preço</strong>: a Apple ou a Google avisa-te com antecedência e pede o teu consentimento quando a lei ou as regras delas o exigem.</li>
+</ul>
+
+<h2>3. A tua conta</h2>
 <ul>
   <li>Crias uma conta com um endereço de e-mail válido e uma palavra-passe que manténs em segredo.</li>
   <li>És responsável pelo que é feito a partir da tua conta.</li>
   <li>Podes eliminar a tua conta a qualquer momento a partir da app (Profile → Delete my account).</li>
 </ul>
 
-<h2>3. Os teus conteúdos</h2>
-<p>As informações, fotos e documentos que guardas pertencem-te. Autorizas-nos apenas a guardá-los e a mostrá-los para ti, para que a app funcione. Guarda apenas conteúdos que tenhas o direito de utilizar, e nada ilegal.</p>
+<h2>4. Os teus conteúdos</h2>
+<p>As informações, fotos e documentos que guardas pertencem-te. Autorizas-nos apenas a guardá-los e a mostrá-los para ti, para que a app funcione. Guarda apenas conteúdos que tenhas o direito de utilizar, e nada ilegal. Se partilhares uma lista ou um vale, também o mostramos às pessoas que escolheste, ou a quem tiver a ligação de uma lista.</p>
 
-<h2>4. Os lembretes</h2>
+<h2>5. Os lembretes</h2>
 <p>O MemoGift ajuda-te a não te esqueceres, mas não pode garantir que cada lembrete chegue (notificações desativadas, telemóvel desligado, definições do sistema…). Verifica sempre a data de validade indicada pelo emissor do vale: continuas responsável por utilizar os teus presentes a tempo.</p>
 
-<h2>5. Cartões e vales de oferta</h2>
+<h2>6. Cartões e vales de oferta</h2>
 <p>O MemoGift não emite, não vende e não troca cartões de oferta, e não está ligado a nenhuma marca ou loja. Os montantes, códigos e datas são os que introduzes. Para qualquer questão sobre um vale (saldo, validade, utilização), contacta a loja que o emitiu.</p>
 
-<h2>6. Disponibilidade</h2>
+<h2>7. Disponibilidade</h2>
 <p>Fazemos o nosso melhor para que a app funcione sem interrupções e para que os teus dados estejam protegidos, mas não o podemos garantir a 100 %. A app pode evoluir: podem ser acrescentadas novas funções e alteradas outras.</p>
 
-<h2>7. Responsabilidade</h2>
+<h2>8. Responsabilidade</h2>
 <p>Nos limites permitidos pela lei, o editor não pode ser responsabilizado por uma perda de valor de um vale de oferta (por exemplo, um vale expirado), nem por danos indiretos ligados à utilização da app. Nada nestes termos limita os direitos que a lei te confere enquanto consumidor.</p>
 
-<h2>8. Propriedade</h2>
+<h2>9. Propriedade</h2>
 <p>O nome MemoGift, o logótipo e a própria app pertencem ao editor. Pedimos-te que não os copies nem reutilizes sem autorização.</p>
 
-<h2>9. Alterações</h2>
+<h2>10. Alterações</h2>
 <p>Estes termos podem mudar. A data no topo da página indica a última atualização; em caso de alteração importante, avisamos-te na app.</p>
 
-<h2>10. Lei aplicável e contacto</h2>
+<h2>11. Lei aplicável e contacto</h2>
 <p>Estes termos regem-se pela lei francesa, sem te privar da proteção conferida pelas regras imperativas do país onde resides. Alguma questão? Escreve-nos: {MAIL}.</p>
 """,
         },

@@ -94,38 +94,48 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p class="lead">Mit der Nutzung von MemoGift akzeptierst du diese Bedingungen. Wir haben sie kurz und klar gehalten.</p>
 
 <h2>1. Der Dienst</h2>
-<p>MemoGift ist eine App, die dir hilft, den Überblick über deine Geschenkkarten und Gutscheine, ihre Gültigkeitsdaten, deine Wunschliste und deine Geschenkideen zu behalten. Die App wird von {PUBLISHER} herausgegeben und kostenlos angeboten.</p>
-<p>In einer künftigen Version kann ein kostenpflichtiges Premium-Angebot mit erweiterten Funktionen (zum Beispiel individuelle Erinnerungen, eine unbegrenzte Anzahl von Geschenken und vieles mehr) angeboten werden. Die Grundfunktionen bleiben kostenlos, und die Daten, die du bereits gespeichert hast, bleiben immer zugänglich, auch ohne Abo. Preis und Bedingungen dieses Angebots werden vor jedem Kauf klar angezeigt.</p>
+<p>MemoGift ist eine App, die dir hilft, den Überblick über deine Geschenkkarten und Gutscheine, ihre Gültigkeitsdaten, deine Wunschliste und deine Geschenkideen zu behalten. Die App wird von {PUBLISHER} herausgegeben. Sie ist kostenlos, mit einem freiwilligen Abo: MemoGift Premium.</p>
 
-<h2>2. Dein Konto</h2>
+<h2>2. MemoGift Premium (freiwilliges Abo)</h2>
+<p>In der kostenlosen Version kannst du eine begrenzte Anzahl von Gutscheinen, Ideen, Listen und Liebsten mit Terminen speichern; die aktuellen Grenzen stehen in der App. MemoGift Premium hebt diese Grenzen auf und bietet weitere Funktionen: deine Liebsten einladen, ihr Konto zu verknüpfen, selbst festlegen, wann du Erinnerungen per E-Mail bekommst, deine Termine in deinem Kalender sehen und deine Geschenkbudgets im Blick behalten.</p>
+<ul>
+  <li><strong>Laufzeit und Preis</strong>: Das Abo läuft monatlich oder jährlich. Der Preis wird vor jedem Kauf in der App angezeigt. Die Zahlung wird mit der Kaufbestätigung von Apple oder Google über dein App-Store- oder Google-Play-Konto abgerechnet.</li>
+  <li><strong>Verlängerung</strong>: Das Abo verlängert sich automatisch um dieselbe Laufzeit, wenn du es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums kündigst.</li>
+  <li><strong>Kündigung</strong>: Du kannst jederzeit in den Abo-Einstellungen des App Store oder von Google Play kündigen. Premium bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv. Wenn du die App oder dein MemoGift-Konto löschst, wird das Abo dadurch nicht gekündigt.</li>
+  <li><strong>Erstattung</strong>: Anfragen werden von Apple oder Google nach deren Regeln bearbeitet. Deine gesetzlichen Rechte, einschließlich eines etwaigen Widerrufsrechts, bleiben unberührt.</li>
+  <li><strong>Nach dem Ende des Abos</strong>: Alles, was du gespeichert hast, bleibt zugänglich. Die Premium-Funktionen enden, und du kannst über die kostenlosen Grenzen hinaus nichts mehr hinzufügen.</li>
+  <li><strong>Preisänderungen</strong>: Apple oder Google informiert dich im Voraus und bittet dich um deine Zustimmung, wenn das Gesetz oder deren Regeln es verlangen.</li>
+</ul>
+
+<h2>3. Dein Konto</h2>
 <ul>
   <li>Du erstellst ein Konto mit einer gültigen E-Mail-Adresse und einem Passwort, das du geheim hältst.</li>
   <li>Du bist für alles verantwortlich, was über dein Konto geschieht.</li>
   <li>Du kannst dein Konto jederzeit in der App löschen (Profil → Mein Konto löschen).</li>
 </ul>
 
-<h2>3. Deine Inhalte</h2>
-<p>Die Informationen, Fotos und Dokumente, die du speicherst, gehören dir. Du erlaubst uns nur, sie für dich zu speichern und anzuzeigen, damit die App funktioniert. Speichere nur Inhalte, die du nutzen darfst, und nichts Illegales.</p>
+<h2>4. Deine Inhalte</h2>
+<p>Die Informationen, Fotos und Dokumente, die du speicherst, gehören dir. Du erlaubst uns nur, sie für dich zu speichern und anzuzeigen, damit die App funktioniert. Speichere nur Inhalte, die du nutzen darfst, und nichts Illegales. Wenn du eine Liste oder einen Gutschein teilst, zeigen wir sie auch den Personen, die du ausgewählt hast, oder allen, die den Link zu einer Liste haben.</p>
 
-<h2>4. Erinnerungen</h2>
+<h2>5. Erinnerungen</h2>
 <p>MemoGift hilft dir, nichts zu vergessen, kann aber nicht garantieren, dass jede Erinnerung ankommt (Benachrichtigungen deaktiviert, Handy ausgeschaltet, Systemeinstellungen …). Prüfe immer das vom Aussteller angegebene Gültigkeitsdatum: Du bleibst dafür verantwortlich, deine Geschenke rechtzeitig einzulösen.</p>
 
-<h2>5. Geschenkkarten und Gutscheine</h2>
+<h2>6. Geschenkkarten und Gutscheine</h2>
 <p>MemoGift gibt keine Geschenkkarten aus, verkauft oder tauscht keine und ist mit keinem Händler verbunden. Beträge, Codes und Daten sind die, die du eingibst. Bei Fragen zu einem Gutschein (Guthaben, Gültigkeit, Einlösung) wende dich bitte an den Händler, der ihn ausgestellt hat.</p>
 
-<h2>6. Verfügbarkeit</h2>
+<h2>7. Verfügbarkeit</h2>
 <p>Wir tun unser Bestes, damit die App reibungslos funktioniert und deine Daten geschützt sind, können das aber nicht zu 100 % garantieren. Die App kann sich weiterentwickeln: Neue Funktionen können hinzukommen, andere sich ändern.</p>
 
-<h2>7. Haftung</h2>
+<h2>8. Haftung</h2>
 <p>Soweit gesetzlich zulässig, haftet der Herausgeber weder für den Wertverlust einer Geschenkkarte (zum Beispiel einen abgelaufenen Gutschein) noch für indirekte Schäden im Zusammenhang mit der Nutzung der App. Nichts in diesen Bedingungen schränkt die Rechte ein, die dir als Verbraucher gesetzlich zustehen.</p>
 
-<h2>8. Eigentum</h2>
+<h2>9. Eigentum</h2>
 <p>Der Name MemoGift, das Logo und die App selbst gehören dem Herausgeber. Bitte kopiere oder verwende sie nicht ohne Erlaubnis.</p>
 
-<h2>9. Änderungen</h2>
+<h2>10. Änderungen</h2>
 <p>Diese Bedingungen können sich ändern. Das Datum oben auf der Seite zeigt die letzte Aktualisierung; bei wichtigen Änderungen informieren wir dich in der App.</p>
 
-<h2>10. Anwendbares Recht und Kontakt</h2>
+<h2>11. Anwendbares Recht und Kontakt</h2>
 <p>Diese Bedingungen unterliegen französischem Recht, ohne dir den Schutz zu nehmen, den dir die zwingenden Vorschriften deines Wohnsitzlandes gewähren. Eine Frage? Schreib uns: {MAIL}.</p>
 """,
             },
@@ -244,38 +254,48 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p class="lead">Al usar MemoGift, aceptas estos términos. Los hemos querido breves y claros.</p>
 
 <h2>1. El servicio</h2>
-<p>MemoGift es una app que te ayuda a llevar el control de tus tarjetas y vales regalo, de su fecha de validez, de tu lista de deseos y de tus ideas de regalo. La publica {PUBLISHER} y es gratuita.</p>
-<p>En una versión futura podrá ofrecerse una opción Premium de pago con funciones avanzadas (por ejemplo, recordatorios personalizados, un número ilimitado de regalos y mucho más). Las funciones básicas seguirán siendo gratuitas, y los datos que ya hayas guardado seguirán siempre accesibles, incluso sin suscripción. El precio y las condiciones de esta opción se indicarán claramente antes de cualquier compra.</p>
+<p>MemoGift es una app que te ayuda a llevar el control de tus tarjetas y vales regalo, de su fecha de validez, de tu lista de deseos y de tus ideas de regalo. La publica {PUBLISHER}. La app es gratuita, con una suscripción opcional: MemoGift Premium.</p>
 
-<h2>2. Tu cuenta</h2>
+<h2>2. MemoGift Premium (suscripción opcional)</h2>
+<p>La versión gratuita permite guardar un número limitado de vales, ideas, listas y seres queridos con fechas; los límites vigentes se indican en la app. MemoGift Premium elimina esos límites y añade funciones: invitar a tus seres queridos a vincular su cuenta, elegir cuándo recibir los avisos por correo electrónico, ver tus fechas en tu calendario y controlar tus presupuestos de regalos.</p>
+<ul>
+  <li><strong>Duración y precio</strong>: la suscripción es mensual o anual. Su precio se muestra en la app antes de cualquier compra. Apple o Google cobra el pago en tu cuenta de App Store o Google Play al confirmar la compra.</li>
+  <li><strong>Renovación</strong>: la suscripción se renueva automáticamente por la misma duración, salvo que la canceles al menos 24 horas antes de que termine el periodo en curso.</li>
+  <li><strong>Cancelación</strong>: puedes cancelar en cualquier momento en los ajustes de suscripciones de App Store o Google Play. Premium sigue activo hasta el final del periodo ya pagado. Eliminar la app o tu cuenta de MemoGift no cancela la suscripción.</li>
+  <li><strong>Reembolsos</strong>: Apple o Google gestiona las solicitudes según sus propias normas. Tus derechos legales, incluido un posible derecho de desistimiento, no se ven afectados.</li>
+  <li><strong>Cuando termina la suscripción</strong>: todo lo que has guardado sigue accesible. Las funciones Premium se detienen y ya no puedes añadir nada por encima de los límites gratuitos.</li>
+  <li><strong>Cambios de precio</strong>: Apple o Google te avisará con antelación y te pedirá tu consentimiento cuando la ley o sus normas lo exijan.</li>
+</ul>
+
+<h2>3. Tu cuenta</h2>
 <ul>
   <li>Creas una cuenta con un correo electrónico válido y una contraseña que mantienes en secreto.</li>
   <li>Eres responsable de lo que se haga desde tu cuenta.</li>
   <li>Puedes eliminar tu cuenta en cualquier momento desde la app (Perfil → Eliminar mi cuenta).</li>
 </ul>
 
-<h2>3. Tus contenidos</h2>
-<p>La información, las fotos y los documentos que guardas te pertenecen. Solo nos autorizas a guardarlos y mostrártelos para que la app funcione. Guarda únicamente contenidos que tengas derecho a usar, y nada ilegal.</p>
+<h2>4. Tus contenidos</h2>
+<p>La información, las fotos y los documentos que guardas te pertenecen. Solo nos autorizas a guardarlos y mostrártelos para que la app funcione. Guarda únicamente contenidos que tengas derecho a usar, y nada ilegal. Si compartes una lista o un vale, también lo mostramos a las personas que hayas elegido, o a cualquiera que tenga el enlace de una lista.</p>
 
-<h2>4. Los recordatorios</h2>
+<h2>5. Los recordatorios</h2>
 <p>MemoGift te ayuda a no olvidar nada, pero no puede garantizar que llegue cada recordatorio (notificaciones desactivadas, teléfono apagado, ajustes del sistema…). Comprueba siempre la fecha de validez indicada por quien emitió el vale: sigues siendo responsable de usar tus regalos a tiempo.</p>
 
-<h2>5. Las tarjetas y vales regalo</h2>
+<h2>6. Las tarjetas y vales regalo</h2>
 <p>MemoGift no emite, vende ni intercambia tarjetas regalo, y no está vinculada a ninguna marca o tienda. Los importes, códigos y fechas son los que tú introduces. Para cualquier pregunta sobre un vale (saldo, validez, uso), dirígete a la tienda que lo emitió.</p>
 
-<h2>6. Disponibilidad</h2>
+<h2>7. Disponibilidad</h2>
 <p>Hacemos todo lo posible para que la app funcione sin interrupciones y tus datos estén protegidos, sin poder garantizarlo al 100 %. La app puede evolucionar: pueden añadirse nuevas funciones y modificarse otras.</p>
 
-<h2>7. Responsabilidad</h2>
+<h2>8. Responsabilidad</h2>
 <p>En la medida en que lo permita la ley, el editor no se hace responsable de la pérdida de valor de una tarjeta regalo (por ejemplo, un vale caducado), ni de los daños indirectos relacionados con el uso de la app. Nada de lo dispuesto en estos términos limita los derechos que te reconoce la ley como consumidor.</p>
 
-<h2>8. Propiedad</h2>
+<h2>9. Propiedad</h2>
 <p>El nombre MemoGift, el logotipo y la propia app pertenecen al editor. Por favor, no los copies ni los reutilices sin autorización.</p>
 
-<h2>9. Cambios</h2>
+<h2>10. Cambios</h2>
 <p>Estos términos pueden cambiar. La fecha que aparece arriba indica la última actualización; si el cambio es importante, te avisaremos en la app.</p>
 
-<h2>10. Ley aplicable y contacto</h2>
+<h2>11. Ley aplicable y contacto</h2>
 <p>Estos términos se rigen por la ley francesa, sin privarte de la protección que te otorgan las normas imperativas del país en el que resides. ¿Alguna pregunta? Escríbenos: {MAIL}.</p>
 """,
             },
@@ -394,38 +414,48 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p class="lead">Usando MemoGift accetti questi termini. Li abbiamo voluti brevi e chiari.</p>
 
 <h2>1. Il servizio</h2>
-<p>MemoGift è un'app che ti aiuta a tenere traccia delle tue carte e dei tuoi buoni regalo, della loro data di validità, della tua lista dei desideri e delle tue idee regalo. L'app è pubblicata da {PUBLISHER} ed è gratuita.</p>
-<p>In una versione futura potrà essere proposta un'offerta Premium a pagamento con funzioni avanzate (ad esempio promemoria personalizzati, un numero illimitato di regali e molto altro). Le funzioni di base resteranno gratuite e i dati che hai già salvato resteranno sempre accessibili, anche senza abbonamento. Il prezzo e le condizioni di questa offerta saranno indicati chiaramente prima di qualsiasi acquisto.</p>
+<p>MemoGift è un'app che ti aiuta a tenere traccia delle tue carte e dei tuoi buoni regalo, della loro data di validità, della tua lista dei desideri e delle tue idee regalo. L'app è pubblicata da {PUBLISHER}. È gratuita, con un abbonamento facoltativo: MemoGift Premium.</p>
 
-<h2>2. Il tuo account</h2>
+<h2>2. MemoGift Premium (abbonamento facoltativo)</h2>
+<p>La versione gratuita permette di salvare un numero limitato di buoni, idee, liste e persone care con date; i limiti in vigore sono indicati nell'app. MemoGift Premium elimina questi limiti e aggiunge funzioni: invitare le persone care a collegare il loro account, scegliere quando ricevere i promemoria via e-mail, vedere le tue date nel tuo calendario e tenere sotto controllo i budget per i regali.</p>
+<ul>
+  <li><strong>Durata e prezzo</strong>: l'abbonamento è mensile o annuale. Il prezzo è indicato nell'app prima di qualsiasi acquisto. Il pagamento viene addebitato da Apple o Google sul tuo account App Store o Google Play alla conferma dell'acquisto.</li>
+  <li><strong>Rinnovo</strong>: l'abbonamento si rinnova automaticamente per la stessa durata, a meno che tu non lo disdica almeno 24 ore prima della fine del periodo in corso.</li>
+  <li><strong>Disdetta</strong>: puoi disdire in qualsiasi momento nelle impostazioni degli abbonamenti di App Store o Google Play. Premium resta attivo fino alla fine del periodo già pagato. Eliminare l'app o il tuo account MemoGift non annulla l'abbonamento.</li>
+  <li><strong>Rimborsi</strong>: le richieste sono gestite da Apple o Google secondo le loro regole. I tuoi diritti di legge, compreso un eventuale diritto di recesso, restano invariati.</li>
+  <li><strong>Alla fine dell'abbonamento</strong>: tutto ciò che hai salvato resta accessibile. Le funzioni Premium si interrompono e non puoi più aggiungere nulla oltre i limiti gratuiti.</li>
+  <li><strong>Variazioni di prezzo</strong>: Apple o Google ti avvisa in anticipo e ti chiede il consenso quando la legge o le loro regole lo richiedono.</li>
+</ul>
+
+<h2>3. Il tuo account</h2>
 <ul>
   <li>Crei un account con un indirizzo e-mail valido e una password che tieni segreta.</li>
   <li>Sei responsabile di ciò che viene fatto dal tuo account.</li>
   <li>Puoi eliminare il tuo account in qualsiasi momento dall'app (Profilo → Elimina il mio account).</li>
 </ul>
 
-<h2>3. I tuoi contenuti</h2>
-<p>Le informazioni, le foto e i documenti che salvi ti appartengono. Ci autorizzi solo a conservarli e mostrarteli, per far funzionare l'app. Salva solo contenuti che hai il diritto di usare, e niente di illegale.</p>
+<h2>4. I tuoi contenuti</h2>
+<p>Le informazioni, le foto e i documenti che salvi ti appartengono. Ci autorizzi solo a conservarli e mostrarteli, per far funzionare l'app. Salva solo contenuti che hai il diritto di usare, e niente di illegale. Se condividi una lista o un buono, lo mostriamo anche alle persone che hai scelto, o a chiunque abbia il link di una lista.</p>
 
-<h2>4. I promemoria</h2>
+<h2>5. I promemoria</h2>
 <p>MemoGift ti aiuta a non dimenticare nulla, ma non può garantire che ogni promemoria arrivi (notifiche disattivate, telefono spento, impostazioni di sistema…). Controlla sempre la data di validità indicata da chi ha emesso il buono: resti responsabile di usare i tuoi regali in tempo.</p>
 
-<h2>5. Carte e buoni regalo</h2>
+<h2>6. Carte e buoni regalo</h2>
 <p>MemoGift non emette, non vende e non scambia carte regalo, e non è legata ad alcun marchio o negozio. Importi, codici e date sono quelli che inserisci tu. Per qualsiasi domanda su un buono (saldo, validità, utilizzo), rivolgiti al negozio che lo ha emesso.</p>
 
-<h2>6. Disponibilità</h2>
+<h2>7. Disponibilità</h2>
 <p>Facciamo del nostro meglio perché l'app funzioni senza interruzioni e i tuoi dati siano protetti, senza poterlo garantire al 100 %. L'app può evolvere: possono essere aggiunte nuove funzioni e modificate altre.</p>
 
-<h2>7. Responsabilità</h2>
+<h2>8. Responsabilità</h2>
 <p>Nei limiti consentiti dalla legge, l'editore non può essere ritenuto responsabile della perdita di valore di una carta regalo (ad esempio un buono scaduto), né dei danni indiretti legati all'uso dell'app. Nulla in questi termini limita i diritti che la legge ti riconosce come consumatore.</p>
 
-<h2>8. Proprietà</h2>
+<h2>9. Proprietà</h2>
 <p>Il nome MemoGift, il logo e l'app stessa appartengono all'editore. Ti chiediamo di non copiarli né riutilizzarli senza autorizzazione.</p>
 
-<h2>9. Modifiche</h2>
+<h2>10. Modifiche</h2>
 <p>Questi termini possono cambiare. La data in alto nella pagina indica l'ultimo aggiornamento; in caso di modifiche importanti, ti avviseremo nell'app.</p>
 
-<h2>10. Legge applicabile e contatti</h2>
+<h2>11. Legge applicabile e contatti</h2>
 <p>Questi termini sono regolati dalla legge francese, senza privarti della tutela che ti garantiscono le norme imperative del paese in cui risiedi. Una domanda? Scrivici: {MAIL}.</p>
 """,
             },
