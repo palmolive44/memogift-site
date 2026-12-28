@@ -9,7 +9,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
     return {
         "lang_name": "Norsk",
         "tagline": "Hver gave teller",
-        "updated": "3. desember 2026",
+        "updated": "28. desember 2026",
         "terms_updated": "1. desember 2026",
         "updated_label": "Sist oppdatert:",
         "og_locale": "nb_NO",
@@ -43,10 +43,20 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
   <li>Ønskelisten og gaveideene dine, inkludert fornavnene til personene du vil gi noe til.</li>
   <li>Bilder og PDF-er du legger ved (maks. 5 per element).</li>
 </ul>
+<p>Fra versjon 1.2 av appen:</p>
+<ul>
+  <li>Dine nærmeste: fornavn eller navn, relasjon, viktige datoer (bursdag, navnedag, bryllup …) og gavebudsjettene du noterer.</li>
+  <li>Landet og tidssonen din, for å beregne merkedager og sende påminnelser til riktig tid.</li>
+  <li>Profilbildet ditt, hvis du legger til et. Det er synlig for personene som er koblet til kontoen din.</li>
+</ul>
+<h3>Kontaktene dine (valgfritt, fra versjon 1.2)</h3>
+<p>Hvis du velger å importere datoer, leser MemoGift navnene og datoene til kontaktene på telefonen din. Bare navnene og datoene du krysser av for, lagres i kontoen din. Telefonnumre, adresser og e-postadresser leses ikke. Du kan når som helst trekke tilbake tillatelsen i innstillingene på telefonen.</p>
+<h3>Det du deler</h3>
+<p>Ingenting deles uten at du selv gjør det. Et gavekort eller en liste du deler, er synlig for personene du velger, med bilder og PDF-er. En liste som deles med lenke, er synlig for alle som har lenken; du kan slå den av. Hvis noen reserverer en gave uten konto, lagrer vi fornavnet som oppgis, og en nøkkel blir liggende i nettleseren til personen slik at reservasjonen kan avbestilles. Hvis du legger MemoGift til i kalenderen din, leser kalendertjenesten datoene du har valgt.</p>
 <h3>Det vi ikke bruker</h3>
 <ul>
   <li>Ingen reklame, ingen annonsesporing, ingen salg av opplysninger.</li>
-  <li>Ingen posisjon, ingen tilgang til kontaktene dine.</li>
+  <li>Ingen posisjon. Kontaktene dine leses bare hvis du ber om import.</li>
   <li>Kameraet brukes bare til å ta bilde av et gavekort eller skanne koden på det, når du selv velger det. Skanningen skjer på telefonen din.</li>
 </ul>
 
@@ -59,9 +69,9 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
 <p>Behandlingen er nødvendig for å levere tjenesten du ba om da du opprettet kontoen (oppfyllelse av en avtale, personvernforordningen artikkel 6 nr. 1 bokstav b).</p>
 
 <h2>Hvor lagres opplysningene dine?</h2>
-<p>Opplysningene og filene dine lagres hos <strong>Supabase</strong>, vår leverandør av database og hosting, i et datasenter i <strong>Den europeiske union (Irland)</strong>. Supabase er bundet av en databehandleravtale i samsvar med personvernforordningen. Hver bruker har bare tilgang til sine egne opplysninger: det sikrer databasen selv. Bilder og PDF-er ligger i et privat lagringsområde som bare kan nås via midlertidige lenker. Trafikken mellom appen og serverne er kryptert (HTTPS).</p>
+<p>Opplysningene og filene dine lagres hos <strong>Supabase</strong>, vår leverandør av database og hosting, i et datasenter i <strong>Den europeiske union (Irland)</strong>. Supabase er bundet av en databehandleravtale i samsvar med personvernforordningen. Hver bruker har bare tilgang til sine egne opplysninger og det som de nærmeste deler: det sikrer databasen selv. Bilder og PDF-er ligger i et privat lagringsområde som bare kan nås via midlertidige lenker. Trafikken mellom appen og serverne er kryptert (HTTPS).</p>
 <p>Skulle opplysninger behandles utenfor EU/EØS, skjer det bare med de garantiene personvernforordningen krever (for eksempel EU-kommisjonens standard personvernbestemmelser).</p>
-<p>Påminnelsene planlegges på telefonen din: ingen reklame- eller sporingsserver brukes.</p>
+<p>Påminnelsene planlegges på telefonen din eller sendes fra serveren vår, som varsel eller på e-post (gaver og viktige datoer). Varsler fra serveren vår går via Expo og deretter via Apple eller Google, som mottar en teknisk identifikator for telefonen og teksten i meldingen. Ingen reklame- eller sporingsserver brukes.</p>
 <h3>Våre andre leverandører</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, Frankrike) sender e-post knyttet til kontoen din (bekreftelse av registrering, glemt passord, endret passord) og, hvis du har slått dem på, påminnelser på e-post før utløp. Brevo mottar bare e-postadressen din, fornavnet ditt og innholdet i disse meldingene (for en påminnelse: navn, saldo og utløpsdato for de aktuelle gavene).</li>

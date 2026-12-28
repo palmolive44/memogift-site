@@ -10,7 +10,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "de": {
             "lang_name": "Deutsch",
             "tagline": "Jedes Geschenk zählt",
-            "updated": "3. Dezember 2026",
+            "updated": "28. Dezember 2026",
             "updated_label": "Zuletzt aktualisiert:",
             "nav": {"privacy": "Datenschutz", "terms": "Nutzungsbedingungen", "support": "Support"},
             "home": {
@@ -41,10 +41,20 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
   <li>Deine Wunschliste und Geschenkideen, einschließlich der Vornamen der Personen, die du beschenken möchtest.</li>
   <li>Die Fotos und PDFs, die du anhängst (höchstens 5 pro Eintrag).</li>
 </ul>
+<p>Ab Version 1.2 der App:</p>
+<ul>
+  <li>Deine Liebsten: Vorname oder Name, Beziehung, wichtige Termine (Geburtstag, Namenstag, Hochzeit …) und die Geschenkbudgets, die du notierst.</li>
+  <li>Dein Land und deine Zeitzone, um Feiertage zu berechnen und Erinnerungen zur richtigen Zeit zu senden.</li>
+  <li>Dein Profilfoto, falls du eines hinzufügst. Es ist für die Personen sichtbar, die mit deinem Konto verbunden sind.</li>
+</ul>
+<h3>Deine Kontakte (freiwillig, ab Version 1.2)</h3>
+<p>Wenn du Termine importieren möchtest, liest MemoGift auf deinem Handy die Namen und Daten deiner Kontakte. Nur die Namen und Daten, die du auswählst, werden in deinem Konto gespeichert. Telefonnummern, Adressen und E-Mail-Adressen werden nicht gelesen. Du kannst diese Berechtigung jederzeit in den Einstellungen deines Handys widerrufen.</p>
+<h3>Was du teilst</h3>
+<p>Ohne dein Zutun wird nichts geteilt. Ein Gutschein oder eine Liste, die du teilst, ist für die ausgewählten Personen sichtbar, samt Fotos und PDFs. Eine per Link geteilte Liste ist für alle sichtbar, die den Link haben; du kannst ihn deaktivieren. Wenn jemand ohne Konto ein Geschenk reserviert, speichern wir den angegebenen Vornamen, und im Browser dieser Person wird ein Schlüssel abgelegt, damit sie die Reservierung stornieren kann. Wenn du MemoGift zu deinem Kalender hinzufügst, liest dein Kalenderdienst die ausgewählten Termine.</p>
 <h3>Was wir nicht nutzen</h3>
 <ul>
   <li>Keine Werbung, kein Werbe-Tracking, kein Verkauf von Daten.</li>
-  <li>Kein Standort, kein Zugriff auf deine Kontakte.</li>
+  <li>Kein Standort. Deine Kontakte werden nur gelesen, wenn du den Import startest.</li>
   <li>Die Kamera wird nur genutzt, um einen Gutschein zu fotografieren oder seinen Code zu scannen, wenn du das möchtest. Das Scannen erfolgt auf deinem Handy.</li>
 </ul>
 
@@ -57,9 +67,9 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Diese Verarbeitung ist erforderlich, um den Dienst zu erbringen, den du mit der Erstellung deines Kontos angefordert hast (Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO).</p>
 
 <h2>Wo werden deine Daten gespeichert?</h2>
-<p>Deine Daten und Dateien werden bei <strong>Supabase</strong> gehostet, unserem Anbieter für Datenbank und Hosting, in einem Rechenzentrum in der <strong>Europäischen Union (Irland)</strong>. Supabase ist an einen DSGVO-konformen Auftragsverarbeitungsvertrag gebunden. Jede Person kann nur auf ihre eigenen Daten zugreifen: Das stellt die Datenbank selbst sicher. Fotos und PDFs liegen in einem privaten Speicher, der nur über zeitlich begrenzte Links erreichbar ist. Die Verbindung zwischen App und Servern ist verschlüsselt (HTTPS).</p>
+<p>Deine Daten und Dateien werden bei <strong>Supabase</strong> gehostet, unserem Anbieter für Datenbank und Hosting, in einem Rechenzentrum in der <strong>Europäischen Union (Irland)</strong>. Supabase ist an einen DSGVO-konformen Auftragsverarbeitungsvertrag gebunden. Jede Person kann nur auf ihre eigenen Daten zugreifen und auf das, was andere mit ihr teilen: Das stellt die Datenbank selbst sicher. Fotos und PDFs liegen in einem privaten Speicher, der nur über zeitlich begrenzte Links erreichbar ist. Die Verbindung zwischen App und Servern ist verschlüsselt (HTTPS).</p>
 <p>Sollten Daten außerhalb der Europäischen Union verarbeitet werden, geschieht dies nur mit den von der DSGVO vorgesehenen Garantien (zum Beispiel den Standardvertragsklauseln der Europäischen Kommission).</p>
-<p>Erinnerungen werden auf deinem Handy geplant: Es wird kein Werbe- oder Tracking-Server genutzt.</p>
+<p>Erinnerungen werden auf deinem Handy geplant oder von unserem Server gesendet, als Mitteilung oder per E-Mail (Geschenke und wichtige Termine). Mitteilungen von unserem Server laufen über Expo und dann über Apple oder Google; diese erhalten eine technische Kennung des Handys und den Text der Nachricht. Es wird kein Werbe- oder Tracking-Server genutzt.</p>
 <h3>Unsere weiteren Dienstleister</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, Frankreich) versendet die E-Mails zu deinem Konto (Bestätigung der Registrierung, Passwort vergessen, Passwort geändert) und, wenn du sie eingeschaltet hast, die Ablauf-Erinnerungen per E-Mail. Brevo erhält nur deine E-Mail-Adresse, deinen Vornamen und den Inhalt dieser Nachrichten (bei einer Erinnerung: Name, Guthaben und Ablaufdatum der betroffenen Geschenke).</li>
@@ -150,7 +160,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "es": {
             "lang_name": "Español",
             "tagline": "Cada regalo cuenta",
-            "updated": "3 de diciembre de 2026",
+            "updated": "28 de diciembre de 2026",
             "updated_label": "Última actualización:",
             "nav": {"privacy": "Privacidad", "terms": "Términos de uso", "support": "Soporte"},
             "home": {
@@ -181,10 +191,20 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
   <li>Tu lista de deseos y tus ideas de regalo, incluidos los nombres de las personas a las que quieres regalar algo.</li>
   <li>Las fotos y los PDF que adjuntas (5 como máximo por elemento).</li>
 </ul>
+<p>A partir de la versión 1.2 de la app:</p>
+<ul>
+  <li>Tus seres queridos: nombre, relación, fechas importantes (cumpleaños, santo, boda…) y los presupuestos de regalo que anotes.</li>
+  <li>Tu país y tu zona horaria, para calcular las fiestas y enviar los recordatorios a la hora adecuada.</li>
+  <li>Tu foto de perfil, si añades una. Es visible para las personas vinculadas a tu cuenta.</li>
+</ul>
+<h3>Tus contactos (opcional, a partir de la versión 1.2)</h3>
+<p>Si decides importar fechas, MemoGift lee en tu teléfono los nombres y las fechas de tus contactos. Solo se guardan en tu cuenta los nombres y las fechas que marques. No se leen los números de teléfono, las direcciones ni los correos. Puedes retirar este permiso en cualquier momento en los ajustes del teléfono.</p>
+<h3>Lo que compartes</h3>
+<p>Nada se comparte sin que tú lo decidas. Un vale o una lista que compartas es visible para las personas elegidas, con sus fotos y PDF. Una lista compartida por enlace es visible para cualquiera que tenga el enlace; puedes desactivarlo. Si alguien reserva un regalo sin cuenta, guardamos el nombre que indica, y se conserva una clave en su navegador para que pueda anular la reserva. Si añades MemoGift a tu calendario, tu servicio de calendario lee las fechas elegidas.</p>
 <h3>Lo que no utilizamos</h3>
 <ul>
   <li>Sin publicidad, sin rastreo publicitario, sin venta de datos.</li>
-  <li>Sin ubicación, sin acceso a tus contactos.</li>
+  <li>Sin ubicación. Tus contactos solo se leen si pides la importación.</li>
   <li>La cámara solo se usa para fotografiar un vale o escanear su código, cuando tú lo decides. El escaneo se hace en tu teléfono.</li>
 </ul>
 
@@ -197,9 +217,9 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Este tratamiento es necesario para prestarte el servicio que solicitaste al crear tu cuenta (ejecución de un contrato, artículo 6.1.b del RGPD).</p>
 
 <h2>¿Dónde se guardan tus datos?</h2>
-<p>Tus datos y archivos están alojados en <strong>Supabase</strong>, nuestro proveedor de base de datos y alojamiento, en un centro de datos situado en la <strong>Unión Europea (Irlanda)</strong>. Supabase está sujeto a un acuerdo de tratamiento de datos conforme al RGPD. Cada usuario solo puede acceder a sus propios datos: lo garantiza la propia base de datos. Las fotos y los PDF se guardan en un espacio privado, accesible solo mediante enlaces temporales. La comunicación entre la app y los servidores está cifrada (HTTPS).</p>
+<p>Tus datos y archivos están alojados en <strong>Supabase</strong>, nuestro proveedor de base de datos y alojamiento, en un centro de datos situado en la <strong>Unión Europea (Irlanda)</strong>. Supabase está sujeto a un acuerdo de tratamiento de datos conforme al RGPD. Cada usuario solo puede acceder a sus propios datos y a lo que sus seres queridos comparten con él: lo garantiza la propia base de datos. Las fotos y los PDF se guardan en un espacio privado, accesible solo mediante enlaces temporales. La comunicación entre la app y los servidores está cifrada (HTTPS).</p>
 <p>Si algún dato se tratara fuera de la Unión Europea, solo sería con las garantías previstas por el RGPD (por ejemplo, las cláusulas contractuales tipo de la Comisión Europea).</p>
-<p>Los recordatorios se programan en tu teléfono: no se utiliza ningún servidor de publicidad ni de seguimiento.</p>
+<p>Los recordatorios se programan en tu teléfono o los envía nuestro servidor, por notificación o por correo (regalos y fechas importantes). Las notificaciones enviadas por nuestro servidor pasan por Expo y después por Apple o Google, que reciben un identificador técnico del teléfono y el texto del mensaje. No se utiliza ningún servidor de publicidad ni de seguimiento.</p>
 <h3>Nuestros otros proveedores</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, Francia) envía los correos relacionados con tu cuenta (confirmación del registro, contraseña olvidada, contraseña cambiada) y, si los has activado, los recordatorios de caducidad por correo. Brevo solo recibe tu dirección de correo, tu nombre y el contenido de esos mensajes (en un recordatorio: nombre, saldo y fecha de caducidad de los regalos afectados).</li>
@@ -290,7 +310,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
         "it": {
             "lang_name": "Italiano",
             "tagline": "Ogni regalo conta",
-            "updated": "3 dicembre 2026",
+            "updated": "28 dicembre 2026",
             "updated_label": "Ultimo aggiornamento:",
             "nav": {"privacy": "Privacy", "terms": "Termini di utilizzo", "support": "Supporto"},
             "home": {
@@ -321,10 +341,20 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
   <li>La tua lista dei desideri e le tue idee regalo, compresi i nomi delle persone a cui vuoi fare un regalo.</li>
   <li>Le foto e i PDF che alleghi (massimo 5 per elemento).</li>
 </ul>
+<p>Dalla versione 1.2 dell'app:</p>
+<ul>
+  <li>Le persone a te care: nome, relazione, date importanti (compleanno, onomastico, matrimonio…) e i budget regalo che annoti.</li>
+  <li>Il tuo paese e il tuo fuso orario, per calcolare le feste e inviare i promemoria all'ora giusta.</li>
+  <li>La tua foto del profilo, se ne aggiungi una. È visibile alle persone collegate al tuo account.</li>
+</ul>
+<h3>I tuoi contatti (facoltativo, dalla versione 1.2)</h3>
+<p>Se scegli di importare delle date, MemoGift legge sul tuo telefono i nomi e le date dei tuoi contatti. Solo i nomi e le date che selezioni vengono salvati nel tuo account. Numeri di telefono, indirizzi ed e-mail non vengono letti. Puoi revocare questa autorizzazione in qualsiasi momento nelle impostazioni del telefono.</p>
+<h3>Quello che condividi</h3>
+<p>Nulla viene condiviso senza una tua azione. Un buono o una lista che condividi è visibile alle persone scelte, con foto e PDF. Una lista condivisa tramite link è visibile a chiunque abbia il link; puoi disattivarlo. Se qualcuno prenota un regalo senza account, salviamo il nome indicato e una chiave resta nel suo browser per permettere di annullare. Se aggiungi MemoGift al tuo calendario, il tuo servizio di calendario legge le date scelte.</p>
 <h3>Quello che non usiamo</h3>
 <ul>
   <li>Nessuna pubblicità, nessun tracciamento pubblicitario, nessuna vendita di dati.</li>
-  <li>Nessuna geolocalizzazione, nessun accesso ai tuoi contatti.</li>
+  <li>Nessuna geolocalizzazione. I tuoi contatti vengono letti solo se chiedi l'importazione.</li>
   <li>La fotocamera serve solo a fotografare un buono o a scansionarne il codice, quando lo decidi tu. La scansione avviene sul tuo telefono.</li>
 </ul>
 
@@ -337,9 +367,9 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str) -> dict:
 <p>Questo trattamento è necessario per fornirti il servizio che hai richiesto creando il tuo account (esecuzione di un contratto, art. 6, par. 1, lett. b del GDPR).</p>
 
 <h2>Dove sono conservati i tuoi dati?</h2>
-<p>I tuoi dati e i tuoi file sono ospitati da <strong>Supabase</strong>, il nostro fornitore di database e hosting, in un data center situato nell'<strong>Unione europea (Irlanda)</strong>. Supabase è vincolata da un accordo sul trattamento dei dati conforme al GDPR. Ogni utente può accedere solo ai propri dati: lo garantisce il database stesso. Foto e PDF sono conservati in uno spazio privato, raggiungibile solo tramite link temporanei. Le comunicazioni tra l'app e i server sono cifrate (HTTPS).</p>
+<p>I tuoi dati e i tuoi file sono ospitati da <strong>Supabase</strong>, il nostro fornitore di database e hosting, in un data center situato nell'<strong>Unione europea (Irlanda)</strong>. Supabase è vincolata da un accordo sul trattamento dei dati conforme al GDPR. Ogni utente può accedere solo ai propri dati e a ciò che le persone care condividono con lui: lo garantisce il database stesso. Foto e PDF sono conservati in uno spazio privato, raggiungibile solo tramite link temporanei. Le comunicazioni tra l'app e i server sono cifrate (HTTPS).</p>
 <p>Se alcuni dati dovessero essere trattati al di fuori dell'Unione europea, ciò avverrebbe solo con le garanzie previste dal GDPR (ad esempio le clausole contrattuali tipo della Commissione europea).</p>
-<p>I promemoria sono programmati sul tuo telefono: non viene usato alcun server pubblicitario o di tracciamento.</p>
+<p>I promemoria sono programmati sul tuo telefono o inviati dal nostro server, tramite notifica o e-mail (regali e date importanti). Le notifiche inviate dal nostro server passano da Expo e poi da Apple o Google, che ricevono un identificativo tecnico del telefono e il testo del messaggio. Non viene usato alcun server pubblicitario o di tracciamento.</p>
 <h3>Gli altri nostri fornitori</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, Francia) invia le e-mail relative al tuo account (conferma della registrazione, password dimenticata, password modificata) e, se li hai attivati, i promemoria di scadenza via e-mail. Brevo riceve solo il tuo indirizzo e-mail, il tuo nome e il contenuto di questi messaggi (per un promemoria: nome, saldo e data di scadenza dei regali interessati).</li>
