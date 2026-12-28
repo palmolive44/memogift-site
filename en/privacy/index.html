@@ -31,7 +31,7 @@
   <nav class="langs" aria-label="Language"><details class="langmenu"><summary aria-label="Language : English"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg><span>English</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="langlist"><a href="../../en/privacy/" hreflang="en" lang="en" aria-current="true">English<small>EN</small></a><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français<small>FR</small></a><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch<small>DE</small></a><a href="../../es/privacy/" hreflang="es" lang="es">Español<small>ES</small></a><a href="../../it/privacy/" hreflang="it" lang="it">Italiano<small>IT</small></a><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português<small>PT</small></a><a href="../../nl/privacy/" hreflang="nl" lang="nl">Nederlands<small>NL</small></a><a href="../../sv/privacy/" hreflang="sv" lang="sv">Svenska<small>SV</small></a><a href="../../fi/privacy/" hreflang="fi" lang="fi">Suomi<small>FI</small></a><a href="../../no/privacy/" hreflang="no" lang="no">Norsk<small>NO</small></a></div></details><script>document.addEventListener('click',function(e){var d=document.querySelector('.langmenu');if(d&&d.open&&!d.contains(e.target))d.open=false;});</script></nav>
 </header>
 <main>
-<article class="page"><h1>Privacy policy</h1><p class="updated">Last updated: 3 December 2026</p>
+<article class="page"><h1>Privacy policy</h1><p class="updated">Last updated: 28 December 2026</p>
 <p class="lead">MemoGift was built to keep your gifts — and your data — safe. This page explains, in plain words, what data the app uses, why, and what your rights are.</p>
 
 <h2>Who is responsible for your data?</h2>
@@ -51,10 +51,20 @@
   <li>Your wishlist and gift ideas, including the first names of the people you want to give something to.</li>
   <li>The photos and PDFs you attach (up to 5 per item).</li>
 </ul>
+<p>From version 1.2 of the app:</p>
+<ul>
+  <li>Your loved ones: first name or name, relationship, important dates (birthday, name day, wedding…) and the gift budgets you note.</li>
+  <li>Your country and time zone, to work out holidays and send reminders at the right time.</li>
+  <li>Your profile photo, if you add one. It is visible to the loved ones linked to your account.</li>
+</ul>
+<h3>Your contacts (optional, from version 1.2)</h3>
+<p>If you choose to import dates, MemoGift reads the names and dates of your contacts on your phone. Only the names and dates you tick are saved in your account. Phone numbers, addresses and emails are not read. You can withdraw this permission at any time in your phone's settings.</p>
+<h3>What you share</h3>
+<p>Nothing is shared unless you choose to. A gift or list you share is visible to the loved ones you pick, with its photos and PDFs. A list shared by link is visible to anyone who has the link; you can turn the link off. If someone reserves a gift without an account, we save the first name they enter, and a key is kept in their browser so that they can cancel. If you add MemoGift to your calendar, your calendar service reads the dates you selected.</p>
 <h3>What we don't use</h3>
 <ul>
   <li>No advertising, no ad tracking, no selling of data.</li>
-  <li>No location, no access to your contacts.</li>
+  <li>No location. Your contacts are only read if you ask for the import.</li>
   <li>The camera is only used to photograph a voucher or scan its code, when you choose to. Scanning happens on your phone.</li>
 </ul>
 
@@ -67,9 +77,9 @@
 <p>This processing is necessary to provide the service you asked for by creating your account (performance of a contract, Article 6(1)(b) GDPR).</p>
 
 <h2>Where is your data stored?</h2>
-<p>Your data and files are hosted by <strong>Supabase</strong>, our database and hosting provider, in a data centre located in the <strong>European Union (Ireland)</strong>. Supabase is bound by a GDPR-compliant data processing agreement. Each user can only access their own data: this is enforced by the database itself. Photos and PDFs are kept in private storage, reachable only through temporary links. Traffic between the app and the servers is encrypted (HTTPS).</p>
+<p>Your data and files are hosted by <strong>Supabase</strong>, our database and hosting provider, in a data centre located in the <strong>European Union (Ireland)</strong>. Supabase is bound by a GDPR-compliant data processing agreement. Each user can only access their own data and what their loved ones share with them: this is enforced by the database itself. Photos and PDFs are kept in private storage, reachable only through temporary links. Traffic between the app and the servers is encrypted (HTTPS).</p>
 <p>Should any data be processed outside the European Union, this would only happen with the safeguards required by the GDPR (for example the European Commission's standard contractual clauses).</p>
-<p>Reminders are scheduled on your phone: no advertising or tracking server is involved.</p>
+<p>Reminders are scheduled on your phone or sent by our server, as a notification or by email (gifts and important dates). Notifications sent by our server go through Expo, then Apple or Google, which receive a technical identifier for the phone and the text of the message. No advertising or tracking server is involved.</p>
 <h3>Our other service providers</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, France) sends the emails related to your account (sign-up confirmation, forgotten password, password changed) and, if you have switched them on, expiry reminders by email. Brevo only receives your email address, your first name and the content of these messages (for a reminder: name, balance and expiry date of the gifts concerned).</li>

@@ -9,7 +9,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
     return {
         "lang_name": "Português",
         "tagline": "Cada presente conta",
-        "updated": "3 de dezembro de 2026",
+        "updated": "28 de dezembro de 2026",
         "terms_updated": "1 de dezembro de 2026",
         "updated_label": "Última atualização:",
         "og_locale": "pt_PT",
@@ -43,10 +43,20 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
   <li>A tua lista de desejos e as tuas ideias de presentes, incluindo o nome próprio das pessoas a quem queres oferecer algo.</li>
   <li>As fotos e os PDF que anexas (no máximo 5 por elemento).</li>
 </ul>
+<p>A partir da versão 1.2 da app:</p>
+<ul>
+  <li>As pessoas que te são próximas: nome, relação, datas importantes (aniversário, dia do nome, casamento…) e os orçamentos de presentes que anotas.</li>
+  <li>O teu país e o teu fuso horário, para calcular as festas e enviar os lembretes à hora certa.</li>
+  <li>A tua foto de perfil, se adicionares uma. É visível para as pessoas ligadas à tua conta.</li>
+</ul>
+<h3>Os teus contactos (opcional, a partir da versão 1.2)</h3>
+<p>Se escolheres importar datas, o MemoGift lê no teu telemóvel os nomes e as datas dos teus contactos. Só os nomes e as datas que selecionas são guardados na tua conta. Os números, moradas e e-mails não são lidos. Podes retirar esta autorização a qualquer momento nas definições do telemóvel.</p>
+<h3>O que partilhas</h3>
+<p>Nada é partilhado sem uma ação tua. Um vale ou uma lista que partilhas é visível para as pessoas escolhidas, com as suas fotos e PDF. Uma lista partilhada por ligação é visível para qualquer pessoa que tenha essa ligação; podes desativá-la. Se alguém reservar um presente sem conta, guardamos o nome indicado, e uma chave fica no navegador dessa pessoa para lhe permitir anular. Se adicionares o MemoGift ao teu calendário, o teu serviço de calendário lê as datas escolhidas.</p>
 <h3>O que não utilizamos</h3>
 <ul>
   <li>Nenhuma publicidade, nenhum rastreio publicitário, nenhuma venda de dados.</li>
-  <li>Sem localização, sem acesso aos teus contactos.</li>
+  <li>Sem localização. Os teus contactos só são lidos se pedires a importação.</li>
   <li>A câmara só é usada para fotografar um vale ou ler o seu código, quando o decides. A leitura é feita no teu telemóvel.</li>
 </ul>
 
@@ -59,9 +69,9 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
 <p>Este tratamento é necessário para te prestar o serviço que pediste ao criar a tua conta (execução de um contrato, artigo 6.º, n.º 1, alínea b), do RGPD).</p>
 
 <h2>Onde são guardados os teus dados?</h2>
-<p>Os teus dados e ficheiros estão alojados na <strong>Supabase</strong>, o nosso fornecedor de base de dados e alojamento, num centro de dados situado na <strong>União Europeia (Irlanda)</strong>. A Supabase está vinculada a um acordo de tratamento de dados conforme ao RGPD. Cada utilizador só pode aceder aos seus próprios dados: é a própria base de dados que o garante. As fotos e os PDF ficam num espaço privado, acessível apenas através de ligações temporárias. As trocas entre a app e os servidores são cifradas (HTTPS).</p>
+<p>Os teus dados e ficheiros estão alojados na <strong>Supabase</strong>, o nosso fornecedor de base de dados e alojamento, num centro de dados situado na <strong>União Europeia (Irlanda)</strong>. A Supabase está vinculada a um acordo de tratamento de dados conforme ao RGPD. Cada utilizador só pode aceder aos seus próprios dados e ao que as pessoas próximas partilham consigo: é a própria base de dados que o garante. As fotos e os PDF ficam num espaço privado, acessível apenas através de ligações temporárias. As trocas entre a app e os servidores são cifradas (HTTPS).</p>
 <p>Se alguns dados tiverem de ser tratados fora da União Europeia, isso só acontecerá com as garantias previstas pelo RGPD (por exemplo, as cláusulas contratuais-tipo da Comissão Europeia).</p>
-<p>Os lembretes são programados no teu telemóvel: não é usado nenhum servidor de publicidade ou de rastreio.</p>
+<p>Os lembretes são programados no teu telemóvel ou enviados pelo nosso servidor, por notificação ou por e-mail (presentes e datas importantes). As notificações enviadas pelo nosso servidor passam pela Expo e depois pela Apple ou pela Google, que recebem um identificador técnico do telemóvel e o texto da mensagem. Não é usado nenhum servidor de publicidade ou de rastreio.</p>
 <h3>Os nossos outros prestadores</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, França) envia os e-mails relacionados com a tua conta (confirmação do registo, palavra-passe esquecida, palavra-passe alterada) e, se os tiveres ativado, os lembretes de expiração por e-mail. A Brevo recebe apenas o teu endereço de e-mail, o teu nome próprio e o conteúdo dessas mensagens (num lembrete: nome, saldo e data de validade dos presentes em causa).</li>
