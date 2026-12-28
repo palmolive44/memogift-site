@@ -10,7 +10,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
         "lang_name": "Norsk",
         "tagline": "Hver gave teller",
         "updated": "28. desember 2026",
-        "terms_updated": "1. desember 2026",
+        "terms_updated": "28. desember 2026",
         "updated_label": "Sist oppdatert:",
         "og_locale": "nb_NO",
         "nav": {"privacy": "Personvern", "terms": "Vilkår for bruk", "support": "Support",
@@ -96,38 +96,48 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
 <p class="lead">Ved å bruke MemoGift godtar du disse vilkårene. Vi har gjort dem korte og tydelige.</p>
 
 <h2>1. Tjenesten</h2>
-<p>MemoGift er en app som hjelper deg å holde oversikt over gavekortene dine, utløpsdatoene deres, ønskelisten din og gaveideene dine. Appen utgis av {PUBLISHER} og tilbys gratis.</p>
-<p>Et betalt Premium-abonnement med avanserte funksjoner (for eksempel egne påminnelser, et ubegrenset antall gaver og mye mer) kan bli tilbudt i en fremtidig versjon. Grunnfunksjonene forblir gratis, og opplysningene du allerede har lagret, vil alltid være tilgjengelige, også uten abonnement. Pris og vilkår for abonnementet vises tydelig før hvert kjøp.</p>
+<p>MemoGift er en app som hjelper deg å holde oversikt over gavekortene dine, utløpsdatoene deres, ønskelisten din og gaveideene dine. Appen utgis av {PUBLISHER}. Den er gratis, med et valgfritt abonnement: MemoGift Premium.</p>
 
-<h2>2. Kontoen din</h2>
+<h2>2. MemoGift Premium (valgfritt abonnement)</h2>
+<p>I gratisversjonen kan du lagre et begrenset antall gavekort, ideer, lister og dine nærmeste med datoer; gjeldende grenser vises i appen. MemoGift Premium fjerner disse grensene og legger til funksjoner: invitere dine nærmeste til å koble til kontoen sin, velge når du får påminnelser på e-post, se datoene dine i kalenderen din og holde oversikt over gavebudsjettene dine.</p>
+<ul>
+  <li><strong>Varighet og pris</strong>: abonnementet er månedlig eller årlig. Prisen vises i appen før hvert kjøp. Betalingen trekkes av Apple eller Google via App Store- eller Google Play-kontoen din når du bekrefter kjøpet.</li>
+  <li><strong>Fornyelse</strong>: abonnementet fornyes automatisk med samme varighet, med mindre du sier det opp minst 24 timer før inneværende periode er slutt.</li>
+  <li><strong>Oppsigelse</strong>: du kan når som helst si opp i abonnementsinnstillingene i App Store eller Google Play. Premium er aktivt ut perioden du allerede har betalt for. Å slette appen eller MemoGift-kontoen din sier ikke opp abonnementet.</li>
+  <li><strong>Refusjon</strong>: forespørsler behandles av Apple eller Google etter deres regler. Dine lovfestede rettigheter, inkludert en eventuell angrerett, påvirkes ikke.</li>
+  <li><strong>Når abonnementet avsluttes</strong>: alt du har lagret, er fortsatt tilgjengelig. Premium-funksjonene stopper, og du kan ikke lenger legge til noe utover gratisgrensene.</li>
+  <li><strong>Prisendringer</strong>: Apple eller Google varsler deg på forhånd og ber om samtykke når loven eller reglene deres krever det.</li>
+</ul>
+
+<h2>3. Kontoen din</h2>
 <ul>
   <li>Du oppretter en konto med en gyldig e-postadresse og et passord du holder hemmelig.</li>
   <li>Du er ansvarlig for det som gjøres fra kontoen din.</li>
   <li>Du kan når som helst slette kontoen din i appen (Profile → Delete my account).</li>
 </ul>
 
-<h2>3. Innholdet ditt</h2>
-<p>Informasjonen, bildene og dokumentene du lagrer, tilhører deg. Du gir oss bare lov til å lagre og vise dem for deg, slik at appen fungerer. Lagre bare innhold du har rett til å bruke, og ingenting ulovlig.</p>
+<h2>4. Innholdet ditt</h2>
+<p>Informasjonen, bildene og dokumentene du lagrer, tilhører deg. Du gir oss bare lov til å lagre og vise dem for deg, slik at appen fungerer. Lagre bare innhold du har rett til å bruke, og ingenting ulovlig. Hvis du deler en liste eller et gavekort, viser vi det også til personene du har valgt, eller til alle som har lenken til en liste.</p>
 
-<h2>4. Påminnelser</h2>
+<h2>5. Påminnelser</h2>
 <p>MemoGift hjelper deg å huske, men kan ikke garantere at hver påminnelse kommer frem (varsler slått av, telefonen avslått, systeminnstillinger …). Sjekk alltid utløpsdatoen som utstederen av gavekortet oppgir: du er selv ansvarlig for å bruke gavene dine i tide.</p>
 
-<h2>5. Gavekort</h2>
+<h2>6. Gavekort</h2>
 <p>MemoGift utsteder, selger eller bytter ikke gavekort og er ikke tilknyttet noen butikk eller kjede. Beløp, koder og datoer er de du selv legger inn. Har du spørsmål om et gavekort (saldo, gyldighet, bruk), må du kontakte butikken som utstedte det.</p>
 
-<h2>6. Tilgjengelighet</h2>
+<h2>7. Tilgjengelighet</h2>
 <p>Vi gjør vårt beste for at appen skal fungere uten avbrudd og at opplysningene dine skal være beskyttet, men kan ikke garantere det 100 %. Appen kan utvikle seg: nye funksjoner kan legges til og andre endres.</p>
 
-<h2>7. Ansvar</h2>
+<h2>8. Ansvar</h2>
 <p>Så langt loven tillater, kan utgiveren ikke holdes ansvarlig for at et gavekort mister verdien (for eksempel et utløpt gavekort), eller for indirekte skader knyttet til bruken av appen. Ingenting i disse vilkårene begrenser rettighetene du har etter loven som forbruker.</p>
 
-<h2>8. Eiendomsrett</h2>
+<h2>9. Eiendomsrett</h2>
 <p>Navnet MemoGift, logoen og selve appen tilhører utgiveren. Ikke kopier eller gjenbruk dem uten tillatelse.</p>
 
-<h2>9. Endringer</h2>
+<h2>10. Endringer</h2>
 <p>Disse vilkårene kan endres. Datoen øverst på siden viser siste oppdatering; ved viktige endringer gir vi deg beskjed i appen.</p>
 
-<h2>10. Lovvalg og kontakt</h2>
+<h2>11. Lovvalg og kontakt</h2>
 <p>Vilkårene reguleres av fransk lov, uten at du mister vernet som ufravikelige regler i landet der du bor, gir deg. Har du et spørsmål? Skriv til oss: {MAIL}.</p>
 """,
         },
