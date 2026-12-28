@@ -9,7 +9,7 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
     return {
         "lang_name": "Nederlands",
         "tagline": "Elk cadeau telt",
-        "updated": "3 december 2026",
+        "updated": "28 december 2026",
         "terms_updated": "1 december 2026",
         "updated_label": "Laatst bijgewerkt:",
         "og_locale": "nl_NL",
@@ -43,10 +43,20 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
   <li>Je verlanglijst en cadeau-ideeën, inclusief de voornamen van de mensen aan wie je iets wilt geven.</li>
   <li>De foto's en pdf's die je toevoegt (maximaal 5 per item).</li>
 </ul>
+<p>Vanaf versie 1.2 van de app:</p>
+<ul>
+  <li>Je dierbaren: voornaam of naam, relatie, belangrijke data (verjaardag, naamdag, huwelijk…) en de cadeaubudgetten die je noteert.</li>
+  <li>Je land en je tijdzone, om feestdagen te berekenen en herinneringen op het juiste moment te sturen.</li>
+  <li>Je profielfoto, als je er een toevoegt. Die is zichtbaar voor de mensen die aan je account gekoppeld zijn.</li>
+</ul>
+<h3>Je contacten (optioneel, vanaf versie 1.2)</h3>
+<p>Als je ervoor kiest data te importeren, leest MemoGift op je telefoon de namen en data van je contacten. Alleen de namen en data die je aanvinkt, worden in je account opgeslagen. Telefoonnummers, adressen en e-mailadressen worden niet gelezen. Je kunt deze toestemming op elk moment intrekken in de instellingen van je telefoon.</p>
+<h3>Wat je deelt</h3>
+<p>Er wordt niets gedeeld zonder dat jij dat doet. Een bon of lijst die je deelt, is zichtbaar voor de gekozen mensen, met de foto's en pdf's. Een lijst die je via een link deelt, is zichtbaar voor iedereen die de link heeft; je kunt de link uitschakelen. Als iemand zonder account een cadeau reserveert, slaan we de opgegeven voornaam op en blijft er een sleutel in de browser van die persoon staan om te kunnen annuleren. Als je MemoGift aan je agenda toevoegt, leest je agendadienst de gekozen data.</p>
 <h3>Wat we niet gebruiken</h3>
 <ul>
   <li>Geen advertenties, geen advertentietracking, geen verkoop van gegevens.</li>
-  <li>Geen locatie, geen toegang tot je contacten.</li>
+  <li>Geen locatie. Je contacten worden alleen gelezen als je om de import vraagt.</li>
   <li>De camera wordt alleen gebruikt om een bon te fotograferen of de code ervan te scannen, wanneer jij dat wilt. Het scannen gebeurt op je telefoon.</li>
 </ul>
 
@@ -59,9 +69,9 @@ def texts(PUBLISHER: str, MAIL: str, EMAIL: str, HOST: str) -> dict:
 <p>Deze verwerking is nodig om je de dienst te leveren waarom je hebt gevraagd door je account aan te maken (uitvoering van een overeenkomst, artikel 6, lid 1, onder b, AVG).</p>
 
 <h2>Waar worden je gegevens opgeslagen?</h2>
-<p>Je gegevens en bestanden worden gehost door <strong>Supabase</strong>, onze aanbieder van database en hosting, in een datacenter in de <strong>Europese Unie (Ierland)</strong>. Supabase is gebonden aan een verwerkersovereenkomst die voldoet aan de AVG. Elke gebruiker heeft alleen toegang tot zijn eigen gegevens: dat wordt door de database zelf afgedwongen. Foto's en pdf's staan in een privéopslag, alleen bereikbaar via tijdelijke links. Het verkeer tussen de app en de servers is versleuteld (HTTPS).</p>
+<p>Je gegevens en bestanden worden gehost door <strong>Supabase</strong>, onze aanbieder van database en hosting, in een datacenter in de <strong>Europese Unie (Ierland)</strong>. Supabase is gebonden aan een verwerkersovereenkomst die voldoet aan de AVG. Elke gebruiker heeft alleen toegang tot de eigen gegevens en tot wat dierbaren delen: dat wordt door de database zelf afgedwongen. Foto's en pdf's staan in een privéopslag, alleen bereikbaar via tijdelijke links. Het verkeer tussen de app en de servers is versleuteld (HTTPS).</p>
 <p>Mochten gegevens buiten de Europese Unie worden verwerkt, dan gebeurt dat alleen met de waarborgen die de AVG voorschrijft (bijvoorbeeld de modelcontractbepalingen van de Europese Commissie).</p>
-<p>Herinneringen worden op je telefoon ingepland: er wordt geen advertentie- of trackingserver gebruikt.</p>
+<p>Herinneringen worden op je telefoon ingepland of door onze server verstuurd, als melding of per e-mail (cadeaus en belangrijke data). Meldingen van onze server lopen via Expo en daarna via Apple of Google, die een technische identificatie van de telefoon en de tekst van het bericht ontvangen. Er wordt geen advertentie- of trackingserver gebruikt.</p>
 <h3>Onze andere dienstverleners</h3>
 <ul>
   <li><strong>Brevo</strong> (Sendinblue SAS, Frankrijk) verstuurt de e-mails over je account (bevestiging van de registratie, wachtwoord vergeten, wachtwoord gewijzigd) en, als je ze hebt ingeschakeld, herinneringen per e-mail vóór de vervaldatum. Brevo ontvangt alleen je e-mailadres, je voornaam en de inhoud van die berichten (bij een herinnering: naam, saldo en vervaldatum van de betreffende cadeaus).</li>
