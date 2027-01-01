@@ -1090,6 +1090,8 @@ def build_shared_list() -> None:
   .sl-item {{ background: #fff; border: 1px solid #E6DCD3; border-radius: 16px; padding: 16px; display: grid; gap: 6px; }}
   .sl-name {{ font-weight: 700; font-size: 17px; color: #2B1622; margin: 0; }}
   .sl-meta {{ color: #6E5A64; font-size: 14px; margin: 0; }}
+  .sl-note {{ background: #F3E6C4; border-radius: 16px; padding: 14px 16px; margin: 16px 0 0; text-align: left; white-space: pre-line; overflow-wrap: anywhere; }}
+  .sl-note strong {{ display: block; color: #5E0137; margin-bottom: 4px; }}
   .sl-notes {{ font-size: 15px; margin: 2px 0 0; white-space: pre-line; }}
   .sl-files {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }}
   .sl-files img, .sl-pdf {{ width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: #EBDDE3; }}
@@ -1115,6 +1117,7 @@ def build_shared_list() -> None:
     <p class="lead" id="intro" hidden></p>
     <p class="hint" id="in-app" hidden style="margin:4px 0 0"><a id="in-app-link" href="#" style="font-weight:700;text-decoration:underline"></a><br><span id="in-app-hint"></span></p>
     <div class="alert" id="alert" hidden></div>
+    <div class="sl-note" id="note" hidden></div>
     <p class="hint" id="empty" hidden></p>
     <div class="sl-items" id="items"></div>
     <div class="sl-app" id="app-promo" hidden style="margin-top:28px;padding-top:20px;border-top:1px solid #E8DCD3">
@@ -1235,6 +1238,11 @@ def build_shared_list() -> None:
     }}
     var box = $('items');
     box.textContent = '';
+    /* Le mot de la liste (SQL 064) : tailles, goûts… */
+    var note = (list.note || '').trim();
+    $('note').textContent = '';
+    if (note) {{ $('note').appendChild(el('strong', null, '💬 ' + t.note_title)); $('note').appendChild(document.createTextNode(note)); }}
+    $('note').hidden = !note;
     $('empty').textContent = t.empty;
     $('empty').hidden = list.items.length > 0;
     list.items.forEach(function (item) {{
